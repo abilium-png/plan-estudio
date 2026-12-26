@@ -354,6 +354,8 @@ body.timer-on .wrap{padding-bottom:150px}
     </div>
   </div>
 </div>
+<!-- Fuera de las vistas: render() se ejecuta al volver del selector de archivos y destruiría este input -->
+<input type="file" id="import" hidden>
 <div class="modal" id="fmodal">
   <div class="card">
     <h2 id="f-title">🔁 Apuntar un fallo</h2>
@@ -1799,7 +1801,7 @@ function renderAjustes(){
       <p class="sub"><b>Última copia:</b> ${state.prefs.lastBackup ? (backupAge() === 0 ? 'hoy' : backupAge() === 1 ? 'ayer' : 'hace ' + backupAge() + ' días') : 'ninguna todavía'}. Se guarda en tu carpeta de <b>Descargas</b>; para recuperarla, usa "Recuperar copia".</p>
       <div class="row" style="flex-wrap:wrap">
         <button class="btn small" data-act="export">⬇️ Descargar copia</button>
-        <label class="btn ghost small" style="cursor:pointer">⬆️ Recuperar copia<input type="file" id="import" accept=".json,application/json,text/plain,application/octet-stream" hidden></label>
+        <label class="btn ghost small" style="cursor:pointer" for="import">⬆️ Recuperar copia</label>
         <button class="btn danger small" data-act="wipe">Borrar todo</button>
       </div>
     </div>
@@ -2169,11 +2171,12 @@ document.addEventListener('click', async e => {
 document.addEventListener('change', e => {
   if(e.target.id !== 'import') return;
   const f = e.target.files[0]; if(!f) return;
-  f.text().then(txt => {
+  new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = ko; fr.readAsText(f); }).then(txt => {
+    e.target.value = '';
     const s = JSON.parse(txt);
     if(!s || !Array.isArray(s.tasks)) throw 0;
-    if(confirm('Esto sustituirá lo que tienes ahora por la copia. ¿Seguir?')){ state = {tasks:s.tasks, subjects:s.subjects || DEFAULT_SUBJECTS.slice(), resources:s.resources || cloneRes(), prefs:s.prefs || state.prefs, timetable:s.timetable || state.timetable, decks:s.decks || state.decks, fails:s.fails || [], points:s.points || []}; applyPrefs(); save(); render(); toast('Copia recuperada ✓'); }
-  }).catch(() => toast('Ese archivo no es una copia válida'));
+    if(confirm('Esto sustituirá lo que tienes ahora por la copia. ¿Seguir?')){ state = {tasks:s.tasks, subjects:s.subjects || DEFAULT_SUBJECTS.slice(), resources:s.resources || cloneRes(), prefs:s.prefs || state.prefs, timetable:s.timetable || state.timetable, decks:s.decks || state.decks, fails:s.fails || [], points:s.points || []}; applyPrefs(); save(); render(); toast('Copia recuperada ✓'); if(state.prefs.syncUrl){ doSync(); pullInbox(); } }
+  }).catch(() => { e.target.value = ''; toast('Ese archivo no es una copia válida'); });
 });
 $('#add-btn').onclick = () => openForm();
 $('#m-subject').addEventListener('change', autoDue);
