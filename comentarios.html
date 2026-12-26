@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrenador de Comentarios</title>
+<style>
+:root{
+  --bg:#f6efe0; --card:#fffdf7; --ink:#2a1d14; --soft:#6d5c4c; --line:#e2d3b3;
+  --acc:#740001; --acc2:#d3a625; --acc-soft:#f6e3e1; --ok:#2f7a45; --ok-soft:#e2f2e6; --bad:#b3261e; --bad-soft:#fbe6e3;
+  --hl:#fff0a6; --shadow:0 1px 2px rgba(42,29,20,.06),0 6px 18px rgba(42,29,20,.06);
+  --serif:Baskerville,"Big Caslon",Georgia,"Times New Roman",serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17120e; --card:#221b15; --ink:#f1e8da; --soft:#b8a894; --line:#3d3226; --acc-soft:#3a1c1c;
+  --ok:#6fd08f; --ok-soft:#183020; --bad:#ff8a80; --bad-soft:#3a1d1b; --hl:#5a4a12; --shadow:none; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#17120e; --card:#221b15; --ink:#f1e8da; --soft:#b8a894; --line:#3d3226; --acc-soft:#3a1c1c;
+  --ok:#6fd08f; --ok-soft:#183020; --bad:#ff8a80; --bad-soft:#3a1d1b; --hl:#5a4a12; --shadow:none; color-scheme:dark; }
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 90px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:clamp(25px,6vw,34px);color:var(--acc)}
+h2{font-size:23px;margin-bottom:6px}
+h3{font-size:18px;margin:14px 0 6px}
+.muted{color:var(--soft)} .small{font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.house{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:5px 12px 5px 6px;font-weight:700;cursor:pointer;color:var(--ink)}
+.house .crest{width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc2);display:flex;align-items:center;justify-content:center;font-size:15px}
+nav.tabs{display:flex;gap:6px;margin:14px 0 16px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--sans);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:700 15px var(--sans);border-radius:10px;padding:9px 16px;cursor:pointer;border:1.5px solid var(--acc);background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.gold{background:var(--acc2);border-color:var(--acc2);color:#2a1d14}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+:root[data-theme="dark"] .pill{color:#ffb4ab} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:#ffb4ab}}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.mnemo{background:var(--acc);color:#fff;border-radius:14px;padding:14px;text-align:center;font-family:var(--serif);font-size:clamp(16px,4vw,21px)}
+.mnemo b{color:var(--acc2);font-size:1.18em}
+/* lista de noticias */
+.nlist{display:grid;gap:10px}
+.nitem{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;color:var(--ink);font:inherit}
+.nitem:hover{border-color:var(--acc2)}
+.nitem .t{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.25}
+.dots{display:flex;gap:4px;margin-top:6px}
+.dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--acc2)}
+/* periódico */
+.paper{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.paper .firma{font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.paper .tit{font-family:var(--serif);font-size:clamp(21px,5vw,27px);font-weight:700;line-height:1.18;margin-bottom:8px}
+.paper .sub{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--soft);margin-bottom:12px}
+.paper p{font-family:var(--serif);font-size:17px;line-height:1.62;margin:0 0 12px;text-align:justify;hyphens:auto}
+.paper p.sel{background:var(--hl);border-radius:6px;box-shadow:0 0 0 6px var(--hl)}
+.paper p.tapp{cursor:pointer;border-radius:6px;transition:background .15s}
+.paper p.tapp:hover{background:rgba(211,166,43,.12)}
+.paper p.good{background:var(--ok-soft);box-shadow:0 0 0 6px var(--ok-soft)}
+.paper p.wrong{background:var(--bad-soft);box-shadow:0 0 0 6px var(--bad-soft)}
+details.ver{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.ver summary{cursor:pointer;font-weight:700}
+details.ver .paper{border:0;box-shadow:none;padding:10px 0 0}
+/* pasos */
+.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.step{flex:none;display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;font:600 14px var(--sans);color:var(--ink);cursor:pointer}
+.step[aria-current="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.step .n{width:20px;height:20px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:12px}
+.step.done .n{background:var(--ok);color:#fff}
+/* preguntas */
+.q{margin-bottom:14px}
+.q .qt{font-weight:700;margin-bottom:6px}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;font:15px var(--sans);background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc2)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.expl{font-size:14px;color:var(--soft);margin-top:6px}
+/* caza */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 9px;cursor:pointer;font:600 13.5px var(--sans);text-align:left}
+.chip .ic{font-size:18px}
+.chip .cnt{font-size:12px;font-weight:700;background:var(--line);border-radius:999px;padding:1px 7px}
+.chip.full .cnt{background:var(--ok);color:#fff}
+.chip[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:#fff}
+.chip[aria-pressed="true"] .cnt{background:rgba(255,255,255,.25);color:#fff}
+.hunt-bar{position:sticky;top:50px;z-index:4;background:var(--bg);padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.hunt-bar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.hunt-bar .chip{flex:none}
+.selinfo{font-size:14px;margin-top:6px;min-height:21px}
+.paper .w{cursor:pointer;border-radius:3px}
+.paper .w:hover{background:rgba(211,166,43,.25)}
+.ann.found{border-radius:4px;padding:0 1px}
+.ann.found.c-pas{background:#e6dcf5} .ann.found.c-dat{background:#d9ecff} .ann.found.c-apo{background:#fff1b8}
+.ann.found.c-dir{background:#ffe0cc} .ann.found.c-dic{background:#ffd6e0} .ann.found.c-cam{background:#d8f3dc}
+.ann.found.c-tec{background:#c9f1ef} .ann.found.c-pret{background:#efe3d0} .ann.found.c-pres{background:#e3e8ef}
+.ann.found.c-adj{background:#f3e0f5} .ann.found.c-cc{background:#dff0d0} .ann.found.c-con{background:#ffd9b0}
+.ann.found.c-sin{background:#ccf2d8} .ann.found.c-eli{background:#e8e8e8} .ann.found.c-dei{background:#ffe9a8}
+:root[data-theme="dark"] .ann.found{background:rgba(211,166,43,.28)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ann.found{background:rgba(211,166,43,.28)!important}}
+.ann.found{box-shadow:inset 0 -2px 0 var(--acc2)}
+.ann.reveal{outline:2px dashed var(--acc);outline-offset:1px;border-radius:3px}
+/* toast */
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;max-width:min(92vw,520px);text-align:center;transition:.25s;z-index:50;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* textarea + checks */
+textarea,input.txt{width:100%;font:16px/1.5 var(--sans);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:120px;resize:vertical}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px;font-size:15px}
+.checks li::before{margin-right:6px}
+.checks li.ok::before{content:"✅"} .checks li.no::before{content:"❌"} .checks li.warn::before{content:"⚠️"}
+.model{border-left:4px solid var(--acc2);background:var(--acc-soft);padding:10px 12px;border-radius:0 10px 10px 0;margin-top:10px;font-family:var(--serif);font-size:16.5px}
+/* plantilla */
+.tpl-block{margin-bottom:16px}
+.tpl-block h4{display:inline-block;margin:0 0 6px;background:var(--acc);color:#fff;border-radius:6px;padding:2px 10px;font:700 14px var(--sans)}
+.tpl-block h4 i{font-style:normal;color:var(--acc2);font-weight:500}
+.tpl-text{font-family:var(--serif);font-size:16.5px;line-height:2.05}
+.tpl-text .fx{color:var(--acc)}
+:root[data-theme="dark"] .tpl-text .fx{color:#ffb4ab} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tpl-text .fx{color:#ffb4ab}}
+input.blank{font:15px var(--sans);color:var(--ink);background:var(--hl);border:0;border-bottom:2px solid var(--acc2);border-radius:4px 4px 0 0;padding:2px 6px;width:9em;max-width:100%}
+input.blank.m{width:14em} input.blank.l{width:22em}
+input.blank.empty{background:var(--bad-soft);border-bottom-color:var(--bad)}
+#hints{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:2px solid var(--acc2);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:10px max(16px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom))}
+#hints .in{max-width:820px;margin:0 auto}
+#hints .hchips{display:flex;gap:6px;flex-wrap:wrap;max-height:30vh;overflow:auto;margin-top:6px}
+.hchip{font:14px var(--sans);background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 9px;cursor:pointer;text-align:left}
+body.hinting .wrap{padding-bottom:260px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.days span{text-align:center;font-size:12px;font-weight:700;padding:5px 0;border-radius:7px;background:var(--line);color:var(--soft)}
+.days span.past{background:var(--ok-soft);color:var(--ok)}
+.days span.now{background:var(--acc2);color:#2a1d14}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc2);border-radius:5px}
+b.anc{color:var(--acc);border-bottom:2px solid var(--acc2)}
+:root[data-theme="dark"] b.anc{color:#ffb4ab} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) b.anc{color:#ffb4ab}}
+.stars{color:var(--acc2);letter-spacing:1px;white-space:nowrap}
+.ph{color:var(--soft);font-style:italic}
+.hid{color:transparent;background:var(--hl);border-radius:4px;cursor:pointer;border-bottom:2px solid var(--acc2)}
+.hid.show{color:inherit;background:transparent}
+.hid.lum{color:inherit;background:transparent;border-bottom:0}
+.hid.lum .rest{color:transparent;background:var(--hl);border-radius:3px}
+.hid.lum.show .rest{color:inherit;background:transparent}
+.chunks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chunkb{font:16px var(--serif);background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer}
+.chunkb.used{opacity:.3}
+.okw{color:var(--ok);font-weight:700} .badw{color:var(--bad);font-weight:700;text-decoration:underline}
+.final{font-family:var(--serif);font-size:16.5px;line-height:1.65;white-space:pre-wrap}
+/* repaso */
+.order-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.order-grid button{font:700 15px var(--sans);padding:12px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.order-grid button.used{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.cloze{font-family:var(--serif);font-size:18px;line-height:1.8}
+.cloze .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--acc2);text-align:center;color:var(--acc);font-weight:700}
+.cloze .gap.cur{background:var(--hl)}
+.cloze .gap.done{color:var(--ok);border-color:var(--ok)}
+.quote{font-family:var(--serif);font-size:18px;line-height:1.6;background:var(--card);border-radius:10px;padding:12px}
+.quote mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px;font-weight:700}
+.big{font-size:44px;line-height:1}
+.houses{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.houses button{border:0;border-radius:14px;padding:16px 10px;color:#fff;font:700 17px var(--serif);cursor:pointer}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;font-size:14px}
+.legend div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+footer{margin-top:28px;text-align:center;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>⚡ Entrenador de Comentarios</h1>
+      <div class="muted small">Comentario de texto de noticias · Castellano</div>
+    </div>
+    <button class="house" id="houseBtn" title="Cambiar de casa"><span class="crest" id="crest">⚡</span><span id="pts">0 puntos</span></button>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab" data-tab="inicio" aria-selected="true">🏰 Inicio</button>
+    <button class="tab" data-tab="noticia" aria-selected="false">📰 Practicar</button>
+    <button class="tab" data-tab="repaso" aria-selected="false">🧠 Repaso</button>
+    <button class="tab" data-tab="memo" aria-selected="false">🪄 Memorizar</button>
+    <button class="tab" data-tab="chuleta" aria-selected="false">📜 Chuleta</button>
+  </nav>
+  <main id="view"></main>
+  <footer>Las noticias son inventadas para practicar. Tu progreso se guarda en este navegador.</footer>
+</div>
+<div id="hints" hidden><div class="in"><div class="row" style="justify-content:space-between"><b id="hintLabel"></b><button class="btn ghost" style="padding:4px 10px" id="hintClose">Cerrar</button></div><div class="small muted" id="hintSub"></div><div class="hchips" id="hintChips"></div></div></div>
+<div id="toast"></div>
+
+<script>
+/* Noticias para practicar el comentario.
+   Marcado de rasgos dentro del texto:  {cat:texto}   ·  sinónimos: {sin#1:texto}  ·  con nota: {eli|sujeto:texto}
+   cat: pas dat apo dir dic cam tec pret pres adj cc con sin eli dei  (se pueden anidar)
+   Todas son INVENTADAS para practicar (periódicos y personas ficticios). */
+window.NOTICIAS = [
+{
+  id: 'quebrantahuesos',
+  etiqueta: 'Naturaleza',
+  periodico: 'El Heraldo Cantábrico',
+  firma: 'Oviedo · 14 MAY 2026 · El Heraldo Cantábrico',
+  titulo: 'Nacen en libertad {dat:dos} {sin#1:pollos} de {cam:quebrantahuesos} en los Picos de Europa',
+  subtitulo: 'Es la primera vez en más de setenta años que esta {cam:ave carroñera} cría con éxito en la cordillera Cantábrica',
+  ps: [
+    '{apo:La Fundación Alas del Norte, una organización dedicada a la recuperación de aves amenazadas}, {pret:ha confirmado} {cc:este martes} el nacimiento de {dat:dos} {sin#1:pollos} de {cam:quebrantahuesos} {cc:en un nido situado en los Picos de Europa}. {con:Según} los técnicos, {pres:es} la primera reproducción en libertad de esta especie en la cordillera Cantábrica desde {dat:1953}, {dei|1953:cuando} {pas:se dio} por extinguida en la zona.',
+    'Los {sin#1:polluelos}, que {pret:nacieron} {cc:a principios de abril}, son hijos de una pareja liberada en {dat:2020} dentro de un programa de {tec:reintroducción}. {con:Además}, {pas:se han instalado} {dat:tres} cámaras junto al {cam:nido} para seguir su evolución sin molestar a los adultos. {dir:“Es un momento {adj:histórico}. Llevamos seis años esperando esta noticia y ver a los dos pollos sanos nos compensa todo el esfuerzo”}, {dic:ha declarado} {apo:Marta Llorente, bióloga responsable del proyecto}.',
+    'El quebrantahuesos es un ave {adj:enorme}: {pres:alcanza} {dat:casi tres metros} de {tec:envergadura} y {eli|el quebrantahuesos:se alimenta} casi exclusivamente de {cam:huesos}, que {pres:rompe} dejándolos caer sobre las rocas. {con:Por eso}, los expertos {dei|el quebrantahuesos:lo} consideran una pieza {adj:clave} del {tec:ecosistema} de montaña.',
+    '{con:Sin embargo}, la fundación {dic:advierte} de que los primeros meses son {adj:delicados}. {pas:Se calcula} que solo {dat:uno de cada tres} pollos sobrevive a su primer invierno, {con:por lo que} el equipo vigilará el nido {cc:las veinticuatro horas del día} {cc:hasta el mes de agosto}, {dei|el mes de agosto:cuando} {pas:se espera} que las {sin#1:crías} {eli|las crías:realicen} su primer vuelo.'
+  ],
+  lead: [0],
+  w: {
+    que:    ['El nacimiento en libertad de dos pollos de quebrantahuesos', 'La extinción del quebrantahuesos', 'La liberación de una pareja de águilas'],
+    quien:  ['La Fundación Alas del Norte lo confirma (los pollos son hijos de una pareja liberada en 2020)', 'Unos excursionistas que pasaban por allí', 'El Gobierno de Asturias'],
+    donde:  ['En un nido de los Picos de Europa', 'En un zoológico de Oviedo', 'En los Pirineos'],
+    cuando: ['Nacieron a principios de abril y se confirmó «este martes»', 'En 1953', 'En agosto, con su primer vuelo'],
+    como:   ['Gracias a un programa de reintroducción de la especie', 'Por casualidad, sin ningún programa', 'Con una incubadora artificial'],
+    porque: ['Es la primera vez desde 1953 que la especie cría en libertad en la cordillera Cantábrica', 'Porque los pollos están enfermos', 'No aparece en el texto']
+  },
+  tema: 'El nacimiento en libertad de dos pollos de quebrantahuesos en los Picos de Europa.',
+  temaClaves: [{l:'qué', k:['nacimiento','nacen','pollos','crias']}, {l:'qué animal', k:['quebrantahuesos']}, {l:'dónde', k:['picos','cantabric']}],
+  resumen: 'Una fundación que protege aves amenazadas anuncia el nacimiento de dos crías de quebrantahuesos en un nido de los Picos, algo que no sucedía en libertad en la cordillera Cantábrica desde 1953. Los padres se soltaron en 2020 como parte de un plan para recuperar la especie y el nido se vigila con cámaras. La responsable del proyecto lo celebra como un momento histórico, aunque los expertos recuerdan que muchos pollos no superan el primer invierno, por lo que seguirán vigilándolos hasta su primer vuelo.',
+  resumenClaves: [
+    {l:'quién lo anuncia', k:['fundacion','organizacion','expertos','tecnicos']},
+    {l:'qué ha pasado', k:['nacido','nacen','nacimiento','pollos','crias']},
+    {l:'qué animal', k:['quebrantahuesos']},
+    {l:'dónde', k:['picos','cantabric']},
+    {l:'por qué es importante (desde 1953)', k:['1953','primera vez','setenta']},
+    {l:'el peligro del primer invierno', k:['invierno','sobrevive','sobrevivir','superan']}
+  ],
+  f: {
+    hecho: 'el nacimiento en libertad de dos pollos de quebrantahuesos en los Picos de Europa',
+    info: 'este nacimiento y su importancia para la recuperación de la especie en la cordillera Cantábrica',
+    leadDesde: 'La Fundación Alas del Norte', leadHasta: 'se dio por extinguida en la zona',
+    enunciativa: 'Es la primera reproducción en libertad de esta especie',
+    tercera: 'el equipo vigilará el nido las veinticuatro horas del día',
+    hechos: 'el nacimiento de dos pollos de quebrantahuesos y lo que supone para la especie',
+    participantes: 'la Fundación Alas del Norte, sus técnicos y la bióloga Marta Llorente',
+    tiempo: 'los pollos nacieron «a principios de abril» y la noticia se confirma «este martes»',
+    espacio: 'en un nido de los Picos de Europa',
+    descCuando: 'explica cómo es el quebrantahuesos y de qué se alimenta',
+    habla: 'la bióloga Marta Llorente',
+    vocab: 'reintroducción, envergadura, ecosistema'
+  }
+},
+{
+  id: 'riadas',
+  etiqueta: 'Ciencia y tecnología',
+  periodico: 'Diario del Turia',
+  firma: 'Valencia · 3 MAR 2026 · Diario del Turia',
+  titulo: 'Una estudiante valenciana de {dat:17 años} crea una {sin#1:aplicación} que avisa de las riadas',
+  subtitulo: 'La herramienta, premiada en un concurso nacional de jóvenes científicos, combina datos de lluvia y {tec:sensores} instalados en los barrancos',
+  ps: [
+    '{apo:Lucía Ferrer, alumna de 2.º de Bachillerato del instituto Sorolla de Valencia}, {pret:ganó} {cc:el pasado sábado} el primer premio del certamen Jóvenes Investigadores {cc:en Madrid} con una {sin#1:aplicación} móvil que alerta a los vecinos cuando un barranco {pres:está} a punto de desbordarse. El {cam:proyecto}, {eli|el proyecto:desarrollado} {cc:durante dos años} en el {cam:laboratorio} de su centro, {pret:se impuso} a otros {dat:146} trabajos de toda España.',
+    'La {sin#1:app} {pres:combina} las {cam:previsiones} de lluvia con los datos de {dat:doce} {tec:sensores de nivel} que la propia {sin#2:estudiante} {pret:instaló} en dos barrancos de L’Horta Sud. Cuando el agua supera un límite, el teléfono {pres:emite} una alarma {adj:sonora} y {eli|el teléfono:muestra} un mapa con las calles {adj:más seguras}. {dir:“Quería que mi abuela, que vive al lado de un barranco, supiera a tiempo si tenía que subir al primer piso”}, {dic:explica} la {sin#2:joven}.',
+    'El jurado {dic:ha destacado} que el sistema es {adj:sencillo} y {adj:barato}: cada {cam:sensor} cuesta {dat:menos de 30 euros}. {con:Además}, {pas:se ha comprobado} que el {tec:algoritmo} {pres:acierta} en {dat:nueve de cada diez} avisos. Varios ayuntamientos de la comarca ya {pret:han pedido} información para {dei|el sistema:instalarlo} {cc:en sus municipios}.',
+    '{con:No obstante}, {dei|Lucía Ferrer:su} creadora {dic:recuerda} que la aplicación no sustituye a los avisos oficiales de {apo:la AEMET, la Agencia Estatal de Meteorología}. {pas:Se prevé} que una primera versión pública {pres:esté} disponible {cc:el próximo otoño}.'
+  ],
+  lead: [0],
+  w: {
+    que:    ['Una estudiante gana un premio con una aplicación que avisa de las riadas', 'Una riada inunda un instituto de Valencia', 'La AEMET lanza una nueva aplicación'],
+    quien:  ['Lucía Ferrer, alumna de 2.º de Bachillerato', 'Su abuela', 'Varios ayuntamientos de la comarca'],
+    donde:  ['El premio se entrega en Madrid; la app funciona en barrancos de Valencia', 'En Barcelona', 'No aparece en el texto'],
+    cuando: ['El pasado sábado', 'El próximo otoño', 'Hace 146 años'],
+    como:   ['Combinando la previsión de lluvia con sensores de nivel en los barrancos', 'Con satélites de la NASA', 'Preguntando a los vecinos por WhatsApp'],
+    porque: ['Quería que su abuela, que vive junto a un barranco, supiera a tiempo si había peligro', 'Para ganar dinero vendiendo sensores', 'No aparece en el texto']
+  },
+  tema: 'El premio a una estudiante valenciana por crear una aplicación que avisa de las riadas.',
+  temaClaves: [{l:'qué', k:['aplicacion','app','premio','creacion']}, {l:'para qué', k:['riada','inundacion','barranco','desbord']}],
+  resumen: 'Una alumna de Bachillerato de Valencia gana un concurso nacional de jóvenes investigadores con una aplicación que avisa a los vecinos cuando un barranco va a desbordarse. El sistema, en el que ha trabajado dos años, une la previsión de lluvia con sensores baratos que ella misma ha colocado y, si el agua sube demasiado, lanza una alarma y muestra las calles seguras. El jurado valora que sea sencillo, barato y fiable, y varios ayuntamientos ya se interesan por él, aunque su creadora aclara que no sustituye a los avisos oficiales.',
+  resumenClaves: [
+    {l:'quién', k:['estudiante','alumna','joven','lucia']},
+    {l:'qué ha conseguido (el premio)', k:['premio','gana','concurso','certamen']},
+    {l:'qué ha creado', k:['aplicacion','app']},
+    {l:'cómo funciona', k:['sensor','lluvia','alarma']},
+    {l:'la reacción (jurado o ayuntamientos)', k:['jurado','ayuntamiento']},
+    {l:'el aviso final (no sustituye a los avisos oficiales)', k:['oficial','aemet','sustituye']}
+  ],
+  f: {
+    hecho: 'el premio a una estudiante valenciana por una aplicación que avisa de las riadas',
+    info: 'este invento, cómo funciona y su utilidad para los vecinos que viven cerca de los barrancos',
+    leadDesde: 'Lucía Ferrer', leadHasta: 'trabajos de toda España',
+    enunciativa: 'La app combina las previsiones de lluvia con los datos de doce sensores',
+    tercera: 'el teléfono emite una alarma sonora',
+    hechos: 'el premio a Lucía Ferrer y el funcionamiento de su aplicación',
+    participantes: 'la estudiante Lucía Ferrer, el jurado y varios ayuntamientos de la comarca',
+    tiempo: '«el pasado sábado»',
+    espacio: 'en Madrid, donde se entrega el premio, y en los barrancos de L’Horta Sud',
+    descCuando: 'explica cómo funciona la aplicación',
+    habla: 'la estudiante Lucía Ferrer',
+    vocab: 'algoritmo, sensores de nivel, previsiones'
+  }
+},
+{
+  id: 'comics',
+  etiqueta: 'Cultura',
+  periodico: 'El Diario de la Costa',
+  firma: 'Gijón · 9 ENE 2026 · El Diario de la Costa',
+  titulo: 'Los {sin#1:cómics} superan por primera vez a las novelas en los préstamos de las bibliotecas de Gijón',
+  subtitulo: 'Los lectores de entre {dat:12 y 18 años} son los principales responsables de este cambio, que el Ayuntamiento atribuye al auge del {tec:manga}',
+  ps: [
+    'Las bibliotecas municipales de Gijón {pret:prestaron} {cc:en 2025} {dat:84.300} {sin#1:cómics}, frente a {dat:79.900} novelas, {con:según} el balance anual que el Ayuntamiento {pret:ha presentado} {cc:esta mañana}. {pres:Es} la primera vez que la {cam:novela gráfica} y el {tec:manga} superan a la {cam:narrativa} tradicional desde que {pas:se registran} estos datos, en {dat:2004}.',
+    'El cambio {pres:tiene} un protagonista {adj:claro}: los lectores de entre {dat:12 y 18 años}, que {pret:firmaron} {dat:seis de cada diez} préstamos de {sin#1:tebeos}. {dir:“Antes venían a estudiar y ahora vienen a leer. Hay listas de espera de tres meses para algunas series japonesas”}, {dic:cuenta} {apo:Begoña Suárez, directora de la Red Municipal de Bibliotecas}.',
+    '{con:Por ello}, {pas:se han comprado} {dat:2.500} {sin#1:historietas} nuevas y {pas:se ha abierto} una sala {adj:juvenil} con sofás y mesas de dibujo en la biblioteca de La Calzada. {dei|la biblioteca de La Calzada:Allí} {pas:se organizan} {cc:cada viernes} talleres de {tec:guion} y {tec:viñeta} {eli|los talleres:impartidos} por dibujantes asturianos.',
+    '{con:Sin embargo}, algunos profesores {dic:advierten} de que el cómic no debe sustituir a otras lecturas. La concejala de Cultura, {con:en cambio}, {dei|el cómic:lo} {pres:considera} una {adj:excelente} puerta de entrada: {dir:“Quien empieza con un manga acaba leyendo de todo”}, {dic:asegura}.'
+  ],
+  lead: [0],
+  w: {
+    que:    ['Los cómics superan por primera vez a las novelas en préstamos', 'Cierran las bibliotecas de Gijón', 'Se publica un nuevo manga asturiano'],
+    quien:  ['Las bibliotecas municipales de Gijón (lo cuenta el Ayuntamiento en su balance)', 'Una editorial japonesa', 'Los profesores de Gijón'],
+    donde:  ['En las bibliotecas municipales de Gijón', 'En Japón', 'En todas las bibliotecas de España'],
+    cuando: ['En 2025 (el balance se presenta «esta mañana»)', 'En 2004', 'Cada viernes'],
+    como:   ['Gracias sobre todo a los lectores de 12 a 18 años y al auge del manga', 'Porque se dejaron de comprar novelas', 'Con una campaña de publicidad en la tele'],
+    porque: ['Por el éxito del manga entre los jóvenes', 'Porque las novelas son más caras', 'No aparece en el texto']
+  },
+  tema: 'El aumento del préstamo de cómics en las bibliotecas de Gijón.',
+  temaClaves: [{l:'qué', k:['comic','tebeo','manga','prestamo']}, {l:'dónde', k:['gijon','biblioteca']}],
+  resumen: 'Por primera vez desde que hay registros, las bibliotecas municipales de Gijón prestan más cómics que novelas, según el balance anual del Ayuntamiento. El cambio se debe sobre todo a los jóvenes de entre 12 y 18 años y al éxito del manga, hasta el punto de que hay listas de espera de varios meses. Para atender esta demanda se han comprado miles de ejemplares y se ha creado un espacio para jóvenes donde se imparten talleres. Algunos profesores temen que el cómic sustituya a otras lecturas, mientras que la concejala de Cultura lo ve como una buena forma de empezar a leer.',
+  resumenClaves: [
+    {l:'qué ha pasado', k:['comic','tebeo','historieta']},
+    {l:'comparado con qué (novelas)', k:['novela']},
+    {l:'dónde', k:['gijon','biblioteca']},
+    {l:'quién lo provoca (los jóvenes)', k:['joven','adolescente','12','lectores']},
+    {l:'qué se ha hecho (compras, sala, talleres)', k:['sala','taller','comprado','ejemplares']},
+    {l:'las dos opiniones del final', k:['profesor','concejal']}
+  ],
+  f: {
+    hecho: 'el aumento del préstamo de cómics en las bibliotecas de Gijón',
+    info: 'este cambio en los hábitos de lectura, sus causas y las medidas que se han tomado',
+    leadDesde: 'Las bibliotecas municipales', leadHasta: 'estos datos, en 2004',
+    enunciativa: 'El cambio tiene un protagonista claro',
+    tercera: 'algunos profesores advierten de que el cómic no debe sustituir a otras lecturas',
+    hechos: 'el récord de préstamos de cómics y las medidas tomadas por el Ayuntamiento',
+    participantes: 'los jóvenes lectores, la directora de las bibliotecas, los profesores y la concejala de Cultura',
+    tiempo: '«en 2025» y el balance se presenta «esta mañana»',
+    espacio: 'en las bibliotecas municipales de Gijón',
+    descCuando: 'explica cómo es la nueva sala juvenil',
+    habla: 'Begoña Suárez y la concejala de Cultura',
+    vocab: 'balance, novela gráfica, narrativa'
+  }
+},
+{
+  id: 'rescate',
+  etiqueta: 'Sucesos',
+  periodico: 'La Crónica de Granada',
+  firma: 'Granada · 2 FEB 2026 · La Crónica de Granada',
+  titulo: 'Rescatados {dat:cinco} {sin#1:excursionistas} atrapados por una {cam:ventisca} en Sierra Nevada',
+  subtitulo: 'Los {sin#1:montañeros}, todos ellos vecinos de Málaga, pasaron la noche en un {cam:refugio} a más de {dat:3.000 metros} de altitud',
+  ps: [
+    'Agentes del Grupo de Rescate e Intervención en Montaña (GREIM) de la Guardia Civil {pret:rescataron} {cc:ayer por la mañana} a {dat:cinco} {sin#1:excursionistas} que {pret:habían quedado} atrapados por una {adj:fuerte} {cam:ventisca} {cc:en el refugio de la Carigüela, en Sierra Nevada}. Los {sin#1:montañeros}, de entre {dat:24 y 31 años}, {pret:fueron trasladados} en helicóptero a Granada y {eli|los montañeros:se encuentran} en buen estado.',
+    'El grupo {pret:había salido} {cc:el sábado} desde la estación de esquí con la intención de subir al {apo:Veleta, el segundo pico más alto de la sierra}. {con:Sin embargo}, el {tec:temporal} {pret:llegó} antes de lo previsto, con rachas de viento de {dat:110 kilómetros por hora} y temperaturas de {dat:quince grados bajo cero}. {con:Por ello}, {eli|los excursionistas:buscaron} refugio en la Carigüela y {pret:avisaron} al {dat:112} {cc:a las nueve de la noche}.',
+    '{dir:“La visibilidad era nula y el helicóptero no podía despegar de noche, así que les pedimos que no salieran del refugio bajo ningún concepto”}, {dic:explica} {apo:el sargento Antonio Molina, jefe del equipo de rescate}. {dei|el refugio:Allí} {pret:pasaron} la noche los cinco {sin#1:jóvenes}, {adj:agotados} pero a salvo, hasta que {cc:al amanecer} {pas:se pudo} completar la {tec:evacuación}.',
+    '{con:Además}, la Guardia Civil {dic:recuerda} que {pres:es} {adj:imprescindible} consultar el {tec:parte meteorológico} antes de cualquier salida. {cc:En lo que va de año}, {pas:se han realizado} {dat:23} rescates en Sierra Nevada, {dat:siete} más que en el mismo periodo de {dat:2025}.'
+  ],
+  lead: [0],
+  w: {
+    que:    ['El rescate de cinco excursionistas atrapados por una ventisca', 'Un accidente de esquí en Sierra Nevada', 'La apertura de un nuevo refugio de montaña'],
+    quien:  ['Agentes del GREIM de la Guardia Civil rescatan a cinco montañeros', 'Los vecinos de Málaga', 'Los bomberos de Granada'],
+    donde:  ['En el refugio de la Carigüela, en Sierra Nevada', 'En la cima del Mulhacén', 'En la estación de esquí de Málaga'],
+    cuando: ['Ayer por la mañana', 'El sábado a las nueve de la noche', 'En 2025'],
+    como:   ['En helicóptero, cuando al amanecer se pudo volar', 'A pie durante la noche', 'Con una máquina quitanieves'],
+    porque: ['Una ventisca que llegó antes de lo previsto los dejó atrapados', 'Porque se perdieron sin batería en el móvil', 'No aparece en el texto']
+  },
+  tema: 'El rescate de cinco excursionistas atrapados por una ventisca en Sierra Nevada.',
+  temaClaves: [{l:'qué', k:['rescate','rescatados','rescatan']}, {l:'a quién', k:['excursionista','montaner']}, {l:'dónde', k:['sierra nevada']}],
+  resumen: 'La Guardia Civil rescata a cinco montañeros malagueños que habían quedado atrapados por una ventisca en Sierra Nevada. El grupo intentaba subir al Veleta cuando el temporal se adelantó, con viento muy fuerte y temperaturas muy bajas, y tuvo que refugiarse y pedir ayuda. Como el helicóptero no podía volar de noche, los agentes les pidieron que no se movieran del refugio, donde pasaron la noche hasta ser evacuados al amanecer en buen estado. La Guardia Civil insiste en consultar el tiempo antes de salir, ya que este año los rescates han aumentado.',
+  resumenClaves: [
+    {l:'quién rescata', k:['guardia civil','agentes','greim']},
+    {l:'a quién rescatan', k:['excursionista','montaner','jovenes']},
+    {l:'dónde', k:['sierra nevada','refugio','veleta']},
+    {l:'por qué quedaron atrapados', k:['ventisca','temporal','viento','nieve']},
+    {l:'cómo terminó (evacuados, en buen estado)', k:['helicoptero','evacuad','buen estado','amanecer']},
+    {l:'el consejo final', k:['meteorolog','tiempo','consultar']}
+  ],
+  f: {
+    hecho: 'el rescate de cinco excursionistas atrapados por una ventisca en Sierra Nevada',
+    info: 'cómo quedaron atrapados los montañeros y cómo fueron rescatados',
+    leadDesde: 'Agentes del Grupo', leadHasta: 'en buen estado',
+    enunciativa: 'El grupo había salido el sábado desde la estación de esquí',
+    tercera: 'la Guardia Civil recuerda que es imprescindible consultar el parte meteorológico',
+    hechos: 'el rescate de cinco montañeros atrapados por un temporal',
+    participantes: 'los cinco excursionistas y los agentes del GREIM, con el sargento Antonio Molina',
+    tiempo: 'salieron «el sábado», avisaron «a las nueve de la noche» y fueron rescatados «ayer por la mañana»',
+    espacio: 'en el refugio de la Carigüela, en Sierra Nevada',
+    descCuando: 'cuenta cómo era el temporal y cómo estaban los jóvenes',
+    habla: 'el sargento Antonio Molina',
+    vocab: 'evacuación, parte meteorológico, temporal'
+  }
+},
+{
+  id: 'natacion',
+  etiqueta: 'Deportes', icono: '🏊',
+  periodico: 'Crónica Atlántica',
+  firma: 'Lugo · 22 JUN 2026 · Crónica Atlántica',
+  titulo: 'Una {sin#1:nadadora} lucense de {dat:16 años} bate el récord de España júnior de {dat:200 metros} {cam:mariposa}',
+  subtitulo: 'Noa Castro rebajó en más de un segundo la anterior marca, que estaba vigente desde {dat:2017}',
+  ps: [
+    '{apo:Noa Castro, deportista del Club Natación Miño}, {pret:batió} {cc:el pasado domingo} el récord de España júnior de {dat:200 metros} mariposa {cc:en el Campeonato de España celebrado en Sabadell}. La {sin#1:nadadora}, de solo {dat:16 años}, {pret:paró} el {cam:cronómetro} en {dat:2:10.84}, {dat:1,2 segundos} menos que la anterior {tec:plusmarca}, {eli|la plusmarca:establecida} en {dat:2017}.',
+    'Castro {pret:salió} {adj:fuerte} desde la primera {cam:piscina} y {pret:llegó} al último {tec:viraje} con casi un cuerpo de ventaja sobre sus rivales. {dir:“No me lo creía cuando vi el marcador. Llevo todo el año entrenando dos veces al día para este momento”}, {dic:ha declarado} la {sin#1:deportista} {cc:al salir del agua}.',
+    'Su entrenador, {apo:Xosé Bermúdez, exnadador olímpico}, {dic:destaca} la {adj:enorme} capacidad de trabajo de la joven. {con:Además}, {dic:recuerda} que la gallega {pres:compagina} los entrenamientos con 1.º de Bachillerato: {dir:“Se levanta a las seis, nada antes de clase y vuelve a la piscina por la tarde”}. {con:Así}, con esta marca, Castro {pres:tiene} plaza asegurada en el Europeo júnior.',
+    '{con:Sin embargo}, la nadadora {dei|el Europeo júnior:lo} {pres:afronta} con calma. El campeonato {pas:se celebrará} {cc:del 8 al 13 de julio} {cc:en Belgrado}, {dei|Belgrado:donde} {pas:se espera} la participación de {dat:más de 600} nadadores de {dat:42} países.'
+  ],
+  lead: [0],
+  w: {
+    que:    ['Una nadadora de 16 años bate el récord de España júnior de 200 metros mariposa', 'Una nadadora gana el Europeo júnior', 'Se inaugura una piscina olímpica en Lugo'],
+    quien:  ['Noa Castro, del Club Natación Miño', 'Su entrenador, Xosé Bermúdez', 'Más de 600 nadadores de 42 países'],
+    donde:  ['En el Campeonato de España, celebrado en Sabadell', 'En Belgrado', 'En una piscina de Lugo'],
+    cuando: ['El pasado domingo', 'En 2017', 'Del 8 al 13 de julio'],
+    como:   ['Con un tiempo de 2:10.84, 1,2 segundos menos que la marca anterior', 'Porque descalificaron a sus rivales', 'No aparece en el texto'],
+    porque: ['Gracias a un año entero entrenando dos veces al día', 'Porque cambiaron las normas del campeonato', 'No aparece en el texto']
+  },
+  tema: 'El récord de España júnior de una nadadora lucense de 16 años.',
+  temaClaves: [{l:'qué', k:['record','marca','plusmarca']}, {l:'quién', k:['nadadora','noa','deportista']}],
+  resumen: 'Noa Castro, una nadadora de Lugo de 16 años, logra la mejor marca nacional júnior en los 200 metros mariposa durante el Campeonato de España, mejorando en más de un segundo una marca que duraba desde 2017. La joven, que entrena dos veces al día mientras estudia Bachillerato, dominó la prueba de principio a fin. Su entrenador valora su gran capacidad de trabajo y, gracias a este resultado, la nadadora ya tiene plaza en el Europeo júnior que se celebrará en julio en Belgrado.',
+  resumenClaves: [
+    {l:'quién', k:['nadadora','noa','castro','deportista']},
+    {l:'qué ha conseguido', k:['record','marca','plusmarca']},
+    {l:'en qué prueba', k:['mariposa','200']},
+    {l:'dónde', k:['sabadell','campeonato de espana']},
+    {l:'su esfuerzo (entrenamientos y estudios)', k:['entren','bachillerato','estudia']},
+    {l:'la consecuencia (el Europeo)', k:['europeo','belgrado']}
+  ],
+  f: {
+    hecho: 'el récord de España júnior de una nadadora lucense de 16 años',
+    info: 'esta marca, cómo la consiguió y lo que significa para su carrera deportiva',
+    leadDesde: 'Noa Castro', leadHasta: 'establecida en 2017',
+    enunciativa: 'Su entrenador destaca la enorme capacidad de trabajo de la joven',
+    tercera: 'la gallega compagina los entrenamientos con 1.º de Bachillerato',
+    hechos: 'el récord de Noa Castro y su clasificación para el Europeo júnior',
+    participantes: 'la nadadora Noa Castro y su entrenador, Xosé Bermúdez',
+    tiempo: '«el pasado domingo»',
+    espacio: 'en el Campeonato de España celebrado en Sabadell',
+    descCuando: 'cuenta cómo fue la carrera',
+    habla: 'la nadadora Noa Castro y su entrenador',
+    vocab: 'plusmarca, viraje, cronómetro'
+  }
+},
+{
+  id: 'sueno',
+  etiqueta: 'Salud', icono: '😴',
+  periodico: 'El Observador de Aragón',
+  firma: 'Zaragoza · 15 OCT 2026 · El Observador de Aragón',
+  titulo: 'Los adolescentes españoles duermen una hora menos que hace {dat:diez años}, según un {sin#1:estudio}',
+  subtitulo: 'Los investigadores relacionan esta falta de {cam:descanso} con el uso del móvil por la noche y alertan de sus efectos en el rendimiento escolar',
+  ps: [
+    'Los jóvenes de entre {dat:13 y 18 años} {pres:duermen} de media {dat:7 horas y 10 minutos} entre semana, {dat:una hora} menos que en {dat:2016}. Así {dei|el dato anterior (lo que se acaba de decir):lo} {pret:ha revelado} {cc:este miércoles} {apo:el Instituto Aragonés de Investigación del Sueño, un centro dependiente del Gobierno de Aragón}, tras analizar los hábitos de {dat:4.800} estudiantes de {dat:120} institutos de toda España.',
+    '{con:Según} la {sin#1:investigación}, {dat:siete de cada diez} adolescentes {pres:usan} el móvil en la cama después de apagar la luz. {dir:“La luz de las pantallas {adj:brillantes} retrasa la producción de {tec:melatonina}, la hormona que nos ayuda a dormir. El cerebro cree que todavía es de día”}, {dic:explica} {apo:Clara Montañés, neuróloga y directora del estudio}.',
+    'Los expertos {pres:advierten} de que dormir poco {pres:afecta} a la memoria, a la concentración y al estado de ánimo. {con:De hecho}, {pas:se ha observado} que los alumnos que duermen menos de {dat:siete horas} {pret:obtuvieron} notas {adj:más bajas} en matemáticas y {eli|los alumnos:mostraron} más síntomas de {cam:insomnio} y {cam:somnolencia} durante el día.',
+    '{con:Por ello}, el {sin#1:informe} {dic:recomienda} dejar el teléfono fuera de la habitación {cc:al menos una hora antes de acostarse} y retrasar el inicio de las clases. {con:No obstante}, la neuróloga {dic:reconoce} que no {pres:es} {adj:fácil}: {dir:“Pedir a un chaval de quince años que deje el móvil es casi pedirle magia”}.'
+  ],
+  lead: [0],
+  w: {
+    que:    ['Los adolescentes duermen una hora menos que hace diez años', 'Los institutos retrasan el horario de clase', 'Se prohíbe el móvil en los institutos'],
+    quien:  ['El Instituto Aragonés de Investigación del Sueño, que ha hecho el estudio', 'Los profesores de matemáticas', 'El Ministerio de Educación'],
+    donde:  ['En 120 institutos de toda España', 'Solo en Zaragoza', 'No aparece en el texto'],
+    cuando: ['El estudio se presentó «este miércoles»', 'En 2016', 'Una hora antes de acostarse'],
+    como:   ['Analizando los hábitos de 4.800 estudiantes', 'Con una encuesta a los padres', 'Con relojes inteligentes'],
+    porque: ['Sobre todo por usar el móvil en la cama: la luz retrasa la melatonina', 'Porque tienen demasiados deberes', 'No aparece en el texto']
+  },
+  tema: 'La disminución de las horas de sueño de los adolescentes españoles.',
+  temaClaves: [{l:'qué', k:['sueno','dormir','duermen','descanso']}, {l:'quién', k:['adolescente','joven','estudiante']}],
+  resumen: 'Un estudio realizado con casi cinco mil estudiantes de toda España concluye que los adolescentes duermen unos sesenta minutos menos que una década atrás. La principal causa es el uso del móvil en la cama, ya que la luz de la pantalla retrasa la hormona que ayuda a dormir. Dormir poco perjudica la memoria, la concentración y el ánimo, y los alumnos que descansan menos sacan peores notas. Por eso, los autores aconsejan dejar el teléfono fuera del dormitorio antes de acostarse y retrasar el horario de las clases, aunque reconocen que no es sencillo.',
+  resumenClaves: [
+    {l:'quién lo dice (el estudio)', k:['estudio','informe','investigacion','instituto']},
+    {l:'qué ha descubierto', k:['minutos menos','hora menos','duermen menos','dormir menos','menos horas','una hora']},
+    {l:'a quién afecta', k:['adolescente','joven','estudiante']},
+    {l:'la causa (el móvil)', k:['movil','pantalla','telefono']},
+    {l:'las consecuencias', k:['memoria','concentracion','notas','rendimiento']},
+    {l:'la recomendación', k:['recomienda','aconseja','fuera','retrasar']}
+  ],
+  f: {
+    hecho: 'la disminución de las horas de sueño de los adolescentes españoles',
+    info: 'los resultados de este estudio, sus causas y sus consecuencias',
+    leadDesde: 'Los jóvenes de entre', leadHasta: 'institutos de toda España',
+    enunciativa: 'Los expertos advierten de que dormir poco afecta a la memoria',
+    tercera: 'el informe recomienda dejar el teléfono fuera de la habitación',
+    hechos: 'los resultados de un estudio sobre el sueño de los adolescentes',
+    participantes: 'el Instituto Aragonés de Investigación del Sueño, la neuróloga Clara Montañés y los 4.800 estudiantes',
+    tiempo: 'el estudio se presenta «este miércoles» y se compara con 2016',
+    espacio: 'en 120 institutos de toda España',
+    descCuando: 'explica qué efectos tiene dormir poco',
+    habla: 'la neuróloga Clara Montañés',
+    vocab: 'melatonina, somnolencia, insomnio'
+  }
+},
+{
+  id: 'asteroide',
+  etiqueta: 'Espacio', icono: '🔭',
+  periodico: 'Diario de la Serranía',
+  firma: 'Cuenca · 7 SEP 2026 · Diario de la Serranía',
+  titulo: 'Astrónomos aficionados de Cuenca descubren un {sin#1:asteroide} desconocido',
+  subtitulo: 'La Unión Astronómica Internacional ha confirmado el hallazgo y el grupo podrá proponer un nombre para la {sin#1:roca espacial}',
+  ps: [
+    '{apo:La Asociación Astronómica de la Serranía, un grupo de {dat:once} aficionados de Cuenca}, {pret:ha descubierto} un {sin#1:asteroide} que hasta ahora no aparecía en ningún catálogo. La {tec:Unión Astronómica Internacional} {pret:confirmó} {cc:el pasado viernes} el {sin#2:hallazgo}, {eli|el hallazgo:realizado} con un {cam:telescopio} de {dat:40 centímetros} {cc:desde un {adj:pequeño} {cam:observatorio} en el pueblo de Valdemoro-Sierra}.',
+    'El {sin#1:objeto}, de unos {dat:800 metros} de diámetro, {pres:orbita} entre Marte y Júpiter, en el llamado {tec:cinturón de asteroides}, y no {pres:supone} ningún peligro para la Tierra. {pas:Se detectó} {cc:la noche del 14 de agosto}, {dei|la noche del 14 de agosto:cuando} los aficionados {pret:compararon} varias {cam:fotografías} del cielo y {eli|los aficionados:vieron} un punto {adj:diminuto} que se movía entre las {cam:estrellas}.',
+    '{dir:“Al principio pensamos que era una mancha en la lente. Cuando vimos que se movía noche tras noche, nos pusimos a saltar como niños”}, {dic:recuerda} {apo:Antonio Huete, maestro jubilado y presidente de la asociación}. El grupo {pret:ha enviado} {dat:más de 60} observaciones {cc:en las últimas tres semanas} para calcular su {tec:órbita} con precisión.',
+    '{con:Además}, el {sin#2:descubrimiento} {pres:da} a los aficionados el derecho a proponer un nombre. {con:Aunque} todavía no {pas:se ha decidido}, en el pueblo {pas:se habla} ya de {dei|el asteroide:llamarlo} «Serranía». {cc:Por ahora}, la {sin#1:roca} {pres:tiene} un nombre {adj:provisional}: {dat:2026 QK17}.'
+  ],
+  lead: [0],
+  w: {
+    que:    ['Unos aficionados descubren un asteroide desconocido', 'Un asteroide amenaza con chocar con la Tierra', 'Se inaugura un observatorio en Cuenca'],
+    quien:  ['La Asociación Astronómica de la Serranía, once aficionados de Cuenca', 'La NASA', 'Un maestro de primaria en solitario'],
+    donde:  ['Desde un pequeño observatorio en Valdemoro-Sierra (Cuenca)', 'Desde la Estación Espacial Internacional', 'En Madrid'],
+    cuando: ['Se detectó la noche del 14 de agosto y se confirmó el pasado viernes', 'En el año 2026 QK17', 'Hace tres años'],
+    como:   ['Comparando fotografías del cielo y viendo un punto que se movía', 'Por un aviso de la NASA', 'Con un satélite propio'],
+    porque: ['Porque no aparecía en ningún catálogo: es un asteroide nuevo', 'Porque va a chocar con la Tierra', 'No aparece en el texto']
+  },
+  tema: 'El descubrimiento de un asteroide por parte de unos astrónomos aficionados de Cuenca.',
+  temaClaves: [{l:'qué', k:['asteroide','roca']}, {l:'quién', k:['aficionado','astronom','asociacion']}],
+  resumen: 'Un grupo de astrónomos aficionados de Cuenca descubre un asteroide que no figuraba en ningún catálogo, y la Unión Astronómica Internacional ya ha confirmado el hallazgo. La roca, de unos 800 metros, gira entre Marte y Júpiter y no es peligrosa para la Tierra. Los aficionados la detectaron al comparar fotografías del cielo y ver un punto que se desplazaba, y desde entonces han enviado decenas de observaciones para calcular su órbita. Ahora podrán proponerle un nombre, aunque de momento tiene uno provisional.',
+  resumenClaves: [
+    {l:'quién lo descubre', k:['aficionado','asociacion','grupo','astronom']},
+    {l:'qué descubren', k:['asteroide','roca']},
+    {l:'dónde', k:['cuenca','serrania','valdemoro','observatorio']},
+    {l:'la confirmación oficial', k:['confirm','union astronomica']},
+    {l:'que no es peligroso', k:['peligro','marte','jupiter']},
+    {l:'lo del nombre', k:['nombre']}
+  ],
+  f: {
+    hecho: 'el descubrimiento de un asteroide desconocido por un grupo de aficionados de Cuenca',
+    info: 'este descubrimiento, cómo se produjo y sus consecuencias',
+    leadDesde: 'La Asociación Astronómica', leadHasta: 'en el pueblo de Valdemoro-Sierra',
+    enunciativa: 'El objeto orbita entre Marte y Júpiter',
+    tercera: 'la roca tiene un nombre provisional',
+    hechos: 'el descubrimiento de un asteroide y su confirmación oficial',
+    participantes: 'los once aficionados de la Asociación Astronómica de la Serranía y su presidente, Antonio Huete',
+    tiempo: 'se detectó «la noche del 14 de agosto» y se confirmó «el pasado viernes»',
+    espacio: 'desde un pequeño observatorio en Valdemoro-Sierra (Cuenca)',
+    descCuando: 'explica cómo es el asteroide y dónde está',
+    habla: 'Antonio Huete, presidente de la asociación',
+    vocab: 'órbita, cinturón de asteroides'
+  }
+},
+{
+  id: 'incendio',
+  etiqueta: 'Sucesos', icono: '🚒',
+  periodico: 'El Correo Castellano',
+  firma: 'Burgos · 19 ABR 2026 · El Correo Castellano',
+  titulo: 'Un {cam:incendio} en una nave industrial de Burgos obliga a confinar a {dat:3.000} vecinos',
+  subtitulo: 'El {sin#1:fuego}, que no ha causado heridos, generó una gran columna de humo visible desde varios kilómetros',
+  ps: [
+    'Un {sin#1:{cam:incendio}} {pret:obligó} {cc:ayer por la tarde} a confinar a unos {dat:3.000} vecinos del barrio de Villalonquéjar, {cc:en Burgos}. El {sin#1:fuego} {pret:comenzó} {cc:hacia las cinco} en una nave de reciclaje de plásticos y {eli|el fuego:generó} una {adj:densa} columna de {cam:humo} negro que {pas:se vio} desde varios kilómetros. No {pas:se han registrado} heridos.',
+    '{dat:Cuarenta} {cam:bomberos} y {dat:doce} vehículos {pret:trabajaron} durante {dat:más de seis horas} para controlar las {cam:llamas}. {dir:“El plástico arde muy rápido y desprende {tec:gases tóxicos}, por eso pedimos a los vecinos que cerraran puertas y ventanas”}, {dic:ha explicado} {apo:Raúl Peña, jefe del Servicio de Bomberos de Burgos}.',
+    'El Ayuntamiento {pret:activó} {cc:a las seis menos cuarto} el {tec:plan de emergencias municipal} y {pret:envió} un aviso a los teléfonos móviles de la zona. {con:Además}, {pas:se suspendieron} las clases de la tarde en dos colegios {adj:cercanos} y {dei|los dos colegios:sus} alumnos {pret:permanecieron} en el interior {cc:hasta las nueve de la noche}.',
+    '{con:Según} los primeros análisis, la calidad del aire {pres:es} ya {adj:normal}, {con:por lo que} el {tec:confinamiento} {pret:ha terminado} {cc:esta mañana}. {con:Sin embargo}, la Policía Judicial {pres:investiga} las causas del {sin#1:siniestro}, que todavía {pres:son} {adj:desconocidas}.'
+  ],
+  lead: [0],
+  w: {
+    que:    ['Un incendio en una nave obliga a confinar a 3.000 vecinos', 'Explota una fábrica de plásticos', 'Desalojan dos colegios por una fuga de gas'],
+    quien:  ['Los vecinos de Villalonquéjar (confinados) y los bomberos que apagaron el fuego', 'La Policía Judicial, que apaga el fuego', 'Los alumnos de un colegio'],
+    donde:  ['En una nave de reciclaje de plásticos de Villalonquéjar, en Burgos', 'En un colegio de Burgos', 'En el centro de Valladolid'],
+    cuando: ['Ayer por la tarde, hacia las cinco', 'Hace una semana', 'No aparece en el texto'],
+    como:   ['Con un confinamiento: cerrar puertas y ventanas y quedarse en casa', 'Evacuando a todos en autobuses', 'Cortando la luz del barrio'],
+    porque: ['Por el humo tóxico que desprende el plástico al arder (la causa del fuego aún se desconoce)', 'Porque hubo muchos heridos', 'Porque lo provocaron unos jóvenes']
+  },
+  tema: 'El confinamiento de 3.000 vecinos de Burgos por el incendio de una nave industrial.',
+  temaClaves: [{l:'qué', k:['incendio','fuego','confinamiento','confinar']}, {l:'dónde', k:['burgos','nave']}],
+  resumen: 'Un incendio en una nave de reciclaje de plásticos de Burgos obliga a confinar a unos tres mil vecinos por la gran columna de humo tóxico que provoca, aunque no hay heridos. Decenas de bomberos tardan más de seis horas en apagarlo y piden a los vecinos que cierren puertas y ventanas. El Ayuntamiento activa el plan de emergencias, avisa por el móvil y suspende las clases en dos colegios cercanos. Al día siguiente el aire vuelve a ser normal y termina el confinamiento, mientras la policía investiga qué causó el fuego.',
+  resumenClaves: [
+    {l:'qué ha pasado', k:['incendio','fuego']},
+    {l:'dónde', k:['burgos','nave']},
+    {l:'la consecuencia (el confinamiento)', k:['confin','vecinos']},
+    {l:'el peligro del humo', k:['humo','toxic','gases']},
+    {l:'que no hay heridos', k:['herido']},
+    {l:'cómo termina', k:['investiga','causa','normal','termina']}
+  ],
+  f: {
+    hecho: 'el confinamiento de 3.000 vecinos de Burgos por el incendio de una nave industrial',
+    info: 'el incendio, las medidas tomadas para proteger a los vecinos y la investigación de sus causas',
+    leadDesde: 'Un incendio obligó', leadHasta: 'No se han registrado heridos',
+    enunciativa: 'El fuego comenzó hacia las cinco en una nave de reciclaje de plásticos',
+    tercera: 'la Policía Judicial investiga las causas del siniestro',
+    hechos: 'un incendio en una nave industrial y el confinamiento de los vecinos',
+    participantes: 'los vecinos de Villalonquéjar, los bomberos, su jefe Raúl Peña y el Ayuntamiento',
+    tiempo: '«ayer por la tarde», «hacia las cinco»',
+    espacio: 'en una nave de Villalonquéjar, en Burgos',
+    descCuando: 'describe la columna de humo',
+    habla: 'Raúl Peña, jefe del Servicio de Bomberos',
+    vocab: 'confinamiento, plan de emergencias, gases tóxicos'
+  }
+},
+{
+  id: 'escuela',
+  etiqueta: 'Sociedad', icono: '🏫',
+  periodico: 'La Voz del Moncayo',
+  firma: 'Soria · 10 SEP 2026 · La Voz del Moncayo',
+  titulo: 'Un pueblo de Soria reabre su {sin#1:escuela} quince años después gracias a la llegada de {dat:seis} familias',
+  subtitulo: 'Los {dat:nueve} alumnos de Fuentelmonge estrenaron ayer el aula, que estaba cerrada desde {dat:2011}',
+  ps: [
+    'El {sin#1:colegio} de {apo:Fuentelmonge, una localidad soriana de {dat:68} habitantes}, {pret:abrió} {cc:ayer} sus puertas por primera vez desde {dat:2011}. {dat:Nueve} {cam:alumnos} de entre {dat:3 y 11 años}, hijos de las {dat:seis} familias que {pret:se han instalado} en el pueblo {cc:durante el último año}, {pret:inauguraron} el {cam:curso} {cc:en una única aula}.',
+    'La reapertura {pres:es} {adj:posible} gracias a un programa de la Diputación que {pres:ofrece} vivienda {adj:barata} y ayudas a las familias que se trasladan a municipios {adj:pequeños}. {pas:Se han rehabilitado} {dat:cinco} casas y {pas:se ha habilitado} un espacio de {tec:teletrabajo} con conexión de {tec:fibra óptica}.',
+    '{dir:“Cuando cerró la escuela, pensamos que el pueblo se moría. Hoy, al oír a los niños en el patio, a más de uno se nos han saltado las lágrimas”}, {dic:confiesa} {apo:Pilar Gómez, alcaldesa de Fuentelmonge}. La {cam:maestra}, que {pres:imparte} clase a todos los {cam:cursos} a la vez, {dic:asegura} que el {tec:aula multigrado} {pres:tiene} ventajas: los mayores {pres:ayudan} a los pequeños y {eli|los mayores:aprenden} a explicar.',
+    '{con:Sin embargo}, el reto {pres:es} mantener la {sin#1:escuela} abierta. {pas:Se necesitan} al menos {dat:cuatro} alumnos para que la Junta de Castilla y León no {dei|la escuela:la} cierre de nuevo, {con:por lo que} el Ayuntamiento ya {pres:busca} nuevas familias. {con:Además}, {cc:el próximo año} {pas:se abrirá} {cc:en el antiguo ayuntamiento} una pequeña tienda {adj:rural}.'
+  ],
+  lead: [0],
+  w: {
+    que:    ['Un pueblo de Soria reabre su escuela después de quince años cerrada', 'Cierra la última escuela de Soria', 'Se construye un instituto nuevo en Soria'],
+    quien:  ['Nueve alumnos, hijos de seis familias recién llegadas a Fuentelmonge', 'La Junta de Castilla y León', 'Los alumnos de un instituto de Madrid'],
+    donde:  ['En Fuentelmonge, un pueblo de Soria de 68 habitantes', 'En la capital, Soria', 'No aparece en el texto'],
+    cuando: ['Ayer, el primer día de curso', 'En 2011', 'El próximo año'],
+    como:   ['Gracias a un programa de la Diputación con vivienda barata y ayudas', 'Gracias a una herencia millonaria', 'Uniendo dos pueblos vecinos'],
+    porque: ['Porque han llegado seis familias con niños', 'Porque lo ordenó un juez', 'No aparece en el texto']
+  },
+  tema: 'La reapertura de la escuela de un pueblo de Soria gracias a la llegada de nuevas familias.',
+  temaClaves: [{l:'qué', k:['reapertura','reabre','escuela','colegio']}, {l:'dónde', k:['soria','fuentelmonge','pueblo']}],
+  resumen: 'Fuentelmonge, un pequeño pueblo de Soria, vuelve a abrir su escuela, cerrada desde 2011, porque en el último año se han instalado seis familias con nueve niños. Lo ha hecho posible un plan provincial que facilita casas asequibles y ayudas económicas, además de un espacio para teletrabajar. La alcaldesa se emociona al ver de nuevo niños en el pueblo y la maestra destaca las ventajas de enseñar a todos los cursos juntos. Aun así, la escuela necesita un mínimo de alumnos para seguir abierta, por lo que el Ayuntamiento busca más familias.',
+  resumenClaves: [
+    {l:'qué ha pasado', k:['escuela','colegio','reabre','reapertura','abrir']},
+    {l:'dónde', k:['soria','fuentelmonge','pueblo']},
+    {l:'por qué (las familias nuevas)', k:['familias','ninos','alumnos']},
+    {l:'cómo ha sido posible', k:['diputacion','ayuda','vivienda','programa']},
+    {l:'desde cuándo estaba cerrada', k:['2011','quince']},
+    {l:'el reto de seguir abierta', k:['minimo','cuatro','seguir abierta','mas familias','nuevas familias']}
+  ],
+  f: {
+    hecho: 'la reapertura de la escuela de Fuentelmonge (Soria) gracias a la llegada de nuevas familias',
+    info: 'la reapertura de la escuela y lo que supone para un pueblo pequeño',
+    leadDesde: 'El colegio de Fuentelmonge', leadHasta: 'en una única aula',
+    enunciativa: 'La reapertura es posible gracias a un programa de la Diputación',
+    tercera: 'el Ayuntamiento ya busca nuevas familias',
+    hechos: 'la reapertura de la escuela de Fuentelmonge y la llegada de nuevas familias',
+    participantes: 'los nueve alumnos y sus familias, la alcaldesa Pilar Gómez y la maestra',
+    tiempo: '«ayer», el primer día de curso',
+    espacio: 'en Fuentelmonge, un pueblo de Soria',
+    descCuando: 'explica cómo es el aula multigrado',
+    habla: 'la alcaldesa Pilar Gómez',
+    vocab: 'aula multigrado, teletrabajo, fibra óptica'
+  }
+}
+];
+
+</script>
+<script>
+"use strict";
+/* ================= DATOS FIJOS ================= */
+const CATS = {
+  pas:{ic:'🧥',obj:'Capa de invisibilidad',r:'«Se» impersonal / pasiva refleja',p:'«se» + verbo: no se ve quién lo hace'},
+  dat:{ic:'🚂',obj:'Andén 9 ¾',r:'Datos y cifras',p:'números, fechas, cantidades'},
+  apo:{ic:'⚡',obj:'«Harry, el niño que vivió»',r:'Aposición',p:'un nombre + su explicación entre comas'},
+  dir:{ic:'📢',obj:'Vociferador',r:'Estilo directo',p:'las palabras exactas de alguien, entre comillas'},
+  dic:{ic:'🪶',obj:'Pluma que dicta',r:'Verbo dicendi',p:'verbo de decir: «ha dicho», «explica», «destaca»'},
+  cam:{ic:'🏆',obj:'Palabras del Quidditch',r:'Campo semántico',p:'muchas palabras del mismo tema'},
+  tec:{ic:'⚗️',obj:'Clase de Pociones',r:'Sustantivo técnico',p:'palabras de especialista'},
+  pret:{ic:'⏳',obj:'Giratiempos',r:'Pretérito perfecto simple o compuesto',p:'verbos en pasado: «halló», «ha confirmado»'},
+  pres:{ic:'📰',obj:'El Profeta de hoy',r:'Presente de indicativo',p:'verbos en presente: «identifica», «muestra»'},
+  adj:{ic:'🪄',obj:'Ollivander',r:'Adjetivos (descripción)',p:'palabras que pintan cómo es algo'},
+  cc:{ic:'🌀',obj:'Pensadero',r:'CC de tiempo y lugar',p:'cuándo y dónde pasa: «este jueves», «en Lleida»'},
+  con:{ic:'🔥',obj:'Red Flu',r:'Conector',p:'«pero», «según», «además», «sin embargo»…'},
+  sin:{ic:'🧪',obj:'Poción multijugos',r:'Sinónimos',p:'la misma cosa con otro nombre'},
+  eli:{ic:'💨',obj:'Desaparecerse',r:'Elipsis',p:'un verbo cuyo sujeto no aparece (está escondido)'},
+  dei:{ic:'🎯',obj:'Varita que señala',r:'Deíctico',p:'«donde», «su», «allí», «lo»… señalan algo ya dicho'}
+};
+const BLOQUES = ['Tema','Resumen','Tipología','Estructura','Comunicación','Modalidad','Lenguaje','Registro','Conclusión'];
+const HOUSES = {
+  gryffindor:{n:'Gryffindor',a:'#740001',b:'#d3a625',ic:'🦁'},
+  hufflepuff:{n:'Hufflepuff',a:'#8a6d00',b:'#ecb939',ic:'🦡'},
+  ravenclaw:{n:'Ravenclaw',a:'#0e1a40',b:'#b08d57',ic:'🦅'},
+  slytherin:{n:'Slytherin',a:'#1a472a',b:'#c0c0c0',ic:'🐍'}
+};
+const STEPS = [
+  {k:'lead',t:'Leer y estructura',ic:'🗺️'},
+  {k:'tr',t:'Tema y resumen',ic:'🍗'},
+  {k:'som',t:'Sombrero',ic:'🎩'},
+  {k:'caza',t:'Caza de objetos',ic:'🔎'},
+  {k:'tpl',t:'Escribe el comentario',ic:'✍️'}
+];
+const SOMBRERO = [
+  {q:'¿Qué tipo de texto es?',a:'Periodístico',d:['Literario','Científico'],e:'Sale en un periódico → texto periodístico.'},
+  {q:'¿De qué subgénero?',a:'Informativo (noticia)',d:['De opinión (columna)','Interpretativo (reportaje)'],e:'Cuenta un hecho reciente y de interés actual de forma objetiva → noticia.'},
+  {q:'¿Qué estructura tiene?',a:'Pirámide invertida',d:['Circular','Cronológica'],e:'De lo más general (titular y lead) a lo más particular (cuerpo). Como la portada de El Profeta.'},
+  {q:'¿Cómo es el emisor?',a:'Individual',d:['Colectivo','Bidireccional'],e:'Así lo pone el modelo de la profesora: emisor individual.'},
+  {q:'¿Y el receptor?',a:'Colectivo',d:['Individual','Único'],e:'Lo lee todo el mundo mágico… digo, todos los lectores del periódico.'},
+  {q:'¿Cómo es la comunicación?',a:'Unidireccional',d:['Bidireccional','Circular'],e:'Nadie puede contestar a El Profeta: va en una sola dirección.'},
+  {q:'¿Qué función del lenguaje predomina?',a:'Referencial',d:['Expresiva','Apelativa','Poética'],e:'Informa de forma objetiva. Hermione sí, Rita Skeeter no.'},
+  {q:'¿Qué modalidad predomina?',a:'Narración',d:['Argumentación','Descripción','Diálogo'],e:'Cuenta unos hechos con participantes, tiempo y espacio. El Pensadero.'},
+  {q:'¿Qué modalidad aparece por debajo (subyacente)?',a:'Descripción',d:['Argumentación','Diálogo'],e:'Cuando explica cómo es algo con adjetivos. Ollivander describiendo varitas.'},
+  {q:'¿Qué registro usa?',a:'Formal',d:['Coloquial','Vulgar'],e:'Vocabulario preciso y cuidado (si no fuera formal, sería estándar). Dumbledore en el banquete.'}
+];
+const CLOZE = [
+  {t:'Nos encontramos ante un texto [periodístico] de tipo [informativo], ya que se relata un hecho [reciente] y de interés actual.',d:{'periodístico':['literario','científico'],'informativo':['argumentativo','poético'],'reciente':['antiguo','imaginario']}},
+  {t:'Es, por tanto, una [noticia] en la que predomina la narración de unos hechos de forma [objetiva].',d:{'noticia':['columna','entrevista'],'objetiva':['subjetiva','divertida']}},
+  {t:'Como propio de este tipo de textos, se observa una estructura de «[pirámide invertida]» (de lo más general a lo más particular).',d:{'pirámide invertida':['estructura circular','orden alfabético']}},
+  {t:'Está dividida en un titular compuesto a su vez de un [título] y un [subtítulo].',d:{'título':['lead','cuerpo'],'subtítulo':['resumen','índice']}},
+  {t:'Destaca el uso de diferentes [tipografías] para marcar cada una de estas partes.',d:{'tipografías':['metáforas','fotografías']}},
+  {t:'Las primeras líneas podrían identificarse con el [lead], que responde a las [6 W].',d:{'lead':['cuerpo','titular'],'6 W':['3 W','10 W']}},
+  {t:'A continuación, se desarrolla el [cuerpo] de la noticia con la información del hecho más detallada.',d:{'cuerpo':['lead','titular']}},
+  {t:'Tenemos un emisor [individual], el receptor es [colectivo] y la comunicación es [unidireccional].',d:{'individual':['colectivo','anónimo'],'colectivo':['individual','único'],'unidireccional':['bidireccional','circular']}},
+  {t:'Cabe destacar la función [referencial], respondiendo al carácter [objetivo] del texto.',d:{'referencial':['expresiva','apelativa'],'objetivo':['subjetivo','poético']}},
+  {t:'Con el uso de oraciones [enunciativas], terceras personas y del presente de [indicativo].',d:{'enunciativas':['exclamativas','interrogativas'],'indicativo':['subjuntivo','imperativo']}},
+  {t:'En este caso el texto parte de la [narración] como modalidad predominante.',d:{'narración':['argumentación','descripción']}},
+  {t:'Se relatan unos hechos reales, con unos [participantes], que se enmarcan en un [tiempo] y en un espacio.',d:{'participantes':['lectores','personajes inventados'],'tiempo':['verso','capítulo']}},
+  {t:'También podemos justificar una modalidad subyacente, la [descriptiva], tras el uso de [adjetivos].',d:{'descriptiva':['dialogada','argumentativa'],'adjetivos':['conectores','verbos dicendi']}},
+  {t:'Se observa un estilo [directo] cuando se exponen las palabras de los expertos. Para ello, se usan verbos [dicendi].',d:{'directo':['indirecto','nominal'],'dicendi':['copulativos','impersonales']}},
+  {t:'Se ven ejemplos del lenguaje periodístico, como un predominante estilo [nominal] del campo [semántico] relacionado con el tema del texto.',d:{'nominal':['verbal','coloquial'],'semántico':['léxico','de Quidditch']}},
+  {t:'Aparecen recursos que expresan objetividad: construcciones impersonales o [pasivas reflejas], datos y cifras y [aposiciones] que aclaran conceptos.',d:{'pasivas reflejas':['oraciones exclamativas','primeras personas'],'aposiciones':['metáforas','interjecciones']}},
+  {t:'Encontramos recursos propios de la modalidad narrativa, como oraciones simples con abundantes [CC] que sitúan la acción.',d:{'CC':['CD','adjetivos']}},
+  {t:'El registro usado es [formal] con un vocabulario preciso y cuidado.',d:{'formal':['coloquial','vulgar']}},
+  {t:'El texto aparece totalmente [cohesionado]: conectores, sinónimos y mecanismos como la [elipsis] o los [deícticos].',d:{'cohesionado':['desordenado','argumentado'],'elipsis':['hipérbole','rima'],'deícticos':['epítetos','refranes']}},
+  {t:'Por todo lo demostrado, se confirma que estamos ante un texto periodístico de subgénero [informativo] (noticia) en el que predomina la modalidad [narrativa].',d:{'informativo':['de opinión','literario'],'narrativa':['argumentativa','dialogada']}}
+];
+
+/* ================= UTILIDADES ================= */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const norm = s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2300);}
+
+/* ================= ESTADO ================= */
+const KEY='entrenadorComentario.v1';
+let S={casa:null,puntos:0,n:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function ns(id){if(!S.n[id])S.n[id]={done:{},found:[],tema:'',resumen:'',blanks:{},w:{},lead:null,som:{}};return S.n[id];}
+function addPts(n,why){S.puntos=Math.max(0,S.puntos+n);save();paintHouse();if(n>0&&why){const h=S.casa?HOUSES[S.casa].n:'tu casa';toast(`${why} +${n} puntos para ${h}`);}}
+function paintHouse(){
+  const h=S.casa?HOUSES[S.casa]:null;
+  document.documentElement.style.setProperty('--acc',h?h.a:'#740001');
+  document.documentElement.style.setProperty('--acc2',h?h.b:'#d3a625');
+  $('#crest').textContent=h?h.ic:'⚡';
+  $('#pts').textContent=`${S.puntos} puntos${h?' · '+h.n:''}`;
+}
+function curso(p){const c=['Primer año','Segundo año','Tercer año','Cuarto año','Quinto año (TIMOS)','Sexto año','Séptimo año (ÉXTASIS)','Profesor/a de Hogwarts'];return c[Math.min(c.length-1,Math.floor(p/60))];}
+
+/* ================= PARSER DE MARCADO ================= */
+let annSeq=0;
+function parse(src){
+  let i=0;
+  function nodes(inner){
+    const out=[];let buf='';
+    while(i<src.length){
+      const c=src[i];
+      if(c==='{'){
+        const m=/^\{([a-z]+)(#\d+)?(\|[^:{}]*)?:/.exec(src.slice(i));
+        if(m){ if(buf){out.push({t:'x',s:buf});buf='';} i+=m[0].length;
+          const ch=nodes(true); out.push({t:'a',cat:m[1],grp:m[2]?m[2].slice(1):null,note:m[3]?m[3].slice(1):null,ch,id:'a'+(annSeq++)}); continue; }
+      }
+      if(c==='}'&&inner){i++;if(buf)out.push({t:'x',s:buf});return out;}
+      buf+=c;i++;
+    }
+    if(buf)out.push({t:'x',s:buf});return out;
+  }
+  return nodes(false);
+}
+const plain = ns_=>ns_.map(n=>n.t==='x'?n.s:plain(n.ch)).join('');
+function collect(nodes,arr,where){for(const n of nodes){if(n.t==='a'){arr.push({id:n.id,cat:n.cat,grp:n.grp,note:n.note,text:plain(n.ch),where});collect(n.ch,arr,where);}}}
+function renderNodes(nodes,hunt){
+  return nodes.map(n=>{
+    if(n.t==='x') return hunt? n.s.split(/(\s+)/).map(p=>/^\s+$/.test(p)||!p?p:`<span class="w">${esc(p)}</span>`).join('') : esc(n.s);
+    return hunt? `<span class="ann" data-id="${n.id}" data-cat="${n.cat}">${renderNodes(n.ch,hunt)}</span>` : renderNodes(n.ch,hunt);
+  }).join('');
+}
+const NEWS = window.NOTICIAS.map((d,ix)=>{
+  const P={tit:parse(d.titulo),sub:parse(d.subtitulo),ps:d.ps.map(parse)};
+  const anns=[];collect(P.tit,anns,'tit');collect(P.sub,anns,'sub');P.ps.forEach((p,k)=>collect(p,anns,'p'+k));
+  const text=[plain(P.tit),plain(P.sub),...P.ps.map(plain)];
+  return Object.assign({},d,{P,anns,num:ix+1,plainPs:P.ps.map(plain),plainTit:plain(P.tit),plainSub:plain(P.sub),allText:text.join(' ')});
+});
+const byId = id=>NEWS.find(n=>n.id===id);
+
+function paperHTML(n,{hunt=false,tapLead=false}={}){
+  return `<div class="paper" ${hunt?'id="huntPaper"':''}>
+    <div class="firma">${esc(n.firma)}</div>
+    <div class="tit">${hunt?renderNodes(n.P.tit,true):esc(n.plainTit)}</div>
+    <div class="sub">${hunt?renderNodes(n.P.sub,true):esc(n.plainSub)}</div>
+    ${n.P.ps.map((p,k)=>`<p data-k="${k}" class="${tapLead?'tapp':''}">${hunt?renderNodes(p,true):esc(n.plainPs[k])}</p>`).join('')}
+  </div>`;
+}
+const verNoticia = n=>`<details class="ver"><summary>📰 Ver la noticia</summary>${paperHTML(n)}</details>`;
+
+/* ================= NAVEGACIÓN ================= */
+let tab='inicio', curId=null, curStep=0;
+function go(t){if(t!=='memo'){memoSess=null;memoFree=null;}tab=t;$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));hideHints();render();window.scrollTo(0,0);}
+$$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+$('#houseBtn').onclick=()=>{tab='casa';render();};
+function render(){
+  const v=$('#view');
+  if(!S.casa&&tab!=='chuleta'){v.innerHTML=houseView();bindHouse();return;}
+  if(tab==='casa'){v.innerHTML=houseView();bindHouse();return;}
+  if(tab==='inicio')return renderInicio(v);
+  if(tab==='noticia')return curId?renderNoticia(v):renderPick(v);
+  if(tab==='repaso')return renderRepaso(v);
+  if(tab==='memo')return renderMemo(v);
+  if(tab==='chuleta')return renderChuleta(v);
+}
+
+/* ---------- casa ---------- */
+function houseView(){
+  return `<div class="card stack"><div style="text-align:center"><div class="big">🎩</div><h2>El Sombrero Seleccionador</h2>
+  <p class="muted">Elige tu casa. Cada cosa que hagas bien le dará puntos.</p></div>
+  <div class="houses">${Object.entries(HOUSES).map(([k,h])=>`<button data-h="${k}" style="background:${h.a};box-shadow:inset 0 -4px 0 ${h.b}">${h.ic}<br>${h.n}</button>`).join('')}</div></div>`;
+}
+function bindHouse(){$$('[data-h]').forEach(b=>b.onclick=()=>{S.casa=b.dataset.h;save();paintHouse();toast(`¡${HOUSES[S.casa].n}!`);go('inicio');});}
+
+/* ---------- inicio ---------- */
+function renderInicio(v){
+  v.innerHTML=`<div class="stack">
+    <div class="card"><div class="row" style="justify-content:space-between"><div><h2>Hola, mago/a del comentario</h2>
+      <div class="muted">Nivel: <b>${curso(S.puntos)}</b> · ${S.puntos} puntos</div></div><div class="big">${S.casa?HOUSES[S.casa].ic:'⚡'}</div></div>
+      <p class="small muted" style="margin:8px 0 0">Cada noticia tiene 5 pasos: leer y estructura, tema y resumen, Sombrero, caza de objetos mágicos y escribir el comentario entero.</p></div>
+    <div class="mnemo"><b>T</b>om <b>R</b>iddle <b>T</b>enía <b>E</b>scondida <b>C</b>ada <b>M</b>aldad en <b>L</b>ugares <b>R</b>ealmente <b>C</b>uriosos</div>
+    <h3>📰 Noticias para practicar</h3>
+    <div class="nlist">${NEWS.map(newsItem).join('')}</div>
+    <h3>🧠 Repaso rápido (5 minutos)</h3>
+    <div class="row"><button class="btn ghost" data-rep="orden">Orden de los bloques</button><button class="btn ghost" data-rep="frases">Frases fijas</button><button class="btn ghost" data-rep="objeto">¿Qué objeto mágico es?</button><button class="btn ghost" data-rep="sombrero">Sombrero</button><button class="btn gold" id="goMemo">🪄 Memorizar frases fijas</button></div>
+  </div>`;
+  bindNewsItems(v);
+  $$('[data-rep]',v).forEach(b=>b.onclick=()=>{repMode=b.dataset.rep;go('repaso');});
+  $('#goMemo').onclick=()=>go('memo');
+}
+function newsItem(n){
+  const st=ns(n.id);const d=STEPS.map(s=>`<i class="${st.done[s.k]?'on':''}"></i>`).join('');
+  return `<button class="nitem" data-n="${n.id}"><div class="big" style="font-size:30px">${n.icono||['🐐','🦅','🌧️','📚','🏔️'][n.num-1]||'📰'}</div>
+    <div style="flex:1"><span class="pill">${n.num}. ${esc(n.etiqueta)}</span><div class="t">${esc(n.plainTit)}</div><div class="dots">${d}</div></div></button>`;
+}
+function bindNewsItems(v){$$('[data-n]',v).forEach(b=>b.onclick=()=>{curId=b.dataset.n;const st=ns(curId);curStep=Math.max(0,STEPS.findIndex(s=>!st.done[s.k]));if(curStep<0)curStep=0;go('noticia');});}
+function renderPick(v){v.innerHTML=`<div class="stack"><h2>Elige una noticia</h2><div class="nlist">${NEWS.map(newsItem).join('')}</div></div>`;bindNewsItems(v);}
+
+/* ---------- noticia: cabecera de pasos ---------- */
+function renderNoticia(v){
+  const n=byId(curId),st=ns(n.id);
+  v.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn ghost" id="back">← Noticias</button><span class="pill">${n.num}. ${esc(n.etiqueta)}</span></div>
+    <div class="steps">${STEPS.map((s,i)=>`<button class="step ${st.done[s.k]?'done':''}" data-s="${i}" aria-current="${i===curStep}"><span class="n">${st.done[s.k]?'✓':i+1}</span>${s.ic} ${s.t}</button>`).join('')}</div>
+    <div id="stepBody"></div>`;
+  $('#back').onclick=()=>{curId=null;go('inicio');};
+  $$('[data-s]',v).forEach(b=>b.onclick=()=>{curStep=+b.dataset.s;hideHints();renderNoticia(v);});
+  const body=$('#stepBody');
+  [stepLead,stepTR,stepSom,stepCaza,stepTpl][curStep](body,n,st);
+}
+function finishStep(k,pts,label){
+  const st=ns(curId);
+  if(!st.done[k]){st.done[k]=true;save();if(pts)addPts(pts,label||'¡Paso completado!');}
+  if(curStep<STEPS.length-1){curStep++;}
+  renderNoticia($('#view'));window.scrollTo(0,0);
+}
+const nextBtn=(k,pts,txt)=>`<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn gold" data-next="${k}" data-pts="${pts}">${txt||'Siguiente paso →'}</button></div>`;
+function bindNext(el){$$('[data-next]',el).forEach(b=>b.onclick=()=>finishStep(b.dataset.next,+b.dataset.pts));}
+
+/* ---------- paso 1: lead + 6W ---------- */
+const WLAB={que:'¿Qué ha pasado?',quien:'¿Quién?',donde:'¿Dónde?',cuando:'¿Cuándo?',como:'¿Cómo?',porque:'¿Por qué? (o por qué es importante)'};
+function stepLead(el,n,st){
+  el.innerHTML=`<div class="stack">
+    <div class="card"><h2>🗺️ Leer y estructura</h2>
+      <p class="muted" style="margin:4px 0 0">1) Lee la noticia <b>dos veces</b>. 2) <b>Toca el párrafo o párrafos que forman el lead</b>: las primeras líneas que responden a las 6 W. 3) Contesta al Mapa del Merodeador.</p></div>
+    ${paperHTML(n,{tapLead:true})}
+    <div class="row"><button class="btn" id="chkLead">Comprobar el lead</button><span id="leadMsg" class="small"></span></div>
+    <div class="card" id="wBox"><h3 style="margin-top:0">🗺️ El Mapa del Merodeador: las 6 W</h3><div id="wQs"></div></div>
+    <div id="leadNext"></div></div>`;
+  const sel=new Set(st.lead||[]);
+  const paint=()=>$$('.paper p',el).forEach(p=>p.classList.toggle('sel',sel.has(+p.dataset.k)));
+  $$('.paper p',el).forEach(p=>p.onclick=()=>{const k=+p.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);paint();});
+  paint();
+  $('#chkLead').onclick=()=>{
+    const ok=sel.size===n.lead.length&&n.lead.every(k=>sel.has(k));
+    $$('.paper p',el).forEach(p=>{const k=+p.dataset.k;p.classList.remove('sel','good','wrong');if(sel.has(k))p.classList.add(n.lead.includes(k)?'good':'wrong');else if(n.lead.includes(k)&&!ok)p.classList.add('wrong');});
+    if(ok){$('#leadMsg').innerHTML='✅ ¡Exacto! El lead es el primer párrafo: ahí está lo esencial. Lo demás es el <b>cuerpo</b>.';if(st.lead===null||st.lead==='x'){addPts(5,'¡Lead encontrado!');}st.lead=[...sel];save();}
+    else{$('#leadMsg').innerHTML='❌ Todavía no. Pista: el lead son solo las primeras líneas, las que responden a qué, quién, dónde y cuándo.';if(st.lead===null){st.lead='x';save();}}
+  };
+  const wq=$('#wQs');
+  wq.innerHTML=Object.keys(WLAB).map(k=>{
+    const [a,...d]=n.w[k];const opts=shuffle([a,...d]);
+    return `<div class="q" data-w="${k}"><div class="qt">${WLAB[k]}</div><div class="opts">${opts.map(o=>`<button class="opt" data-a="${o===a?1:0}">${esc(o)}</button>`).join('')}</div></div>`;
+  }).join('');
+  $$('.q',wq).forEach(q=>{
+    const k=q.dataset.w;
+    if(st.w[k]==='ok'){$$('.opt',q).forEach(b=>{b.disabled=true;if(b.dataset.a==='1')b.classList.add('right');});}
+    $$('.opt',q).forEach(b=>b.onclick=()=>{
+      if(b.dataset.a==='1'){$$('.opt',q).forEach(x=>x.disabled=true);b.classList.add('right');if(!st.w[k]){addPts(2,'¡Bien visto!');}st.w[k]='ok';save();checkW();}
+      else{b.classList.add('wrong');b.disabled=true;if(!st.w[k]){st.w[k]='fail';save();}}
+    });
+  });
+  function checkW(){const all=Object.keys(WLAB).every(k=>st.w[k]==='ok');$('#leadNext').innerHTML=all?nextBtn('lead',5):'';bindNext(el);}
+  checkW();
+}
+
+/* ---------- paso 2: tema y resumen ---------- */
+function ngramCopies(text,n){
+  const src=norm(n.allText).split(' ');const set=new Set();for(let i=0;i+8<=src.length;i++)set.add(src.slice(i,i+8).join(' '));
+  const u=norm(text).split(' ');const hits=[];for(let i=0;i+8<=u.length;i++){const g=u.slice(i,i+8).join(' ');if(set.has(g))hits.push(g);}
+  return hits;
+}
+function claves(text,groups){const t=' '+norm(text)+' ';return groups.map(g=>({l:g.l,ok:g.k.some(k=>t.includes(norm(k)))}));}
+const OPINION=['creo','pienso','opino','me parece','en mi opinion','yo ','nosotros','increible','genial','me gusta','deberian'];
+function stepTR(el,n,st){
+  el.innerHTML=`<div class="stack">
+    ${verNoticia(n)}
+    <div class="card"><h2>📖 Tema: el título del capítulo</h2>
+      <p class="muted small" style="margin:2px 0 8px">Una sola línea que empiece por un sustantivo: «El hallazgo de…», «El rescate de…».</p>
+      <input class="txt" id="tema" placeholder="El / La … de …" value="${esc(st.tema)}">
+      <div class="row" style="margin-top:8px"><button class="btn" id="chkTema">Comprobar</button></div><div id="temaOut"></div></div>
+    <div class="card"><h2>🍗 Resumen: cuéntaselo a Ron</h2>
+      <p class="muted small" style="margin:2px 0 8px">Entre 5 y 6 líneas (unas 60-110 palabras), con <b>tus palabras</b>, en 3ª persona y sin opinar. Sigue el orden de las 6 W.</p>
+      <textarea id="res" placeholder="Escribe aquí tu resumen…">${esc(st.resumen)}</textarea>
+      <div class="row small muted" style="margin-top:4px"><span id="wc"></span></div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="chkRes">Comprobar</button></div><div id="resOut"></div></div>
+    <div id="trNext"></div></div>`;
+  const tema=$('#tema'),res=$('#res');
+  const wc=()=>{const c=norm(res.value).split(' ').filter(Boolean).length;$('#wc').textContent=`${c} palabras`;};
+  wc();
+  tema.oninput=()=>{st.tema=tema.value;save();};
+  res.oninput=()=>{st.resumen=res.value;save();wc();};
+  let temaOk=!!st.done.tr, resOk=!!st.done.tr;
+  $('#chkTema').onclick=()=>{
+    const t=tema.value.trim();const words=norm(t).split(' ').filter(Boolean);
+    const L=[];
+    L.push(words.length>=3&&words.length<=20?['ok','Es corto: una sola línea.']:['no',words.length<3?'Es demasiado corto.':'Es demasiado largo: el tema cabe en una línea.']);
+    L.push(/^(el|la|los|las|un|una)$/.test(words[0]||'')?['ok','Empieza con un sustantivo («El…», «La…»).']:['no','Empieza mejor con «El…» o «La…» + sustantivo (hallazgo, rescate, nacimiento…).']);
+    claves(t,n.temaClaves).forEach(c=>L.push(c.ok?['ok',`Dice ${c.l}.`]:['no',`Falta ${c.l}.`]));
+    if(OPINION.some(o=>(' '+norm(t)+' ').includes(' '+o)))L.push(['warn','Sin opiniones: el tema solo dice de qué va.']);
+    const good=L.every(x=>x[0]==='ok');
+    $('#temaOut').innerHTML=`<ul class="checks">${L.map(x=>`<li class="${x[0]}">${x[1]}</li>`).join('')}</ul><div class="model"><b>Tema de ejemplo:</b> ${esc(n.tema)}</div>`;
+    if(good&&!temaOk){temaOk=true;addPts(5,'¡Buen tema!');}
+    checkNext();
+  };
+  $('#chkRes').onclick=()=>{
+    const t=res.value.trim();const c=norm(t).split(' ').filter(Boolean).length;const L=[];
+    L.push(c>=55&&c<=130?['ok',`Buena longitud (${c} palabras).`]:['no',c<55?`Muy corto (${c} palabras): te faltan cosas importantes.`:`Muy largo (${c} palabras): quédate con lo esencial.`]);
+    claves(t,n.resumenClaves).forEach(k=>L.push(k.ok?['ok',`Cuentas ${k.l}.`]:['no',`¿Y ${k.l}?`]));
+    const cp=ngramCopies(t,n);
+    L.push(cp.length?['warn',`Has copiado ${cp.length>1?'frases':'una frase'} casi igual que la noticia («${esc(cp[0])}…»). Dilo con tus palabras.`]:['ok','No copias frases de la noticia.']);
+    if(/[«“"]/.test(t))L.push(['warn','No pongas citas entre comillas en el resumen.']);
+    const op=OPINION.filter(o=>(' '+norm(t)+' ').includes(' '+o));
+    L.push(op.length?['warn',`Parece que opinas o hablas en 1ª persona («${op[0].trim()}»). El resumen es objetivo.`]:['ok','Es objetivo, sin opiniones.']);
+    const fails=L.filter(x=>x[0]!=='ok').length;
+    $('#resOut').innerHTML=`<ul class="checks">${L.map(x=>`<li class="${x[0]}">${x[1]}</li>`).join('')}</ul>
+      <details style="margin-top:8px"><summary><b>Ver un resumen de ejemplo</b> (compáralo con el tuyo)</summary><div class="model">${esc(n.resumen)}</div></details>`;
+    if(fails<=1&&!resOk){resOk=true;addPts(10,'¡Resumen aprobado!');}
+    checkNext();
+  };
+  function checkNext(){$('#trNext').innerHTML=(temaOk&&resOk)?nextBtn('tr',5):`<p class="small muted" style="text-align:right">Cuando el tema y el resumen salgan casi todo en verde, podrás pasar al siguiente paso.</p>`;bindNext(el);}
+  checkNext();
+}
+
+/* ---------- paso 3: sombrero ---------- */
+function stepSom(el,n,st){
+  el.innerHTML=`<div class="stack"><div class="card"><h2>🎩 El Sombrero Seleccionador</h2>
+    <p class="muted small" style="margin:2px 0 0">Clasifica el texto. Estas respuestas son casi siempre iguales en todas las noticias: apréndetelas.</p></div>
+    <div class="card" id="somQs"></div><div id="somNext"></div></div>`;
+  const box=$('#somQs');
+  box.innerHTML=SOMBRERO.map((q,i)=>`<div class="q" data-i="${i}"><div class="qt">${i+1}. ${q.q}</div><div class="opts">${shuffle([q.a,...q.d]).map(o=>`<button class="opt" data-a="${o===q.a?1:0}">${esc(o)}</button>`).join('')}</div><div class="expl" hidden>${q.e}</div></div>`).join('');
+  $$('.q',box).forEach(qe=>{
+    const i=qe.dataset.i;
+    const solve=()=>{$$('.opt',qe).forEach(x=>{x.disabled=true;if(x.dataset.a==='1')x.classList.add('right');});$('.expl',qe).hidden=false;};
+    if(st.som[i]==='ok')solve();
+    $$('.opt',qe).forEach(b=>b.onclick=()=>{
+      if(b.dataset.a==='1'){solve();if(!st.som[i])addPts(1,'');st.som[i]='ok';save();check();}
+      else{b.classList.add('wrong');b.disabled=true;if(!st.som[i]){st.som[i]='fail';save();}}
+    });
+  });
+  function check(){const all=SOMBRERO.every((q,i)=>st.som[i]==='ok');$('#somNext').innerHTML=all?nextBtn('som',5,'¡Clasificado! Siguiente paso →'):'';bindNext(el);}
+  check();
+}
+
+/* ---------- paso 4: caza ---------- */
+let huntCat=null;
+function stepCaza(el,n,st){
+  const cats=Object.keys(CATS).filter(c=>n.anns.some(a=>a.cat===c));
+  if(!huntCat||!cats.includes(huntCat))huntCat=cats[0];
+  el.innerHTML=`<div class="stack">
+    <div class="card"><h2>🔎 La caza de objetos mágicos</h2>
+      <p class="muted small" style="margin:2px 0 0"><b>1)</b> Elige un objeto mágico. <b>2)</b> Toca en la noticia las palabras donde lo veas. Cada objeto encontrado da puntos. Cuando encuentres al menos <b>dos de cada tres</b>, podrás pasar al siguiente paso.</p></div>
+    <div class="hunt-bar"><div class="chips" id="chips"></div><div class="selinfo" id="selinfo"></div></div>
+    ${paperHTML(n,{hunt:true})}
+    <div class="row"><button class="btn ghost" id="reveal">👁️ Ver los que me faltan de este objeto</button><span class="small muted" id="tot"></span></div>
+    <div id="cazaNext"></div></div>`;
+  const found=new Set(st.found);
+  const paintFound=()=>{$$('.ann',el).forEach(a=>{const f=found.has(a.dataset.id);a.classList.toggle('found',f);[...a.classList].filter(c=>c.startsWith('c-')).forEach(c=>a.classList.remove(c));if(f)a.classList.add('c-'+a.dataset.cat);});};
+  const paintChips=()=>{
+    const sc0=$('#chips').scrollLeft;
+    $('#chips').innerHTML=cats.map(c=>{const tot=n.anns.filter(a=>a.cat===c).length,f=n.anns.filter(a=>a.cat===c&&found.has(a.id)).length;
+      return `<button class="chip ${f===tot?'full':''}" data-c="${c}" aria-pressed="${c===huntCat}" title="${esc(CATS[c].r)}"><span class="ic">${CATS[c].ic}</span>${esc(CATS[c].obj)}<span class="cnt">${f}/${tot}</span></button>`;}).join('');
+    $$('.chip',el).forEach(b=>b.onclick=()=>{huntCat=b.dataset.c;$$('.ann.reveal',el).forEach(a=>a.classList.remove('reveal'));paintChips();});
+    $('#chips').scrollLeft=sc0;
+    const C=CATS[huntCat];$('#selinfo').innerHTML=`${C.ic} <b>${esc(C.obj)}</b> = <b>${esc(C.r)}</b> · <span class="muted">${esc(C.p)}</span>`;
+    const tot=n.anns.length,f=found.size;$('#tot').textContent=`Llevas ${f} de ${tot} objetos.`;
+    const ok=f>=Math.ceil(tot*2/3);$('#cazaNext').innerHTML=ok?nextBtn('caza',10,'¡Caza superada! Siguiente paso →'):'';bindNext(el);
+  };
+  paintFound();paintChips();
+  $('#huntPaper').onclick=e=>{
+    const w=e.target.closest('.w');if(!w)return;
+    const anc=[];let p=w.parentElement;while(p&&p.id!=='huntPaper'){if(p.classList.contains('ann'))anc.push(p);p=p.parentElement;}
+    const m=anc.find(a=>a.dataset.cat===huntCat);
+    if(m){
+      const a=n.anns.find(x=>x.id===m.dataset.id);
+      if(found.has(a.id)){toast('Ese ya lo tenías 😉');return;}
+      found.add(a.id);st.found=[...found];save();paintFound();paintChips();m.classList.remove('reveal');
+      let extra='';
+      if(a.cat==='eli')extra=` · sujeto escondido: «${a.note}»`;
+      if(a.cat==='dei')extra=` · señala a: «${a.note}»`;
+      if(a.cat==='sin'){const pals=n.anns.filter(x=>x.cat==='sin'&&x.grp===a.grp).map(x=>x.text);extra=` · familia: ${[...new Set(pals)].join(' / ')}`;}
+      addPts(2,`${CATS[a.cat].ic} ¡${CATS[a.cat].r}!${extra} ·`);
+    } else if(anc.length){toast('👀 Ahí hay un objeto mágico… pero no es ese. Prueba con otro.');}
+    else toast(`${CATS[huntCat].ic} Ahí no está. Busca en otro sitio.`);
+  };
+  $('#reveal').onclick=()=>{const miss=$$(`.ann[data-cat="${huntCat}"]`,el).filter(a=>!found.has(a.dataset.id));
+    if(!miss.length){toast('¡Ya los tienes todos de este objeto!');return;}
+    miss.forEach(a=>a.classList.add('reveal'));miss[0].scrollIntoView({behavior:'smooth',block:'center'});toast('Te los marco con una línea discontinua: tócalos para cogerlos (sin puntos extra 😅).');
+    st.revealed=(st.revealed||0)+1;save();};
+}
+
+/* ---------- paso 5: plantilla ---------- */
+const A=(n,c)=>[...new Set(n.anns.filter(a=>a.cat===c).map(a=>a.text))];
+const firstWords=(s,k)=>s.replace(/^[“"«]/,'').split(/\s+/).slice(0,k).join(' ');
+const lastWords=(s,k)=>{const w=s.replace(/[”"»]$/,'').split(/\s+/);return w.slice(-k).join(' ');};
+const BL = {
+  periodico:{l:'Nombre del periódico',h:n=>[n.periodico]},
+  hecho:{l:'El hecho del que trata (el tema)',h:n=>[n.f.hecho]},
+  info:{l:'¿De qué quiere informar?',h:n=>[n.f.info]},
+  titulo:{l:'El título',h:n=>[n.plainTit]},
+  subtitulo:{l:'El subtítulo',h:n=>[n.plainSub]},
+  leadDesde:{l:'Primeras palabras del lead',h:n=>[n.f.leadDesde]},
+  leadHasta:{l:'Últimas palabras del lead',h:n=>[n.f.leadHasta]},
+  w_que:{l:'Qué',h:n=>[n.w.que[0]]}, w_quien:{l:'Quién',h:n=>[n.w.quien[0]]}, w_donde:{l:'Dónde',h:n=>[n.w.donde[0]]},
+  w_cuando:{l:'Cuándo',h:n=>[n.w.cuando[0]]}, w_como:{l:'Cómo',h:n=>[n.w.como[0]]}, w_porque:{l:'Por qué',h:n=>[n.w.porque[0]]},
+  enunciativa:{l:'Una oración enunciativa',h:n=>[n.f.enunciativa]},
+  tercera:{l:'Un ejemplo de tercera persona',h:n=>[n.f.tercera]},
+  presente:{l:'Un verbo en presente (📰 El Profeta de hoy)',h:n=>A(n,'pres')},
+  datos:{l:'Un dato o cifra (🚂 Andén 9 ¾)',h:n=>A(n,'dat')},
+  se:{l:'Un «se» impersonal o pasiva refleja (🧥 Capa)',h:n=>A(n,'pas')},
+  hechos:{l:'¿Qué hechos se cuentan?',h:n=>[n.f.hechos]},
+  participantes:{l:'¿Quiénes participan?',h:n=>[n.f.participantes]},
+  tiempo:{l:'¿Cuándo? (marca de tiempo)',h:n=>[n.f.tiempo]},
+  espacio:{l:'¿Dónde? (espacio)',h:n=>[n.f.espacio]},
+  descCuando:{l:'¿Cuándo describe algo?',h:n=>[n.f.descCuando]},
+  adjetivos:{l:'Adjetivos (🪄 Ollivander)',h:n=>A(n,'adj')},
+  habla:{l:'¿Quién habla en estilo directo?',h:n=>[n.f.habla]},
+  dirDesde:{l:'Primeras palabras de la cita (📢)',h:n=>A(n,'dir').map(s=>firstWords(s,3))},
+  dirHasta:{l:'Últimas palabras de la cita (📢)',h:n=>A(n,'dir').map(s=>lastWords(s,4))},
+  dicendi:{l:'Verbos dicendi (🪶)',h:n=>A(n,'dic')},
+  campo:{l:'Palabras del campo semántico (🏆)',h:n=>A(n,'cam')},
+  tecnico:{l:'Sustantivos técnicos (⚗️)',h:n=>A(n,'tec')},
+  preterito:{l:'Pretéritos (⏳ Giratiempos)',h:n=>A(n,'pret')},
+  pasiva:{l:'Impersonales o pasivas reflejas (🧥)',h:n=>A(n,'pas')},
+  datos2:{l:'Datos y cifras (🚂)',h:n=>A(n,'dat')},
+  aposicion:{l:'Aposición (⚡ «Harry, el niño que vivió»)',h:n=>A(n,'apo')},
+  cc:{l:'CC que sitúan la acción (🌀 Pensadero)',h:n=>A(n,'cc')},
+  vocab:{l:'Vocabulario preciso y cuidado',h:n=>[n.f.vocab]},
+  conector:{l:'Conectores (🔥 Red Flu)',h:n=>A(n,'con')},
+  sin1:{l:'Sinónimo 1 (🧪 multijugos)',h:n=>A(n,'sin')}, sin2:{l:'Sinónimo 2 (🧪 de la misma familia)',h:n=>A(n,'sin')},
+  elipsis:{l:'Verbo con el sujeto escondido (💨)',h:n=>A(n,'eli')},
+  elipsisSujeto:{l:'¿Qué sujeto se ha escondido?',h:n=>[...new Set(n.anns.filter(a=>a.cat==='eli').map(a=>a.note))]},
+  deictico:{l:'Deíctico (🎯 varita que señala)',h:n=>A(n,'dei')},
+  deicticoRef:{l:'¿A qué señala el deíctico?',h:n=>[...new Set(n.anns.filter(a=>a.cat==='dei').map(a=>a.text+' = '+a.note))]}
+};
+const TPL = [
+  {t:'TIPOLOGÍA',i:'🎩 Sombrero',p:['Nos encontramos ante un texto periodístico (',['periodico'],') de tipo informativo, ya que se relata un hecho reciente y de interés actual (',['hecho','l'],'). Es, por tanto, una noticia en la que predomina la narración de unos hechos de forma objetiva; se quiere dar una información acerca de ',['info','l'],'.']},
+  {t:'ESTRUCTURA',i:'📰 El Profeta + 🗺️ Mapa',p:['Como propio de este tipo de textos, se observa una estructura de «pirámide invertida» (de lo más general a lo más particular), dividida en un titular compuesto a su vez de un título «',['titulo','l'],'» y un subtítulo «',['subtitulo','l'],'». Destaca el uso de diferentes tipografías para marcar cada una de estas partes. Además, las primeras líneas (desde «',['leadDesde'],'» hasta «',['leadHasta'],'») podrían identificarse con el lead, que responde a las 6 W (qué: ',['w_que','m'],'; quién: ',['w_quien','m'],'; dónde: ',['w_donde','m'],'; cuándo: ',['w_cuando','m'],'; cómo: ',['w_como','m'],'; por qué: ',['w_porque','m'],'). A continuación, se desarrolla el cuerpo de la noticia con la información del hecho más detallada.']},
+  {t:'COMUNICACIÓN',i:'🦉 El Profeta + Hermione',p:['Al ser el canal de transmisión un medio de comunicación (',['periodico'],'), tenemos un emisor individual, el receptor es colectivo y la comunicación es unidireccional. Estamos ante un único proceso comunicativo. Teniendo en cuenta que es un género de información, cabe destacar la función referencial, respondiendo al carácter objetivo del texto, con el uso de oraciones enunciativas «',['enunciativa','m'],'», terceras personas «',['tercera','m'],'», presente de indicativo «',['presente'],'», datos «',['datos'],'» y uso de «se» impersonal o pasiva refleja «',['se'],'».']},
+  {t:'MODALIDAD',i:'🌀 Pensadero · 🪄 Ollivander · 📢 Vociferador',p:['En este caso el texto parte de la narración como modalidad predominante. Se relatan unos hechos reales (',['hechos','l'],'), con unos participantes (',['participantes','l'],'). Por otra parte, los hechos se enmarcan en un tiempo (',['tiempo','m'],') y en un espacio (',['espacio','m'],'). También podemos justificar una modalidad subyacente, la descriptiva, cuando ',['descCuando','m'],' y tras el uso de adjetivos «',['adjetivos'],'». Por otra parte, se observa un estilo directo cuando se exponen las palabras de ',['habla','m'],' desde «',['dirDesde'],'» hasta «',['dirHasta'],'». Para ello, se usan verbos dicendi como «',['dicendi'],'».']},
+  {t:'LENGUAJE PERIODÍSTICO',i:'🔎 caza de objetos',p:['Se ven claramente ejemplos del lenguaje periodístico, como un predominante estilo nominal del campo semántico relacionado con el tema del texto; así aparecen palabras como «',['campo','m'],'» y algunos sustantivos técnicos como «',['tecnico'],'». Al ser un texto de información, aparecen recursos lingüísticos que expresan objetividad: uso de formas del indicativo como el pretérito perfecto simple o compuesto «',['preterito'],'», construcciones impersonales o pasivas reflejas «',['pasiva'],'», datos y cifras «',['datos2'],'» y aposiciones que aclaran conceptos «',['aposicion','l'],'». Además, encontramos recursos propios de la modalidad narrativa, como oraciones simples con abundantes CC que sitúan la acción «',['cc','m'],'».']},
+  {t:'REGISTRO Y COHESIÓN',i:'🧙 Dumbledore · 🔥 · 🧪 · 💨 · 🎯',p:['El registro usado es formal, con un vocabulario preciso y cuidado «',['vocab'],'». El texto aparece totalmente cohesionado y se destaca el uso de conectores como «',['conector'],'», sinónimos «',['sin1'],' / ',['sin2'],'» y mecanismos gramaticales como la elipsis de sujeto «',['elipsis'],'», donde se elide el sujeto «',['elipsisSujeto'],'», o deícticos «',['deictico'],'» (',['deicticoRef','m'],').']},
+  {t:'CONCLUSIÓN',i:'🗺️ travesura realizada',p:['Por todo lo demostrado, se confirma que estamos ante un texto periodístico de subgénero informativo (noticia) en el que predomina la modalidad narrativa.']}
+];
+let hintTarget=null;
+function stepTpl(el,n,st){
+  el.innerHTML=`<div class="stack">
+    <div class="card"><h2>✍️ Escribe el comentario entero</h2>
+      <p class="muted small" style="margin:2px 0 0">Lo <b>rojo</b> son las frases fijas: léelas en voz alta hasta que te las sepas. Rellena los huecos amarillos con ejemplos de la noticia. Si te atascas, al tocar un hueco salen <b>pistas</b> abajo.</p></div>
+    ${verNoticia(n)}
+    <div class="card">
+      <div class="tpl-block"><h4>TEMA <i>📖</i></h4><div class="tpl-text">${esc(st.tema)||'<span class="muted">(escríbelo en el paso «Tema y resumen»)</span>'}</div></div>
+      <div class="tpl-block"><h4>RESUMEN <i>🍗</i></h4><div class="tpl-text" style="line-height:1.6">${esc(st.resumen)||'<span class="muted">(escríbelo en el paso «Tema y resumen»)</span>'}</div></div>
+      <div class="tpl-block"><h4 style="background:var(--acc2);color:#2a1d14">CARACTERIZACIÓN (tipología y modalidad)</h4></div>
+      ${TPL.map(b=>`<div class="tpl-block"><h4>${b.t} <i>${b.i}</i></h4><div class="tpl-text">${b.p.map(x=>typeof x==='string'?`<span class="fx">${esc(x)}</span>`:`<input class="blank ${x[1]||''}" data-b="${x[0]}" value="${esc(st.blanks[x[0]]||'')}" placeholder="…" autocomplete="off">`).join('')}</div></div>`).join('')}
+      <div class="row"><button class="btn" id="tplChk">Comprobar huecos</button><button class="btn gold" id="tplShow">📜 Ver mi comentario completo</button></div>
+      <div id="tplMsg" class="small" style="margin-top:8px"></div>
+    </div>
+    <div class="card" id="finalBox" hidden><div class="row" style="justify-content:space-between"><h2>📜 Tu comentario</h2><button class="btn ghost" id="copy">Copiar</button></div><div class="final" id="final"></div></div>
+    <div id="tplNext"></div></div>`;
+  $$('input.blank',el).forEach(inp=>{
+    inp.oninput=()=>{const k=inp.dataset.b;st.blanks[k]=inp.value;$$(`input.blank[data-b="${k}"]`,el).forEach(o=>{if(o!==inp)o.value=inp.value;});inp.classList.remove('empty');save();};
+    inp.onfocus=()=>showHints(inp,n);
+  });
+  $('#tplChk').onclick=()=>{
+    const empty=$$('input.blank',el).filter(i=>!i.value.trim());empty.forEach(i=>i.classList.add('empty'));
+    $('#tplMsg').innerHTML=empty.length?`❌ Te faltan <b>${empty.length}</b> huecos (en rojo). Si un objeto mágico no aparece en la noticia, escribe «—» y en el examen te saltas esa parte.`:'✅ ¡Todos los huecos rellenos! Mira tu comentario completo.';
+    if(empty.length)empty[0].scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  $('#tplShow').onclick=()=>{
+    const val=k=>(st.blanks[k]||'').trim()||'______';
+    const body=TPL.map(b=>b.p.map(x=>typeof x==='string'?x:val(x[0])).join('')).join('\n\n');
+    const txt=`TEMA:\n${st.tema||'______'}\n\nRESUMEN:\n${st.resumen||'______'}\n\nCARACTERIZACIÓN (tipología y modalidad):\n${body}`;
+    $('#final').textContent=txt;$('#finalBox').hidden=false;hideHints();$('#finalBox').scrollIntoView({behavior:'smooth'});
+    $('#copy').onclick=()=>{navigator.clipboard?.writeText(txt).then(()=>toast('Copiado ✔'),()=>toast('No se pudo copiar'));};
+    const filled=$$('input.blank',el).filter(i=>i.value.trim()).length,tot=$$('input.blank',el).length;
+    if(filled>=tot-2){$('#tplNext').innerHTML=nextBtn('tpl',20,'🗺️ Travesura realizada: terminar noticia');bindNext(el);}
+  };
+}
+function showHints(inp,n){
+  hintTarget=inp;const k=inp.dataset.b,b=BL[k];
+  const list=(b.h(n)||[]).filter(Boolean);
+  $('#hintLabel').textContent='💡 '+b.l;
+  $('#hintSub').textContent=list.length?'Toca una pista para ponerla (mejor si antes intentas encontrarla tú en la noticia).':'Aquí no hay pistas: búscalo en la noticia.';
+  $('#hintChips').innerHTML=list.map(s=>`<button class="hchip">${esc(s)}</button>`).join('');
+  $$('.hchip').forEach(c=>c.onmousedown=e=>{e.preventDefault();hintTarget.value=c.textContent;hintTarget.dispatchEvent(new Event('input'));});
+  $('#hints').hidden=false;document.body.classList.add('hinting');
+}
+function hideHints(){$('#hints').hidden=true;hintTarget=null;document.body.classList.remove('hinting');}
+$('#hintClose').onclick=hideHints;
+
+/* ---------- repaso ---------- */
+let repMode='orden';
+function renderRepaso(v){
+  v.innerHTML=`<div class="row" style="margin-bottom:12px">${[['orden','🧩 Orden de bloques'],['frases','📜 Frases fijas'],['objeto','🔎 ¿Qué objeto es?'],['sombrero','🎩 Sombrero']].map(([k,t])=>`<button class="tab" data-r="${k}" aria-selected="${repMode===k}">${t}</button>`).join('')}</div><div id="repBody"></div>`;
+  $$('[data-r]',v).forEach(b=>b.onclick=()=>{repMode=b.dataset.r;renderRepaso(v);});
+  ({orden:repOrden,frases:repFrases,objeto:repObjeto,sombrero:repSombrero})[repMode]($('#repBody'));
+}
+function repOrden(el){
+  let idx=0,errors=0;const order=shuffle(BLOQUES.map((b,i)=>i));
+  el.innerHTML=`<div class="card stack"><h2>🧩 Ordena los bloques</h2><p class="muted small" style="margin:0">Toca los bloques en el orden en que van en el comentario.</p>
+    <div class="mnemo" id="om"></div><div class="order-grid" id="og"></div><div id="oMsg"></div></div>`;
+  const words=['Tom','Riddle','Tenía','Escondida','Cada','Maldad','en','Lugares','Realmente','Curiosos'];
+  const paintM=()=>{let k=0;$('#om').innerHTML=words.map(w=>{if(w==='en')return idx>5?'en':'<span style="opacity:.25">en</span>';const on=k++<idx;return on?`<b>${w[0]}</b>${w.slice(1)}`:`<span style="opacity:.25">${w}</span>`;}).join(' ');};
+  paintM();
+  $('#og').innerHTML=order.map(i=>`<button data-i="${i}">${BLOQUES[i]}</button>`).join('');
+  $$('#og button').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('used'))return;
+    if(+b.dataset.i===idx){b.classList.add('used');b.textContent=(idx+1)+'. '+BLOQUES[idx];idx++;paintM();
+      if(idx===BLOQUES.length){const p=errors===0?5:2;$('#oMsg').innerHTML=`<p>✅ ¡Perfecto${errors?` (con ${errors} fallo${errors>1?'s':''})`:''}!</p><button class="btn" id="again">Otra vez</button>`;addPts(p,'¡Bloques en orden!');$('#again').onclick=()=>repOrden(el);}}
+    else{errors++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(`No. Piensa en la letra ${'TRTECMLRC'[idx]}…`);}
+  });
+}
+function repFrases(el){
+  const c=pick(CLOZE);const parts=c.t.split(/\[([^\]]+)\]/);const gaps=parts.filter((p,i)=>i%2);let g=0,err=0;
+  el.innerHTML=`<div class="card stack"><h2>📜 Frases fijas</h2><p class="muted small" style="margin:0">Completa la frase del comentario. Tienes que sabértelas de memoria.</p>
+    <div class="cloze" id="cz"></div><div class="opts" id="co"></div><div id="cMsg"></div></div>`;
+  const paint=()=>{let k=0;$('#cz').innerHTML=parts.map((p,i)=>{if(i%2===0)return esc(p);const j=k++;return j<g?`<span class="gap done">${esc(p)}</span>`:`<span class="gap ${j===g?'cur':''}">${j===g?'?':'&nbsp;'}</span>`;}).join('');
+    if(g>=gaps.length){$('#co').innerHTML='';$('#cMsg').innerHTML=`<p>✅ ¡Frase completa!</p><button class="btn" id="nx">Otra frase</button>`;addPts(err?1:3,'');toast(err?'¡Bien!':'¡Perfecto a la primera!');$('#nx').onclick=()=>repFrases(el);return;}
+    const ans=gaps[g];$('#co').innerHTML=shuffle([ans,...(c.d[ans]||[])]).map(o=>`<button class="opt" data-a="${o===ans?1:0}">${esc(o)}</button>`).join('');
+    $$('#co .opt').forEach(b=>b.onclick=()=>{if(b.dataset.a==='1'){g++;paint();}else{err++;b.classList.add('wrong');b.disabled=true;}});
+  };
+  paint();
+}
+function repObjeto(el){
+  const n=pick(NEWS);const pool=n.anns.filter(a=>a.where.startsWith('p')&&a.text.length<160);const a=pick(pool);
+  const para=n.plainPs[+a.where.slice(1)];
+  const sents=para.match(/[^.!?”]+[.!?”]+["”»]?|[^.!?]+$/g)||[para];
+  let s=sents.find(x=>x.includes(a.text))||para;if(s.length<a.text.length)s=para;
+  const pos=s.indexOf(a.text);const html=pos>=0?esc(s.slice(0,pos))+'<mark>'+esc(a.text)+'</mark>'+esc(s.slice(pos+a.text.length)):'<mark>'+esc(a.text)+'</mark>';
+  const opts=shuffle([a.cat,...shuffle(Object.keys(CATS).filter(c=>c!==a.cat)).slice(0,3)]);
+  el.innerHTML=`<div class="card stack"><h2>🔎 ¿Qué objeto mágico es?</h2><p class="muted small" style="margin:0">De la noticia «${esc(n.plainTit)}». ¿Qué rasgo es lo subrayado?</p>
+    <div class="quote">${html}</div><div class="opts" id="oo">${opts.map(c=>`<button class="opt" data-c="${c}">${CATS[c].ic} ${esc(CATS[c].obj)} → <b>${esc(CATS[c].r)}</b></button>`).join('')}</div><div id="ooMsg"></div></div>`;
+  let first=true;
+  $$('#oo .opt').forEach(b=>b.onclick=()=>{
+    if(b.dataset.c===a.cat){$$('#oo .opt').forEach(x=>x.disabled=true);b.classList.add('right');
+      let extra='';if(a.cat==='eli')extra=`Sujeto escondido: «${esc(a.note)}».`;if(a.cat==='dei')extra=`Señala a: «${esc(a.note)}».`;
+      $('#ooMsg').innerHTML=`<p class="expl">${CATS[a.cat].ic} ${esc(CATS[a.cat].p)}. ${extra}</p><button class="btn" id="nx">Otro</button>`;if(first)addPts(2,'');toast(first?'¡Correcto!':'Ahora sí');$('#nx').onclick=()=>repObjeto(el);}
+    else{first=false;b.classList.add('wrong');b.disabled=true;}
+  });
+}
+function repSombrero(el){
+  const qs=shuffle(SOMBRERO).slice(0,5);let i=0,ok=0;
+  const q1=()=>{if(i>=qs.length){el.innerHTML=`<div class="card stack" style="text-align:center"><div class="big">🎩</div><h2>${ok}/${qs.length} a la primera</h2><button class="btn" id="ag">Otra ronda</button></div>`;if(ok===qs.length)addPts(3,'¡Ronda perfecta!');$('#ag').onclick=()=>repSombrero(el);return;}
+    const q=qs[i];let first=true;
+    el.innerHTML=`<div class="card stack"><div class="muted small">Pregunta ${i+1} de ${qs.length}</div><h2>${q.q}</h2><div class="opts">${shuffle([q.a,...q.d]).map(o=>`<button class="opt" data-a="${o===q.a?1:0}">${esc(o)}</button>`).join('')}</div><div id="sm"></div></div>`;
+    $$('.opt',el).forEach(b=>b.onclick=()=>{if(b.dataset.a==='1'){$$('.opt',el).forEach(x=>x.disabled=true);b.classList.add('right');if(first)ok++;$('#sm').innerHTML=`<p class="expl">${q.e}</p><button class="btn" id="nx">Siguiente</button>`;$('#nx').onclick=()=>{i++;q1();};}else{first=false;b.classList.add('wrong');b.disabled=true;}});
+  };
+  q1();
+}
+
+/* ---------- memorizar frases fijas ---------- */
+const MEMO = [
+  {b:'Tipología',t:'Nos encontramos ante un texto periodístico (…) de tipo informativo, ya que se relata un hecho reciente y de interés actual (…).',k:['texto periodístico','informativo','hecho reciente','interés actual']},
+  {b:'Tipología',t:'Es, por tanto, una noticia en la que predomina la narración de unos hechos de forma objetiva; se quiere dar una información acerca de (…).',k:['noticia','narración','objetiva']},
+  {b:'Estructura',t:'Como propio de este tipo de textos, se observa una estructura de «pirámide invertida» (de lo más general a lo más particular), dividida en un titular compuesto a su vez de un título «…» y un subtítulo «…».',k:['pirámide invertida','más general','más particular','titular','título','subtítulo'],tr:'📰 La portada de El Profeta: titular gigante arriba (título + subtítulo) y la letra pequeña abajo.'},
+  {b:'Estructura',t:'Destaca el uso de diferentes tipografías para marcar cada una de estas partes.',k:['tipografías']},
+  {b:'Estructura',t:'Además, las primeras líneas (desde «…» hasta «…») podrían identificarse con el lead, que responde a las 6 W (qué, quién, dónde, cuándo, cómo y por qué).',k:['primeras líneas','lead','6 W'],tr:'🗺️ El Mapa del Merodeador: quién, dónde, cuándo… + qué, cómo y por qué.'},
+  {b:'Estructura',t:'A continuación, se desarrolla el cuerpo de la noticia con la información del hecho más detallada.',k:['cuerpo','más detallada']},
+  {b:'Comunicación',t:'Al ser el canal de transmisión un medio de comunicación (…), tenemos un emisor individual, el receptor es colectivo y la comunicación es unidireccional. Estamos ante un único proceso comunicativo.',k:['canal','emisor individual','receptor','colectivo','unidireccional','único proceso comunicativo'],tr:'🦉 El Profeta: lo escribe uno (individual), lo leen todos (colectivo) y nadie contesta (unidireccional).'},
+  {b:'Comunicación',t:'Teniendo en cuenta que es un género de información, cabe destacar la función referencial, respondiendo al carácter objetivo del texto, con el uso de oraciones enunciativas «…», terceras personas «…», presente de indicativo «…», datos «…» y uso de «se» impersonal o pasiva refleja «…».',k:['función referencial','carácter objetivo','oraciones enunciativas','terceras personas','presente de indicativo','datos','impersonal','pasiva refleja'],tr:'Los 5 rasgos en orden: E·T·P·D·S → «Elfos Traviesos Pintan Dragones Sonrientes».'},
+  {b:'Modalidad',t:'En este caso el texto parte de la narración como modalidad predominante. Se relatan unos hechos reales (…), con unos participantes (…).',k:['narración','modalidad predominante','hechos reales','participantes'],tr:'H·P·T·E (hechos, participantes, tiempo, espacio) → «Harry Potter Toma Escoba».'},
+  {b:'Modalidad',t:'Por otra parte, los hechos se enmarcan en un tiempo (…) y en un espacio (…).',k:['tiempo','espacio'],tr:'H·P·T·E → «Harry Potter Toma Escoba»: ya tienes Harry y Potter; ahora Toma (tiempo) y Escoba (espacio).'},
+  {b:'Modalidad',t:'También podemos justificar una modalidad subyacente, la descriptiva, cuando (…) y tras el uso de adjetivos «…».',k:['modalidad subyacente','descriptiva','adjetivos'],tr:'🪄 Ollivander describiendo varitas: subyacente = la que va «por debajo».'},
+  {b:'Modalidad',t:'Por otra parte, se observa un estilo directo cuando se exponen las palabras de (…) desde «…» hasta «…». Para ello, se usan verbos dicendi como «…».',k:['estilo directo','palabras de','verbos dicendi'],tr:'📢 Vociferador (las palabras exactas) + 🪶 Pluma que dicta (el verbo de decir).'},
+  {b:'Lenguaje',t:'Se ven claramente ejemplos del lenguaje periodístico, como un predominante estilo nominal del campo semántico relacionado con el tema del texto; así aparecen palabras como «…» y algunos sustantivos técnicos como «…».',k:['lenguaje periodístico','estilo nominal','campo semántico','sustantivos técnicos'],tr:'🏆 Quidditch (campo semántico) y ⚗️ Pociones (técnicos).'},
+  {b:'Lenguaje',t:'Al ser un texto de información, aparecen recursos lingüísticos que expresan objetividad: uso de formas del indicativo como el pretérito perfecto simple o compuesto «…», construcciones impersonales o pasivas reflejas «…», datos y cifras «…» y aposiciones que aclaran conceptos «…».',k:['objetividad','pretérito perfecto simple o compuesto','impersonales','pasivas reflejas','datos y cifras','aposiciones'],tr:'P·I·D·A (pretérito, impersonales, datos, aposiciones) → «Peeves Inunda Dormitorios Ajenos».'},
+  {b:'Lenguaje',t:'Además, encontramos recursos propios de la modalidad narrativa, como oraciones simples con abundantes CC que sitúan la acción «…».',k:['modalidad narrativa','oraciones simples','CC','sitúan la acción'],tr:'🌀 Pensadero: los CC te dicen cuándo y dónde pasa.'},
+  {b:'Registro',t:'El registro usado es formal, con un vocabulario preciso y cuidado «…».',k:['formal','preciso','cuidado'],tr:'🧙 Dumbledore en el banquete: formal, preciso y cuidado.'},
+  {b:'Registro',t:'El texto aparece totalmente cohesionado y se destaca el uso de conectores como «…», sinónimos «…» y mecanismos gramaticales como la elipsis de sujeto «…» o deícticos «…».',k:['cohesionado','conectores','sinónimos','elipsis','deícticos'],tr:'C·S·E·D (conectores, sinónimos, elipsis, deícticos) → «Crookshanks Salta Encima de Dobby».'},
+  {b:'Conclusión',t:'Por todo lo demostrado, se confirma que estamos ante un texto periodístico de subgénero informativo (noticia) en el que predomina la modalidad narrativa.',k:['Por todo lo demostrado','texto periodístico','subgénero informativo','noticia','modalidad narrativa'],tr:'🗺️ «Travesura realizada»: se cierra el mapa.'}
+];
+const SPELLS = {
+  sonorus:{ic:'🔊',n:'Sonorus',d:'Escucha y lee'},
+  accio:{ic:'🧲',n:'Accio',d:'Ordena los trozos'},
+  evanesco:{ic:'🌫️',n:'Evanesco',d:'Palabras que desaparecen'},
+  lumos:{ic:'💡',n:'Lumos',d:'Solo las primeras letras'},
+  pluma:{ic:'🪶',n:'Pluma',d:'Escríbela de memoria'}
+};
+const LV_SPELL = ['accio','evanesco','lumos','evanesco2','pluma','pluma'];
+/* Plan de 7 días: las frases nuevas se reparten en 6 días (con recuperación si se salta alguno) y el 7.º
+   es para dominarlas. Una frase nueva sube 3 niveles el mismo día (Accio → Evanesco ½ → Lumos), al día
+   siguiente otros 2 (Evanesco entero → Pluma) y queda dominada; luego repasos a los 2 y cada 4 días.
+   0 = seguir en la misma sesión. */
+const LV_DAYS = [0,0,0,1,0,2,4];
+const WEEK_DAYS = 6;
+const ymdDate = n=>new Date(Math.floor(n/10000),Math.floor(n/100)%100-1,n%100);
+function dayIdx(){const m=mm();if(!m.start)return 1;return Math.round((ymdDate(today())-ymdDate(m.start))/864e5)+1;}
+function newToday(){const m=mm();const t=today();const cnt=m.newDay===t?m.newCount:0;const remaining=MEMO.filter((x,i)=>!m.items[i]).length+cnt;return Math.ceil(remaining/Math.max(1,WEEK_DAYS-dayIdx()+1));}
+const today = ()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();};
+const addDays = n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();};
+function mm(){if(!S.memo)S.memo={items:{},newDay:0,newCount:0};return S.memo;}
+function mItem(i){const m=mm();return m.items[i]||null;}
+function memoQueue(){
+  const m=mm(),t=today();
+  if(m.newDay!==t){m.newDay=t;m.newCount=0;save();}
+  const due=MEMO.map((x,i)=>i).filter(i=>m.items[i]&&m.items[i].next<=t);
+  const fresh=MEMO.map((x,i)=>i).filter(i=>!m.items[i]).slice(0,Math.max(0,newToday()-m.newCount));
+  return [...due,...fresh];
+}
+const isPh = tok=>tok.includes('…');
+function toks(t){return t.split(/\s+/).map(tok=>{if(isPh(tok))return {ph:true,raw:tok};const m=/^([«(“"¿¡]*)(.*?)([»)”".,;:!?]*)$/.exec(tok);return {pre:m[1],core:m[2],suf:m[3],raw:tok};});}
+const STOP=new Set(['de','la','el','lo','los','las','y','o','un','una','por','en','del','al','que','a','con','como','todo']);
+function anchorSet(x){const s=new Set();x.k.forEach(k=>norm(k).split(' ').forEach(w=>{if(!STOP.has(w))s.add(w);}));return s;}
+function phraseHTML(x,mode,hideFrac){
+  const A=anchorSet(x);const T=toks(x.t);
+  const words=T.map((t,i)=>i).filter(i=>!T[i].ph&&T[i].core);
+  let hide=new Set();
+  if(mode==='evanesco'){const n=Math.round(words.length*hideFrac);hide=new Set(shuffle(words).slice(0,n));}
+  return T.map((t,i)=>{
+    if(t.ph)return `<span class="ph">${esc(t.raw)}</span>`;
+    const isA=A.has(norm(t.core));
+    let core=esc(t.core);
+    if(mode==='lumos')core=`<span class="hid lum" data-full="${esc(t.core)}">${esc(t.core.charAt(0))}<span class="rest">${esc(t.core.slice(1))}</span></span>`;
+    else if(hide.has(i))core=`<span class="hid">${esc(t.core)}</span>`;
+    else if(mode==='read'&&isA)core=`<b class="anc">${core}</b>`;
+    return esc(t.pre)+core+esc(t.suf);
+  }).join(' ');
+}
+function speak(t){
+  if(!('speechSynthesis' in window)){toast('Este navegador no puede leer en voz alta');return;}
+  const u=new SpeechSynthesisUtterance(t.replace(/[«(]?…[»)]?/g,', ejemplo,'));u.lang='es-ES';u.rate=.88;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>v.lang==='es-ES')||vs.find(v=>v.lang.startsWith('es'));if(v)u.voice=v;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function lcsMatch(target,user){
+  const n=target.length,m=user.length,dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=target[i]===user[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(target[i]===user[j]){ok[i]=true;i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
+  return ok;
+}
+let memoSess=null, memoFree=null;
+function renderMemo(v){
+  if(memoSess)return memoCard(v,memoSess.q[memoSess.pos],LV_SPELL[Math.min(5,(mItem(memoSess.q[memoSess.pos])||{lv:0}).lv)],true);
+  if(memoFree!==null)return memoFreeView(v);
+  const m=mm(),q=memoQueue();
+  const dom=MEMO.filter((x,i)=>m.items[i]&&m.items[i].lv>=5).length, started=MEMO.filter((x,i)=>m.items[i]).length;
+  const blocks=[...new Set(MEMO.map(x=>x.b))];
+  v.innerHTML=`<div class="stack">
+    <div class="card"><h2>🪄 Hechizos de memoria</h2>
+      <p class="muted small" style="margin:4px 0 8px"><b>Plan de 7 días:</b> cada día aprendes unas pocas frases nuevas (unas 3) y repasas las de ayer. En 6 días habrás visto las ${MEMO.length} y el día 7 las dominas todas. Si un día no puedes, no pasa nada: los días siguientes te tocarán algunas más para llegar a tiempo.</p>
+      <div class="days">${[1,2,3,4,5,6,7].map(d=>{const di=m.start?dayIdx():0;return `<span class="${d<di?'past':d===di?'now':''}">${d===7?'🏆':'Día '+d}</span>`;}).join('')}</div>
+      <div class="small muted" style="margin:6px 0 8px">${m.start?(dayIdx()<=7?`Hoy es el <b>día ${dayIdx()}</b> de 7.`:`Plan terminado: ahora solo repasos de mantenimiento.`):'El plan empieza el día que hagas tu primer repaso.'}</div>
+      <div class="bar"><i style="width:${Math.round(dom/MEMO.length*100)}%"></i></div>
+      <div class="small muted" style="margin-top:4px">Dominadas: <b>${dom}</b> de ${MEMO.length} · empezadas: ${started}</div>
+      <div class="row" style="margin-top:12px"><button class="btn gold" id="mStart" ${q.length?'':'disabled'}>${q.length?`✨ Repaso de hoy (${q.length} frase${q.length>1?'s':''}, unos ${q.reduce((s,i)=>s+(mItem(i)?3:5),0)} min)`:'✅ Hoy ya está todo repasado'}</button></div></div>
+    <div class="card"><h3 style="margin-top:0">🔑 El secreto: las palabras-ancla</h3><p class="small" style="margin:0">En cada frase hay unas pocas palabras <b class="anc">en negrita</b>: son los términos técnicos y lo que de verdad cuenta. Si un día se te olvida una palabra «de relleno», no pasa nada; las anclas no se pueden olvidar.</p></div>
+    <div class="card"><h3 style="margin-top:0">Los hechizos, de más fácil a más difícil</h3><div class="legend">${Object.values(SPELLS).map(s=>`<div>${s.ic} <b>${s.n}</b><br><span class="muted small">${s.d}</span></div>`).join('')}</div></div>
+    ${blocks.map(b=>`<div class="card"><h3 style="margin-top:0">${b}</h3><div class="stack" style="gap:6px">${MEMO.map((x,i)=>x.b!==b?'':memoRow(x,i)).join('')}</div></div>`).join('')}
+  </div>`;
+  $('#mStart').onclick=()=>{if(!mm().start){mm().start=today();save();}memoSess={q:memoQueue(),pos:0,fails:{}};renderMemo(v);window.scrollTo(0,0);};
+  $$('[data-mi]',v).forEach(b=>b.onclick=()=>{memoFree={i:+b.dataset.mi,spell:'sonorus'};renderMemo(v);window.scrollTo(0,0);});
+}
+function memoRow(x,i){
+  const it=mItem(i),lv=it?it.lv:0;const stars='★'.repeat(Math.min(5,lv))+'☆'.repeat(5-Math.min(5,lv));
+  return `<button class="nitem" data-mi="${i}" style="padding:9px 12px"><div style="flex:1"><div class="small">${esc(x.t.split(' ').slice(0,9).join(' '))}…</div></div><span class="stars" title="Nivel ${lv}">${stars}</span></button>`;
+}
+function memoFreeView(v){
+  const i=memoFree.i;
+  v.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn ghost" id="mBack">← Frases</button><span class="pill">${esc(MEMO[i].b)} · frase ${i+1}/${MEMO.length}</span></div>
+    <div class="row" style="margin-bottom:10px">${Object.entries(SPELLS).map(([k,s])=>`<button class="tab" data-sp="${k}" aria-selected="${memoFree.spell===k}">${s.ic} ${s.n}</button>`).join('')}</div><div id="mBody"></div>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn ghost" id="mPrev" ${i?'':'disabled'}>← Anterior</button><button class="btn ghost" id="mNext" ${i<MEMO.length-1?'':'disabled'}>Siguiente →</button></div>`;
+  $('#mBack').onclick=()=>{memoFree=null;renderMemo(v);};
+  $('#mPrev').onclick=()=>{memoFree.i--;renderMemo(v);};
+  $('#mNext').onclick=()=>{memoFree.i++;renderMemo(v);};
+  $$('[data-sp]',v).forEach(b=>b.onclick=()=>{memoFree.spell=b.dataset.sp;renderMemo(v);});
+  memoCard($('#mBody'),i,memoFree.spell,false);
+}
+function memoCard(el,i,spell,inSession){
+  const x=MEMO[i];let sp=spell==='evanesco2'?'evanesco':spell;const frac=spell==='evanesco2'?1:.5;
+  const S0=SPELLS[sp];
+  const head=inSession?`<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn ghost" id="mQuit">✕ Salir</button><span class="pill">Frase ${memoSess.pos+1} de ${memoSess.q.length}</span></div>`:'';
+  const intro=inSession&&!mItem(i)?`<div class="card" style="margin-bottom:10px"><b>✨ Frase nueva</b> · ${esc(x.b)}<div class="quote" style="margin-top:8px">${phraseHTML(x,'read')}</div><div class="row" style="margin-top:8px"><button class="btn ghost" data-say>🔊 Escuchar</button></div>${x.tr?`<p class="small" style="margin:8px 0 0">💡 ${esc(x.tr)}</p>`:''}<p class="small muted" style="margin:8px 0 0">Léela en voz alta 3 veces fijándote en las palabras en negrita.</p><div class="row" style="margin-top:10px"><button class="btn gold" id="introGo">¡Lista! Escóndela y vamos con Accio →</button></div></div>`:'';
+  let body='';
+  if(sp==='sonorus') body=`<div class="quote">${phraseHTML(x,'read')}</div><div class="row" style="margin-top:10px"><button class="btn" data-say>🔊 Escuchar</button></div>${x.tr?`<p class="small" style="margin:10px 0 0">💡 ${esc(x.tr)}</p>`:''}<p class="small muted" style="margin:8px 0 0">Escúchala, léela en voz alta y luego intenta decirla sin mirar.</p>`;
+  if(sp==='accio') body=`<div class="quote" id="acBuilt" style="min-height:60px"></div><div class="chunks" id="acChunks"></div><div id="acMsg"></div>`;
+  if(sp==='evanesco') body=`<p class="small muted" style="margin:0 0 8px">Di la frase entera en voz alta. Toca una palabra escondida si necesitas verla.</p><div class="quote">${phraseHTML(x,'evanesco',frac)}</div><div class="row" style="margin-top:10px"><button class="btn ghost" id="revAll">👁️ Verla entera</button></div>${grade()}`;
+  if(sp==='lumos') body=`<p class="small muted" style="margin:0 0 8px">Solo ves la primera letra de cada palabra. Dila entera en voz alta; toca una palabra si te atascas.</p><div class="quote">${phraseHTML(x,'lumos')}</div><div class="row" style="margin-top:10px"><button class="btn ghost" id="revAll">👁️ Verla entera</button></div>${grade()}`;
+  if(sp==='pluma') body=`<p class="small muted" style="margin:0 0 8px">Escríbela de memoria. Donde vayan los ejemplos de la noticia pon <b>…</b> (o sáltatelos). No importan las tildes ni las mayúsculas.</p><div class="small" style="margin-bottom:6px"><b>Empieza así:</b> ${esc(x.t.split(' ').slice(0,2).join(' '))}…</div><textarea id="plT" placeholder="Escribe aquí la frase…"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="plChk">Comprobar</button></div><div id="plOut"></div>`;
+  el.innerHTML=`${head}<div id="introBox">${intro}</div><div class="card" id="spellCard" ${intro?'hidden':''}><h3 style="margin-top:0">${S0.ic} ${S0.n} <span class="muted small" style="font-family:var(--sans)">· ${S0.d}${sp==='evanesco'?(frac<1?' (la mitad)':' (todas)'):''}</span></h3>${body}</div>`;
+  if(inSession)$('#mQuit').onclick=()=>{memoSess=null;renderMemo($('#view'));};
+  const ig=$('#introGo',el);if(ig)ig.onclick=()=>{speechSynthesis?.cancel?.();$('#introBox',el).hidden=true;$('#spellCard',el).hidden=false;window.scrollTo(0,0);};
+  $$('[data-say]',el).forEach(b=>b.onclick=()=>speak(x.t));
+  $$('.hid',el).forEach(h=>h.onclick=()=>{h.classList.add('show');});
+  const ra=$('#revAll',el);if(ra)ra.onclick=()=>$$('.hid',el).forEach(h=>h.classList.add('show'));
+  $$('[data-g]',el).forEach(b=>b.onclick=()=>result(b.dataset.g==='1'));
+  if(sp==='accio'){
+    const T=toks(x.t).map(t=>t.raw);const chunks=[];for(let k=0;k<T.length;){const n=Math.min(T.length-k,T.length-k<=6?T.length-k:4);chunks.push(T.slice(k,k+n).join(' '));k+=n;}
+    let pos=0,err=0;const order=shuffle(chunks.map((c,k)=>k));
+    const paint=()=>{$('#acBuilt').innerHTML=chunks.slice(0,pos).map(esc).join(' ')+(pos<chunks.length?' <span class="muted">…</span>':'');};
+    $('#acChunks').innerHTML=order.map(k=>`<button class="chunkb" data-k="${k}">${esc(chunks[k])}</button>`).join('');
+    $$('.chunkb',el).forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;
+      if(chunks[k]===chunks[pos]){b.disabled=true;b.classList.add('used');pos++;paint();
+        if(pos===chunks.length){$('#acMsg').innerHTML=`<p>✅ ¡Accio frase! ${err?`(${err} fallo${err>1?'s':''})`:'Perfecto.'}</p>${inSession?`<button class="btn gold" id="acNext">Continuar →</button>`:''}`;if(!inSession){addPts(err?1:2,'');toast('¡Bien!');}else $('#acNext').onclick=()=>result(err<=2);}}
+      else{err++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');}
+    });
+    paint();
+  }
+  if(sp==='pluma'){
+    $('#plChk').onclick=()=>{
+      const target=toks(x.t).filter(t=>!t.ph).map(t=>norm(t.core)).filter(Boolean);
+      const user=norm($('#plT').value).split(' ').filter(Boolean);
+      const ok=lcsMatch(target,user);const pct=Math.round(ok.filter(Boolean).length/target.length*100);
+      let wi=0;const html=toks(x.t).map(t=>{if(t.ph)return `<span class="ph">${esc(t.raw)}</span>`;if(!norm(t.core))return esc(t.raw);const good=ok[wi++];return esc(t.pre)+`<span class="${good?'okw':'badw'}">${esc(t.core)}</span>`+esc(t.suf);}).join(' ');
+      const A=anchorSet(x);let wj=0;const missA=[...new Set(toks(x.t).filter(t=>!t.ph&&norm(t.core)).filter(t=>{const g=ok[wj++];return !g&&A.has(norm(t.core));}).map(t=>t.core))];
+      const pass=pct>=90&&missA.length===0;
+      $('#plOut').innerHTML=`<p style="margin:10px 0 4px"><b>${pct}%</b> ${pass?'✅ ¡La sabes!':pct>=70?'🟡 Casi: repasa lo rojo.':'🔴 Todavía no: vuelve a Lumos o Evanesco.'}</p>${missA.length?`<p class="small" style="margin:0 0 6px">⚓ Te faltan palabras-ancla: <b>${missA.map(esc).join(', ')}</b></p>`:''}<div class="quote">${html}</div><p class="small muted">Verde = la has puesto · rojo = te ha faltado.</p>${inSession?`<button class="btn gold" id="plNext">Continuar →</button>`:''}`;
+      if(inSession)$('#plNext').onclick=()=>result(pass);else if(pass)addPts(3,'¡Frase escrita de memoria!');
+    };
+  }
+  function grade(){return inSession?`<div class="row" style="margin-top:12px"><span class="small">¿Te ha salido?</span><button class="btn" data-g="1">👍 Sí, casi sin mirar</button><button class="btn ghost" data-g="0">👎 He tenido que mirar mucho</button></div>`:'';}
+  function result(ok){
+    const m=mm();let it=m.items[i];
+    if(!it){it=m.items[i]={lv:0,next:today()};m.newCount++;}
+    if(ok){it.lv=Math.min(6,it.lv+1);const d=LV_DAYS[it.lv];
+      if(d===0&&it.lv<6){it.next=today();memoSess.q.splice(Math.min(memoSess.q.length,memoSess.pos+3),0,i);}else it.next=addDays(d);
+      addPts(2,it.lv>=5?'⭐ ¡Frase dominada!':'¡Hechizo superado!');}
+    else{it.lv=Math.max(0,it.lv-1);it.next=today();if(!memoSess.fails[i]){memoSess.fails[i]=1;memoSess.q.push(i);}toast('Sin problema: la volverás a ver al final.');}
+    save();memoSess.pos++;
+    if(memoSess.pos>=memoSess.q.length){const n=memoSess.q.length;memoSess=null;$('#view').innerHTML=`<div class="card stack" style="text-align:center"><div class="big">🎉</div><h2>¡Repaso de hoy terminado!</h2><p class="muted">Mañana vuelven las que tocan. Así se quedan para siempre.</p><button class="btn" id="mDone">Volver</button></div>`;addPts(5,'¡Repaso completado!');$('#mDone').onclick=()=>renderMemo($('#view'));}
+    else{renderMemo($('#view'));window.scrollTo(0,0);}
+  }
+}
+
+/* ---------- chuleta ---------- */
+function renderChuleta(v){
+  v.innerHTML=`<div class="stack">
+    <div class="card"><h2>📜 La chuleta</h2><p class="muted small" style="margin:2px 0 0">Lo esencial para repasar antes de escribir.</p></div>
+    <div class="mnemo"><b>T</b>om <b>R</b>iddle <b>T</b>enía <b>E</b>scondida <b>C</b>ada <b>M</b>aldad en <b>L</b>ugares <b>R</b>ealmente <b>C</b>uriosos<div style="font-family:var(--sans);font-size:13px;opacity:.85;margin-top:4px">Tema · Resumen · Tipología · Estructura · Comunicación · Modalidad · Lenguaje · Registro · Conclusión</div></div>
+    <div class="card"><h3 style="margin-top:0">Los objetos mágicos</h3><div class="legend">${Object.values(CATS).map(c=>`<div>${c.ic} <b>${esc(c.obj)}</b><br>${esc(c.r)}<br><span class="muted small">${esc(c.p)}</span></div>`).join('')}</div></div>
+    <div class="card"><h3 style="margin-top:0">⭐ Regla de oro</h3><p style="margin:0">Cada rasgo va con su ejemplo entre comillas: <b>rasgo + «como» + «cita del texto»</b>. Si un objeto no aparece en la noticia, sáltatelo: no te lo inventes.</p></div>
+    <div class="card"><h3 style="margin-top:0">⚙️ Ajustes</h3><div class="row"><button class="btn ghost" id="reset">Borrar mi progreso</button></div></div>
+  </div>`;
+  $('#reset').onclick=()=>{if(confirm('¿Seguro que quieres borrar todos tus puntos y respuestas?')){S={casa:S.casa,puntos:0,n:{}};save();paintHouse();toast('Progreso borrado');render();}};
+}
+
+paintHouse();render();
+</script>
+</body>
+</html>
