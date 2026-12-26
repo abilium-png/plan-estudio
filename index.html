@@ -1,0 +1,2217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi Plan de Estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f0;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e6e3dc;
+  --accent:var(--accent-l,#3a5bd9);--accent-soft:color-mix(in srgb,var(--accent) 12%,var(--card));
+  --ok:#2f8f5b;--ok-soft:#e4f4ea;--warn:#b8700c;--warn-soft:#fbf0dc;--bad:#c23b3b;--bad-soft:#fbe6e6;
+  --ai:#7a4fd0;--ai-soft:#f1eafd;--chipL:38%;--on-accent:#fff;--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131315;--card:#1d1d21;--ink:#ececef;--muted:#9a9aa2;--line:#2d2d33;--accent:var(--accent-d,#7b96ff);
+  --ok:#5cc58a;--ok-soft:#1b3326;--warn:#e3a54a;--warn-soft:#3a2c14;--bad:#ef7676;--bad-soft:#3d1d1d;
+  --ai:#b195f5;--ai-soft:#2c2340;--chipL:72%;--on-accent:#131315;--shadow:none;
+}}
+:root[data-theme="dark"]{
+  --bg:#131315;--card:#1d1d21;--ink:#ececef;--muted:#9a9aa2;--line:#2d2d33;--accent:var(--accent-d,#7b96ff);
+  --ok:#5cc58a;--ok-soft:#1b3326;--warn:#e3a54a;--warn-soft:#3a2c14;--bad:#ef7676;--bad-soft:#3d1d1d;
+  --ai:#b195f5;--ai-soft:#2c2340;--chipL:72%;--on-accent:#131315;--shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 12px;flex-wrap:wrap}
+header .brand{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header h1{font-size:24px;font-weight:800;margin:2px 0 0;line-height:1.2}
+header .date{color:var(--muted);font-size:14px}
+.icon-btn{border:1px solid var(--line);background:var(--card);width:40px;height:40px;border-radius:12px;font-size:18px;display:grid;place-items:center}
+nav{display:flex;gap:6px;margin:4px 0 20px;align-items:center}
+nav > button,.more-wrap > button{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;font-weight:600;display:flex;gap:6px;align-items:center}
+nav > button.on,.more-wrap > button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+nav .ni{display:none}
+.more-wrap{position:relative}
+.more-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:210px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:12}
+.more-menu.open{display:block}
+.more-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:9px;font-weight:600}
+.more-menu button:hover,.more-menu button.on{background:var(--accent-soft);color:var(--accent)}
+@media (max-width:700px){
+  .wrap{padding-bottom:100px}
+  nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:14;background:var(--card);border-top:1px solid var(--line);
+      display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav > button,.more-wrap > button{flex-direction:column;gap:1px;border:0;background:none;padding:4px 2px;border-radius:10px;font-size:11.5px;width:100%;color:var(--muted)}
+  nav > button.on,.more-wrap > button.on{background:none;color:var(--accent)}
+  nav .ni{display:block;font-size:20px;line-height:1.2}
+  .more-menu{top:auto;bottom:calc(100% + 8px);left:auto;right:6px}
+  #timer{bottom:calc(78px + env(safe-area-inset-bottom))}
+  body.timer-on .wrap{padding-bottom:230px}
+}
+.linkish{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:5px 4px}
+.progress-day{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.progress-day .track{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.progress-day .track i{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .5s}
+.progress-day b{white-space:nowrap}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.swatches button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;outline:1px solid var(--line)}
+.swatches button.on{border-color:var(--card);outline:3px solid var(--ink)}
+.seg3{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg3 button{border:0;background:var(--card);padding:7px 14px;font-weight:600}
+.seg3 button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:0;background:var(--accent);color:var(--on-accent);padding:9px 16px;border-radius:11px;font-weight:700;transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn.ok{background:var(--ok)}
+.btn.ai{background:var(--ai)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--line);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+h2{font-size:17px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.muted{color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+.item .body{flex:1;min-width:0}
+.item .title{font-weight:600;overflow-wrap:anywhere}
+.item .meta{font-size:13px;color:var(--muted);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.first{border:2px solid var(--accent);background:linear-gradient(0deg,var(--card),var(--card)),var(--accent-soft)}
+.first .label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.first .big{font-size:20px;font-weight:700;margin:4px 0;overflow-wrap:anywhere}
+.pair{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--ai-soft);color:var(--ink);font-size:14px}
+.pair b{color:var(--ai)}
+.late{color:var(--bad);font-weight:600}
+.soon{color:var(--warn);font-weight:600}
+.done-row{opacity:.55}
+.done-row .title{text-decoration:line-through}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12.5px;color:var(--muted)}
+.ai-job{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.ai-job .t{font-weight:600}
+.ai-job .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ai-head{color:var(--ai)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px;max-width:220px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px;font-size:13.5px}
+.filters button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.group-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:18px 0 4px}
+details summary{cursor:pointer;color:var(--ai);font-size:13.5px;margin-top:6px}
+/* calendario */
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{font-size:12px;color:var(--muted);text-align:center;padding:4px 0}
+.cal .d{min-height:74px;border:1px solid var(--line);border-radius:8px;padding:4px;font-size:12px;background:var(--card);overflow:hidden}
+.cal .d.out{opacity:.35}
+.cal .d.today{border:2px solid var(--accent)}
+.cal .d .n{font-weight:600;font-size:12px}
+.cal .ev{display:block;font-size:11px;border-radius:4px;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){.cal .d{min-height:54px}.cal .ev{font-size:0;height:6px;padding:0}}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow:auto;z-index:10}
+.modal.open{display:flex}
+.modal .card{width:100%;max-width:520px}
+.field{margin-top:12px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.field textarea{min-height:64px;resize:vertical}
+.field .hint{font-size:12.5px;color:var(--muted);margin-top:3px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1px solid var(--line);background:var(--bg);padding:10px 6px;border-radius:10px}
+.seg button.on{border:2px solid var(--accent);background:var(--accent-soft);font-weight:600}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.subj-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.subj-list span{display:inline-flex;gap:6px;align-items:center;padding:4px 6px 4px 10px;border-radius:999px;font-size:13.5px}
+.subj-list button{border:0;background:transparent;font-size:15px;line-height:1;padding:0 4px;color:inherit;opacity:.7}
+.help li{margin-bottom:6px}
+.tt{display:grid;grid-template-columns:repeat(var(--ttn,5),minmax(0,1fr));gap:8px;margin-top:12px}
+.tt-col{border:1px solid var(--line);border-radius:12px;padding:8px;min-width:0;background:var(--bg)}
+.tt-col.today{border:2px solid var(--accent)}
+.tt-h{font-weight:800;font-size:13px;margin-bottom:6px}
+.tt-l{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:6px 8px;margin-top:6px;font-size:12.5px;color:var(--ink)}
+.tt-l b{display:block;font-size:12px}
+.tt-l span{display:block;font-weight:700;overflow-wrap:anywhere}
+.tt-l small{display:block;color:var(--muted);font-size:11.5px}
+@media (max-width:700px){.tt{grid-template-columns:1fr}}
+.classes{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.classes span{font-size:12.5px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.slot{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.links a{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-weight:600}
+.link-row{display:flex;gap:6px;align-items:center;padding:5px 0;font-size:14px}
+.link-row a{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--accent)}
+.mini-in{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:0}
+.fc-card{min-height:230px;border-radius:18px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;font-size:19px;font-weight:700;cursor:pointer;user-select:none;touch-action:pan-y;transition:transform .15s;overflow-wrap:anywhere}
+.fc-card.back{background:var(--accent-soft);border-color:var(--accent)}
+.fc-card small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.fc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fc-btns .btn{padding:14px;font-size:16px}
+.board-wrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fdfdfb}
+.board-wrap.grid{background-color:#fdfdfb;background-image:linear-gradient(#e3e8f0 1px,transparent 1px),linear-gradient(90deg,#e3e8f0 1px,transparent 1px);background-size:28px 28px}
+.board-wrap.lines{background-color:#fdfdfb;background-image:linear-gradient(#dfe6f1 1px,transparent 1px);background-size:100% 32px}
+#board{display:block;width:100%;height:62vh;min-height:340px;touch-action:none;cursor:crosshair}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools .sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;outline:1px solid var(--line)}
+.tools .sw.on{outline:3px solid var(--ink);border-color:var(--card)}
+.tools .tb{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font-weight:700;font-size:13px}
+.tools .tb.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.tools .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12px;margin-top:6px}
+.chips button{border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.goal{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--ai-soft);color:var(--ai)}
+.alerts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.alert{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:0;text-align:left;width:100%;font-size:14.5px}
+.alert.bad{background:var(--bad-soft);color:var(--bad)}.alert.warn{background:var(--warn-soft);color:var(--warn)}.alert.info{background:var(--accent-soft);color:var(--accent)}
+.alert span{flex:1}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media (max-width:640px){.counters{grid-template-columns:repeat(2,1fr)}}
+.counter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.counter b{display:block;font-size:30px;line-height:1.1}
+.counter span{font-size:13px;color:var(--muted)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+@media (max-width:640px){.week{grid-template-columns:repeat(4,1fr)}}
+.wd{min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:96px;font-size:12px;background:var(--card)}
+.wd.today{border:2px solid var(--accent)}
+.wd.busy{background:var(--warn-soft)}
+.wd .h{font-weight:700;font-size:12.5px;text-transform:capitalize;margin-bottom:4px}
+.wd .e{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.go-big{width:100%;margin-top:16px;padding:16px;font-size:17px;border-radius:14px}
+[data-go]{cursor:pointer}
+.rev-box{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:14px}
+.rev-box ul{margin:4px 0 6px;padding-left:20px}
+.why{display:flex;flex-wrap:wrap;gap:6px}
+.why button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;font-weight:600;font-size:13.5px}
+.why button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots i{width:13px;height:13px;border-radius:50%;background:var(--line);display:inline-block}
+.dots i.on{background:var(--ok)}
+.fail-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center}
+.reto-box{margin:8px 0 0;padding:4px 12px;border-radius:10px;background:var(--accent-soft)}
+.reto-box .item{border-color:rgba(0,0,0,.06)}
+.houses{display:flex;gap:6px;flex-wrap:wrap}
+.houses button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13.5px}
+.houses button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.grade-in{width:76px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.grade{display:inline-block;min-width:38px;text-align:center;font-weight:700;padding:2px 8px;border-radius:8px}
+.g-bad{background:var(--bad-soft);color:var(--bad)}.g-mid{background:var(--warn-soft);color:var(--warn)}.g-ok{background:var(--ok-soft);color:var(--ok)}
+.avg-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.avg-row:first-of-type{border-top:0}
+.avg-row .name{flex:0 0 40%;min-width:0;overflow-wrap:anywhere}
+.avg-row .track{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.avg-row .track i{display:block;height:100%}
+#timer{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;display:none;z-index:15;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#timer.on{display:block}
+body.timer-on .wrap{padding-bottom:150px}
+#timer .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#timer .clock{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#timer .phase{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#timer .what{font-size:13.5px;opacity:.8;overflow-wrap:anywhere}
+#timer .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#timer .btn.ghost{color:var(--bg);border-color:rgba(255,255,255,.35)}
+@media (prefers-color-scheme:dark){#timer .btn.ghost{border-color:rgba(0,0,0,.3)}}
+.prompts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+.prompts .card{display:flex;flex-direction:column}
+.prompts .step{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ai)}
+.prompts pre{white-space:pre-wrap;font:13.5px/1.5 inherit;font-family:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;flex:1}
+.prompts .acts{display:flex;gap:6px;flex-wrap:wrap}
+.today-parts{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--ok-soft);font-size:14px}
+.today-parts ul{margin:4px 0 0;padding-left:20px}
+.plan-list{list-style:none;padding:0;margin:8px 0 0}
+.plan-list li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px;border-top:1px dashed var(--line)}
+.plan-list li:first-child{border-top:0}
+.plan-list input{margin-top:3px}
+.plan-list .when{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.plan-list .ok{text-decoration:line-through;color:var(--muted)}
+.ai-job textarea,.field textarea.parts{width:100%;min-height:90px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);margin-top:8px;resize:vertical}
+.check{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--ai-soft);cursor:pointer;font-weight:600}
+.check input{width:18px;height:18px;margin:0}
+.chip.ai{background:var(--ai-soft);color:var(--ai)}
+.res-box{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.res-box .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start}
+.res-search{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:13px;font-weight:600}
+.res-search input{flex:1;min-width:160px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:400}
+.res-sub{font-size:12.5px;font-weight:600;margin:10px 0 5px}
+.stuck summary{color:var(--accent);font-weight:600;margin-top:12px}
+.res-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.res-item:first-of-type{border-top:0}
+.res-item .body{flex:1;min-width:0}
+.res-item a{font-weight:600;color:var(--accent);text-decoration:none}
+.res-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res-form input,.res-form select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);width:100%}
+.res-form .full{grid-column:1/-1}
+@media (max-width:600px){.res-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Mi Plan de Estudio</div>
+      <h1 id="hello">Hola 👋</h1>
+      <div class="date" id="today-label"></div>
+    </div>
+    <div class="row">
+      <button class="icon-btn" id="theme-btn" title="Cambiar entre modo claro y oscuro">🌙</button>
+      <button class="btn" id="add-btn">+ Añadir tarea</button>
+    </div>
+  </header>
+  <nav id="nav">
+    <button data-view="resumen" class="on"><span class="ni">🏠</span><span>Resumen</span></button>
+    <button data-view="hoy"><span class="ni">✅</span><span>Hoy</span></button>
+    <button data-view="tareas"><span class="ni">📋</span><span>Tareas</span></button>
+    <button data-view="horario"><span class="ni">🏫</span><span>Horario</span></button>
+    <button data-view="calendario"><span class="ni">📅</span><span>Calendario</span></button>
+    <div class="more-wrap">
+      <button id="more-btn" data-more><span class="ni">☰</span><span>Más ▾</span></button>
+      <div class="more-menu" id="more-menu">
+        <button data-view="fallos">🔁 Cuaderno de fallos</button>
+        <button data-view="tarjetas">🃏 Tarjetas</button>
+        <button data-view="pizarra">✏️ Pizarra</button>
+        <button data-view="notas">📊 Notas</button>
+        <button data-view="recursos">📺 Recursos</button>
+        <button data-view="prompts">💬 Prompts para estudiar</button>
+        <button data-view="ajustes">⚙️ Ajustes y ayuda</button>
+      </div>
+    </div>
+  </nav>
+  <main id="view"></main>
+</div>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <h2 id="m-title">Nueva tarea</h2>
+    <div class="field">
+      <label>¿Qué tipo es?</label>
+      <div class="seg" id="m-type">
+        <button data-t="deberes">✏️ Deberes</button>
+        <button data-t="examen">📝 Examen</button>
+        <button data-t="apuntes">📒 Apuntes</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="m-subject">Asignatura</label>
+      <select id="m-subject"></select>
+    </div>
+    <div class="field">
+      <label for="m-what" id="m-what-label">¿Qué hay que hacer?</label>
+      <input id="m-what" maxlength="120">
+      <div class="hint" id="m-what-hint"></div>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="m-byai"> 🤖 Esto lo tiene que hacer la IA (no yo)</label>
+      <div class="hint" id="m-byai-hint">Ej: "Resumen del tema 3", "Traducir el texto de Inglés para entenderlo". No entra en tu agenda: sale en el panel de la IA con la petición preparada.</div>
+    </div>
+    <div class="field" id="m-parts-field">
+      <label for="m-parts">Temario dividido (opcional): un apartado por línea</label>
+      <textarea id="m-parts" class="parts" placeholder="La membrana plasmática&#10;Los orgánulos&#10;El núcleo"></textarea>
+      <div class="hint">Si no lo tienes, la IA te lo prepara: busca "Dividir el temario por días" en el panel de la IA. La app repartirá los apartados entre los días que faltan.</div>
+    </div>
+    <div class="field">
+      <label for="m-due" id="m-due-label">¿Para cuándo?</label>
+      <input type="date" id="m-due">
+      <div class="hint" id="m-due-hint"></div>
+    </div>
+    <div class="field" id="m-goal-field">
+      <label for="m-goal">🎯 Nota que quieres sacar (opcional)</label>
+      <input id="m-goal" type="text" inputmode="decimal" placeholder="Ej: 7" style="max-width:120px">
+    </div>
+    <div class="field" id="m-start-field">
+      <label for="m-start">¿Desde qué día empiezas a estudiar?</label>
+      <input type="date" id="m-start">
+      <div class="hint">La app repartirá el temario entre este día y la víspera del examen. Si lo dejas vacío, empiezas hoy.</div>
+    </div>
+    <div class="field" id="m-min-field">
+      <label for="m-min" id="m-min-label">¿Cuánto tiempo crees que te llevará?</label>
+      <select id="m-min"></select>
+    </div>
+    <div class="field">
+      <label for="m-notes">Notas (opcional)</label>
+      <textarea id="m-notes" placeholder="Lo que dijo el profe, páginas, lo que entra..."></textarea>
+    </div>
+    <div class="foot">
+      <button class="btn ghost" id="m-cancel">Cancelar</button>
+      <button class="btn" id="m-save">Guardar</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="fmodal">
+  <div class="card">
+    <h2 id="f-title">🔁 Apuntar un fallo</h2>
+    <p class="sub" id="f-sub" style="margin-bottom:0"></p>
+    <div class="field"><label for="f-subject">Asignatura</label><select id="f-subject"></select></div>
+    <div class="field"><label for="f-ref">¿Dónde está el ejercicio?</label>
+      <input id="f-ref" maxlength="120" placeholder="Ej: pág. 45, ej. 7 y 9" autocomplete="off">
+      <div class="hint">No hace falta copiar el enunciado: con saber dónde está, basta. Si son varios, puedes ponerlos juntos.</div></div>
+    <div class="field"><label>¿Qué te pasó? <span class="muted" style="font-weight:400">(opcional)</span></label><div class="why" id="f-why"></div></div>
+    <div class="foot" style="flex-wrap:wrap">
+      <button class="btn ghost" data-act="fcancel" id="f-cancel">Cancelar</button>
+      <button class="btn ghost" data-act="fsavenext">Guardar y apuntar otro</button>
+      <button class="btn" data-act="fsave">Guardar</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="lmodal">
+  <div class="card">
+    <h2 id="l-title">Nueva clase</h2>
+    <div class="field"><label for="l-subject">Asignatura</label><select id="l-subject"></select></div>
+    <div class="field"><label for="l-day">Día</label><select id="l-day">
+      <option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="7">Domingo</option></select></div>
+    <div class="field" style="display:flex;gap:10px">
+      <div style="flex:1"><label for="l-start">Empieza</label><input type="time" id="l-start"></div>
+      <div style="flex:1"><label for="l-end">Acaba</label><input type="time" id="l-end"></div></div>
+    <div class="field" style="display:flex;gap:10px">
+      <div style="flex:1"><label for="l-room">Aula (opcional)</label><input id="l-room" maxlength="30"></div>
+      <div style="flex:1"><label for="l-teacher">Profe (opcional)</label><input id="l-teacher" maxlength="40"></div></div>
+    <div class="field" id="l-week-field"><label for="l-week">¿Qué semanas?</label><select id="l-week">
+      <option value="all">Todas</option><option value="A">Solo semana A</option><option value="B">Solo semana B</option></select></div>
+    <div class="foot" style="flex-wrap:wrap">
+      <button class="btn danger" id="l-del" data-act="ldel">Borrar</button>
+      <span style="flex:1"></span>
+      <button class="btn ghost" data-act="lcancel">Cancelar</button>
+      <button class="btn ghost" data-act="lsavenext">Guardar y añadir otra</button>
+      <button class="btn" data-act="lsave">Guardar</button>
+    </div>
+  </div>
+</div>
+<div id="timer"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Datos ---------- */
+const KEY = 'planEstudio.v1';
+const DEFAULT_SUBJECTS = ['Lengua y Literatura','Inglés','Filosofía','Educación Física','Matemáticas','Física y Química','Biología y Geología','Dibujo Técnico','Tecnología','Historia','Economía','Latín'];
+const TYPES = {
+  deberes:{label:'Deberes', icon:'✏️', w:2},
+  examen: {label:'Examen',  icon:'📝', w:3},
+  apuntes:{label:'Apuntes', icon:'📒', w:1}
+};
+const MIN_OPTS = {
+  deberes:[15,30,45,60,90,120,180],
+  apuntes:[15,30,45,60,90],
+  examen:[60,120,180,240,360,480,600,900]
+};
+const DEF_MIN = {deberes:45, apuntes:30, examen:240};
+const GEMINI = 'https://gemini.google.com/app';
+const NOTEBOOK = 'https://notebooklm.google.com/';
+
+const AI_JOBS = {
+  resumen:{name:'Resumen', tool:'notebook', desc:'Un resumen ordenado del tema para estudiar.'},
+  esquema:{name:'Esquema', tool:'notebook', desc:'Un esquema para ver el tema de un vistazo.'},
+  test:   {name:'Preguntas tipo examen', tool:'notebook', desc:'15 preguntas con soluciones al final para ponerte a prueba.'},
+  fichas: {name:'Fichas para memorizar', tool:'notebook', desc:'Pregunta / respuesta para repasar rápido.'},
+  explicar:{name:'Explicación de la teoría', tool:'gemini', desc:'Te explica lo que necesitas saber para hacer los deberes (sin hacértelos).'},
+  plan:   {name:'Dividir el temario por días', tool:'notebook', desc:'La IA divide el temario en apartados; tú pegas aquí su respuesta y la app te dice qué estudiar cada día.'},
+  custom: {name:'Encargo para la IA', tool:'notebook', desc:''},
+  revisar:{name:'Revisar mis deberes', tool:'gemini', desc:'Cuando los acabes: te dice dónde has fallado y te da pistas.'}
+};
+const JOBS_BY_TYPE = {
+  examen:['plan','resumen','esquema','test','fichas'],
+  apuntes:['resumen','esquema','fichas'],
+  deberes:['explicar','revisar']
+};
+
+/* Recursos: subjects son trozos del nombre de la asignatura (sin tildes); '*' = todas.
+   kind: yt = canal de YouTube (se busca el tema dentro del canal), web = enlace, check = comprobar resultado */
+const DEFAULT_RES = [
+  {id:'unicoos', kind:'yt', group:'Matemáticas, Física y Química', name:'Unicoos', url:'https://www.youtube.com/@unicoos', subjects:['matem','fisic','quimic'], desc:'Teoría y problemas resueltos paso a paso desde cero.'},
+  {id:'p10', kind:'yt', group:'Matemáticas, Física y Química', name:'Profesor10demates', url:'https://www.youtube.com/@profesor10demates', subjects:['matem','fisic','quimic'], desc:'Ejercicios tipo examen y resolución práctica directa.'},
+  {id:'andres', kind:'yt', group:'Matemáticas, Física y Química', name:'Mates con Andrés', url:'https://www.youtube.com/@matesconandres', subjects:['matem'], desc:'Vídeos breves y claros: álgebra, funciones y trigonometría.'},
+  {id:'amigosq', kind:'yt', group:'Matemáticas, Física y Química', name:'Amigos de la Química', url:'https://www.youtube.com/@AmigosdelaQuimica', subjects:['quimic'], desc:'Formulación inorgánica, enlaces, estequiometría y disoluciones.'},
+  {id:'efi', kind:'yt', group:'Biología', name:'Efi-Ciencia Red', url:'https://www.youtube.com/@EfiCienciaRed', subjects:['biolog'], desc:'Biología celular, biomoléculas, orgánulos y genética, muy visual.'},
+  {id:'bioeso', kind:'yt', group:'Biología', name:'Bio[ESO]sfera', url:'https://www.youtube.com/@bioesosfera', subjects:['biolog'], desc:'Tejidos, órganos, aparatos y fisiología animal y vegetal.'},
+  {id:'lenguay', kind:'yt', group:'Lengua', name:'LenGuay', url:'https://www.youtube.com/@lenguay', subjects:['lengua'], desc:'Sintaxis de oraciones compuestas, morfología y literatura.'},
+  {id:'unprof', kind:'yt', group:'Lengua', name:'unProfesor', url:'https://www.youtube.com/@unprofesor', subjects:['lengua'], desc:'Esquemas en pizarra para sintaxis y comentarios de texto.'},
+  {id:'adictos', kind:'yt', group:'Filosofía', name:'Adictos a la Filosofía', url:'https://www.youtube.com/@AdictosalaFilosofia', subjects:['filosof'], desc:'Autores y corrientes explicados con ejemplos sencillos.'},
+  {id:'wuolah', kind:'web', group:'Para todas las asignaturas', name:'Wuolah', url:'https://wuolah.com/', subjects:['*'], desc:'Apuntes, resúmenes y exámenes compartidos por otros alumnos.'},
+  {id:'marea', kind:'web', group:'Para todas las asignaturas', name:'Apuntes Marea Verde', url:'https://www.apuntesmareaverde.org.es/', subjects:['*'], desc:'Libros y cuadernos de ejercicios en PDF hechos por profesores.'},
+  {id:'symbolab', kind:'check', group:'Comprobar mi resultado', name:'Symbolab', url:'https://es.symbolab.com/', subjects:['matem','fisic','quimic'], desc:'Calculadora que enseña el desarrollo paso a paso.'},
+  {id:'photomath', kind:'check', group:'Comprobar mi resultado', name:'Photomath', url:'https://photomath.com/', subjects:['matem'], desc:'Escaneas el ejercicio con el móvil y ves la solución explicada.'}
+];
+const STUDY_PROMPTS = [
+  {name:'Organizarme antes de empezar', when:'Al empezar un tema nuevo, antes de ponerte a estudiar.', text:
+`Voy a estudiar el tema de mis fuentes. Antes de explicarme nada, ayúdame a organizarme:
+1. Dime en 5 puntos qué tengo que saber sí o sí.
+2. Para cada punto, dime qué fuente lo explica mejor.
+3. Avísame si falta algo importante en mis apuntes.
+No me hagas un resumen todavía.`},
+  {name:'Las ideas clave', when:'Para entender el tema de lo más fácil a lo más difícil y sacar el esquema.', text:
+`Usando solo mis fuentes, saca las 5 o 6 ideas más importantes del tema, de la más fácil a la más difícil. Para cada una dame:
+• Una explicación corta con palabras sencillas.
+• Con qué otra idea se relaciona y por qué.
+• Un ejemplo.
+• Un error típico.
+Termina con un esquema que pueda copiar en mi libreta.`},
+  {name:'Explicación en 3 niveles', when:'Cuando algo no lo entiendes bien.', text:
+`Explícame el tema de mis fuentes en tres niveles:
+NIVEL 1: como si tuviera 12 años, con una comparación de la vida diaria.
+NIVEL 2: como a un estudiante de mi curso, con las palabras técnicas que tengo que saber.
+NIVEL 3: cómo se usa para resolver un ejercicio o una pregunta de examen.
+Al final hazme 3 preguntas cortas para ver si lo he entendido.`},
+  {name:'Lo que suele confundirse', when:'Para no caer en las trampas típicas del examen.', text:
+`Revisa mis fuentes y dime 3 a 5 cosas del tema que suelen confundirse o tienen excepciones. Para cada una:
+• Qué es lo que confunde.
+• Cuál es la forma correcta.
+• Un truco para acordarme.
+Si mis fuentes no lo dicen, avísame en vez de inventártelo.`},
+  {name:'Examen de práctica', when:'Cuando ya te sabes el tema y quieres ponerte a prueba.', text:
+`Hazme un examen de práctica del tema de mis fuentes con 8 preguntas.
+• Hazme las preguntas de una en una y espera mi respuesta.
+• No me des pistas ni la solución antes de que conteste.
+• Mezcla tipos: definir, explicar, comparar, ordenar, aplicar a un caso y encontrar un error.
+• Si acierto, sube la dificultad. Si fallo, bájala.
+Después de cada respuesta dime solo: qué he hecho bien, qué me falta y la siguiente pregunta.
+Al final, dame una lista de lo que tengo que repasar.`},
+  {name:'Corregir mi respuesta', when:'Para corregir una pregunta que has contestado tú. Antes de enviarlo, cambia lo que está entre [corchetes].', text:
+`Corrige mi respuesta usando solo mis fuentes.
+PREGUNTA: [pega aquí la pregunta]
+MI RESPUESTA: [pega aquí tu respuesta]
+1. Ponle nota del 0 al 10 y explica por qué en una frase.
+2. Dime qué parte está bien.
+3. Dime dónde fallo o qué me falta.
+4. Dime qué parte de mis apuntes tengo que releer.
+5. Dame una pista, no la solución, y pídeme que la escriba otra vez mejor.
+Cuando la repita, compara las dos versiones y dime qué he mejorado.`},
+  {name:'Sesión de estudio de 60 minutos', when:'Cuando tienes una hora y quieres aprovecharla bien.', text:
+`Organízame una sesión de estudio de 60 minutos sobre el tema de mis fuentes:
+• Min 0-10: de qué va el tema.
+• Min 10-25: hacer el esquema.
+• Min 25-30: descanso.
+• Min 30-45: practicar con preguntas.
+• Min 45-55: recordar sin mirar.
+• Min 55-60: corregir y cerrar.
+Para cada parte dime qué hago y qué debo tener hecho al terminar.
+Al final dame 3 ideas clave, 1 error que no debo repetir y 3 mini repasos de 5 minutos para dentro de 1, 3 y 7 días.`},
+  {name:'Resumen de lo subrayado y escrito a mano', when:'Cuando en tus apuntes lo importante es lo subrayado y lo que has escrito a mano. Antes de enviarlo, cambia la asignatura y el tema [X].', text:
+`Soy estudiante de 1º de Bachillerato en España.
+Asignatura: [X]
+Tema: [X]
+
+Te paso mis apuntes (fotos, PDF o texto). Básate solo en ellos; si algo no se lee bien o no está claro, dímelo en vez de inventarlo. Solo añade lo que está subrayado y escrito a mano, lo demás da igual.
+
+Hazme un resumen claro para estudiar:
+• Organizado con títulos y subtítulos siguiendo el orden del tema.
+• Las ideas y palabras clave en negrita.
+• Frases cortas y lenguaje sencillo, pero sin quitar nada que pueda caer en el examen (definiciones, fechas, fórmulas, autores...).
+• Al final, una lista con los 5 conceptos más importantes del tema.`},
+  {name:'Explicación desde 0', when:'Para un tema entero: resumen, plan por días y el temario desarrollado día a día. Antes de enviarlo, cambia lo que está entre [corchetes]. La lista de la PARTE 2 la puedes pegar en "Dividir el temario por días" del examen.', text:
+`Soy estudiante de 1º de Bachillerato en España.
+Asignatura: [XXXX]
+Tema: [XXXX]
+Te paso mis apuntes (fotos, PDF o texto). Básate únicamente en ellos; si algo no se lee bien, falta o no está claro, avísame en vez de inventarlo o asumir información externa.
+
+PARTE 1: Resumen de estudio
+Genera un resumen claro y completo para preparar el examen:
+• Organizado con títulos y subtítulos siguiendo un orden pedagógico y lógico.
+• Ideas y palabras clave en negrita.
+• Frases cortas y lenguaje sencillo, pero riguroso: incluye definiciones completas, fórmulas, reglas de nomenclatura, excepciones y todo dato relevante que pueda entrar en el examen.
+• Al final de esta parte, incluye una lista con los 5 conceptos clave más importantes.
+
+PARTE 2: Plan de estudio diario (Lista simple)
+Tengo el examen dentro de [X] días y quiero repartir todo el temario en [X] días de estudio (dejando el día previo al examen exclusivamente para repasar), a razón de 45 minutos diarios.
+Divide todo el temario de los apuntes en bloques diarios de carga similar hasta el día del repaso.
+Presenta esta planificación siguiendo estrictamente este formato:
+• Una lista con guiones: cada día/bloque en su propia línea, empezando por un guion (-).
+• Sin numeración adicional, sin encabezados y sin explicaciones antes ni después.
+• Formato exacto por línea: "- Día X: Nombre del bloque (contenido detallado que incluye)"
+
+Ejemplo de formato:
+- Día 1: Nomenclatura inorgánica binaria (óxidos, hidruros y sales binarias)
+- Día 2: Compuestos inorgánicos ternarios (hidróxidos y oxoácidos)
+
+PARTE 3: Desarrollo del temario por día
+A continuación, repite la misma lista de días de la PARTE 2, pero desarrollando debajo de cada día el contenido exacto de los apuntes que corresponde estudiar en esa jornada:
+• Usa el mismo encabezado ("Día X: Nombre del bloque").
+• Debajo de cada día, incluye la materia correspondiente explicada de forma clara, con sus definiciones, fórmulas, ejemplos y puntos clave listos para estudiar en esa sesión de 45 minutos.`},
+  {name:'Explícamelo como en una pizarra', when:'Cuando quieres que la IA te lo explique paso a paso, como un profe en la pizarra. Mejor en Gemini. Cambia [el tema] por lo que quieres entender.', text:
+`Explícame [el tema] como si fueras un profesor delante de una pizarra. Soy estudiante de 1º de Bachillerato en España.
+• Ve paso a paso, numerando cada paso, como si lo fueras escribiendo en la pizarra.
+• En cada paso, dibuja un esquema sencillo de lo que escribirías (con flechas, cajas o una tabla).
+• Si es un ejercicio, resuélvelo paso a paso explicando el porqué de cada paso, y al final ponme uno parecido para que lo haga yo.
+• Si puedes, genera también una imagen de cómo quedaría la pizarra al final.
+Si te paso mis apuntes, básate solo en ellos.`}
+];
+const cloneRes = () => DEFAULT_RES.map(r => ({...r, subjects:r.subjects.slice()}));
+
+let state = load();
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if(s && Array.isArray(s.tasks)) { s.subjects = s.subjects || DEFAULT_SUBJECTS.slice(); s.resources = s.resources || cloneRes(); s.prefs = s.prefs || {name:'', accent:'azul', theme:'auto'}; s.timetable = s.timetable || {lessons:[], ab:false, abRef:null}; s.decks = s.decks || []; s.fails = s.fails || []; s.points = s.points || []; return s; }
+  }catch(e){}
+  return {tasks:[], subjects:DEFAULT_SUBJECTS.slice(), resources:cloneRes(), prefs:{name:'', accent:'azul', theme:'auto'}, timetable:{lessons:[], ab:false, abRef:null}, decks:[], fails:[], points:[]};
+}
+function save(){
+  if(state.prefs) state.prefs.lastChange = new Date().toISOString();
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ toast('⚠️ No se ha podido guardar en este navegador'); }
+  if(typeof scheduleSync === 'function') scheduleSync();
+}
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => ymd(new Date());
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const daysTo = s => Math.round((parse(s) - parse(today())) / 86400000);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+function fmtMin(m){ if(m < 60) return m+' min'; const h = Math.floor(m/60), r = m%60; return h+' h'+(r ? ' '+r+' min' : ''); }
+function when(s){
+  const d = daysTo(s);
+  if(d < -1) return {txt:'hace '+(-d)+' días', cls:'late'};
+  if(d === -1) return {txt:'ayer', cls:'late'};
+  if(d === 0) return {txt:'hoy', cls:'late'};
+  if(d === 1) return {txt:'mañana', cls:'soon'};
+  if(d <= 3) return {txt:'en '+d+' días', cls:'soon'};
+  const dt = parse(s);
+  const wd = dt.toLocaleDateString('es-ES',{weekday:'short', day:'numeric', month:'short'});
+  return {txt:(d <= 6 ? 'el ' : '')+wd+' ('+d+' días)', cls:''};
+}
+function hue(name){ let h = 0; for(const c of name) h = (h*31 + c.charCodeAt(0)) % 360; return h; }
+function subjChip(name){
+  const h = hue(name);
+  return `<span class="chip" style="background:hsl(${h} 70% 50% / .15);color:hsl(${h} 55% var(--chipL,38%))">${esc(name)}</span>`;
+}
+const ACCENTS = {azul:['#3a5bd9','#7b96ff'], morado:['#7a3fd0','#b195f5'], verde:['#1f8a5b','#5cc58a'], naranja:['#c95a0c','#f2994a'], rosa:['#c2367a','#f07ab3'], turquesa:['#0f8292','#4fc8d6']};
+const isDark = () => state.prefs.theme === 'dark' || (state.prefs.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+function applyPrefs(){
+  const r = document.documentElement, a = ACCENTS[state.prefs.accent] || ACCENTS.azul;
+  r.style.setProperty('--accent-l', a[0]); r.style.setProperty('--accent-d', a[1]);
+  if(state.prefs.theme === 'auto') r.removeAttribute('data-theme'); else r.dataset.theme = state.prefs.theme;
+  $('#theme-btn').textContent = isDark() ? '☀️' : '🌙';
+}
+function greet(){
+  const h = new Date().getHours(), g = h < 14 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches';
+  $('#hello').textContent = g + (state.prefs.name ? ', ' + state.prefs.name : '') + ' 👋';
+}
+/* ---------- Celebración ---------- */
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'), x = c.getContext('2d');
+  c.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:30';
+  c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  const cols = ['#3a5bd9','#2f8f5b','#e3a54a','#c2367a','#7a4fd0','#4fc8d6'];
+  const ps = Array.from({length:140}, () => ({x:c.width/2 + (Math.random()-.5)*c.width*.3, y:c.height*.35, vx:(Math.random()-.5)*14, vy:-Math.random()*14-4,
+    s:Math.random()*7+4, r:Math.random()*6, vr:(Math.random()-.5)*.3, c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0 = performance.now();
+  (function f(t){
+    x.clearRect(0, 0, c.width, c.height);
+    for(const p of ps){ p.vy += .35; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s/2, -p.s/3, p.s, p.s*.66); x.restore(); }
+    if(t - t0 < 2800) requestAnimationFrame(f); else c.remove();
+  })(t0);
+}
+/* ---------- Recordatorio de copia de seguridad (cada 7 días) ---------- */
+function backupAge(){
+  const p = state.prefs;
+  if(!p.since){ p.since = today(); save(); }
+  return -daysTo(p.lastBackup || p.since);
+}
+function backupBanner(){
+  if(!state.tasks.length || state.prefs.backupSnooze === today()) return '';
+  const age = backupAge();
+  if(age < 7) return '';
+  return `<div class="alert warn" style="flex-wrap:wrap;margin-bottom:16px"><b>💾</b>
+    <span>${state.prefs.lastBackup ? `Hace ${age} días que no haces copia de seguridad.` : 'Todavía no has hecho ninguna copia de seguridad.'} Si se borra el navegador, perderías todo lo apuntado.</span>
+    <button class="btn small" data-act="export">Descargar copia ahora</button>
+    <button class="linkish" data-act="snooze">Mañana</button></div>`;
+}
+function doExport(){
+  const blob = new Blob([JSON.stringify(state, null, 1)], {type:'application/json'});
+  const url = URL.createObjectURL(blob), l = document.createElement('a');
+  l.href = url; l.download = 'plan-estudio-copia-' + today() + '.json'; l.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  state.prefs.lastBackup = today(); save(); render();
+  toast('Copia guardada en tu carpeta de Descargas ✓');
+}
+/* ---------- Vista para padres: envía un resumen a la hoja de Google de papá ---------- */
+const SYNC_RE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+function buildReport(){
+  const t = today(), {items} = planToday();
+  const plain = it => { const k = it.task;
+    if(it.kind === 'reto') return 'Reto de fallos (rehacer ejercicios que no le salieron)';
+    return it.kind === 'rev' ? 'Mini repaso: ' + k.title
+      : it.kind === 'study' ? (it.d === 0 ? 'Repaso rápido: ' : it.review ? 'Repaso general: ' : 'Estudiar: ') + k.title : k.title; };
+  const hecho = [];
+  for(const k of state.tasks){
+    if(k.doneOn === t && !k.byAI && k.type !== 'examen') hecho.push({key:'do:' + k.id, asig:k.subject, txt:k.title, partes:[]});
+    if(k.lastStudy === t) hecho.push({key:'study:' + k.id, asig:k.subject, txt:'Estudiar: ' + k.title, partes:(k.parts || []).filter(p => p.doneOn === t).map(p => p.t)});
+    if(k.lastRev === t) hecho.push({key:'rev:' + k.id, asig:k.subject, txt:'Mini repaso: ' + k.title, partes:[]});
+  }
+  const rt = retoToday();
+  if(rt.tried) hecho.push({keys:rt.triedL.map(f => 'fallo:' + f.id), asig:'Cuaderno de fallos', txt:'Reto de fallos', partes:rt.triedL.map(f => ((f.hist || []).slice(-1)[0].ok ? '✅ ' : '❌ ') + f.subject + ': ' + f.ref)});
+  const mes = t.slice(0, 7);
+  return {
+    v:1, fecha:t, at:new Date().toISOString(), nombre:state.prefs.name || '', ultimoCambio:state.prefs.lastChange || null,
+    asignaturas:state.subjects,
+    horario:{ab:state.timetable.ab, abRef:state.timetable.abRef, lessons:state.timetable.lessons.map(l => ({subject:l.subject, day:l.day, start:l.start, end:l.end, week:l.week || 'all'}))},
+    hoy:items.map(it => ({key:it.kind === 'reto' ? 'reto' : it.kind + ':' + it.task.id, kind:it.kind, id:it.task.id, tipo:it.task.type, fecha:it.task.due,
+      asig:it.task.subject, txt:plain(it), mins:it.mins, idx:(it.chunk || []).map(p => p.i),
+      fallos:it.fails ? it.fails.map(f => ({id:f.id, asig:f.subject, ref:f.ref, why:f.why ? WHY[f.why] : ''})) : undefined,
+      partes:it.fails ? it.fails.map(f => f.subject + ': ' + f.ref) : (it.chunk || it.revParts || []).map(p => p.t)})),
+    hecho,
+    pendientes:state.tasks.filter(k => !k.done).sort((a,b) => a.due.localeCompare(b.due))
+      .map(k => ({id:k.id, tipo:k.type, asig:k.subject, txt:k.title, fecha:k.due, ia:!!k.byAI, notas:k.notes || ''})),
+    examenes:state.tasks.filter(k => k.type === 'examen' && !k.byAI && !k.done && daysTo(k.due) >= 0).sort((a,b) => a.due.localeCompare(b.due))
+      .map(k => ({id:k.id, asig:k.subject, txt:k.title, fecha:k.due, inicio:k.startStudy || null, objetivo:k.goal == null ? null : k.goal, total:(k.parts || []).length,
+        hechos:(k.parts || []).filter(p => p.done).length, estudiado:k.studied || 0, minutos:k.minutes,
+        plan:k.parts && k.parts.length ? examSchedule(k).map(c => ({fecha:c.date, partes:c.parts.map(p => p.t), idx:c.parts.map(p => p.i)})) : []})),
+    fallos:{pendientes:state.fails.filter(f => !f.done).sort((a,b) => a.next.localeCompare(b.next)).slice(0, 40)
+        .map(f => ({id:f.id, asig:f.subject, ref:f.ref, why:f.why ? WHY[f.why] : '', vuelve:f.next, intentos:(f.hist || []).length, aciertos:f.ok || 0})),
+      nPendientes:state.fails.filter(f => !f.done).length, dominados:state.fails.filter(f => f.done).length,
+      dominadosMes:state.fails.filter(f => f.done && f.doneOn.slice(0, 7) === mes).length,
+      apuntadosMes:state.fails.filter(f => f.created.slice(0, 7) === mes).length,
+      puntosMes:pointsMonth(), puntos:pointsTotal(), casa:state.prefs.house ? HOUSES[state.prefs.house] : '',
+      semana:[...retoWeekDays()].sort(), objetivoSemana:WEEK_GOAL, retoHoy:{hechos:rt.tried, quedan:rt.list.length}},
+    notas:state.tasks.filter(k => k.type === 'examen' && k.grade != null).sort((a,b) => b.due.localeCompare(a.due))
+      .map(k => ({asig:k.subject, txt:k.title, fecha:k.due, nota:k.grade, objetivo:k.goal == null ? null : k.goal}))
+  };
+}
+let syncTimer = null;
+function scheduleSync(){
+  if(!state.prefs || !state.prefs.syncUrl) return;
+  clearTimeout(syncTimer); syncTimer = setTimeout(doSync, 2000);
+}
+async function doSync(){
+  const url = state.prefs.syncUrl; if(!url) return false;
+  try{
+    // no-cors: Google no deja leer la respuesta, pero los datos llegan
+    await fetch(url, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(buildReport())});
+    state.prefs.lastSync = new Date().toISOString(); state.prefs.syncError = false;
+  }catch(e){ state.prefs.syncError = true; }
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  if(view === 'ajustes' || view === 'resumen') render();
+  return !state.prefs.syncError;
+}
+// Recoge las tareas apuntadas desde el móvil (página "Apuntar" del enlace de Google)
+let lastPull = 0;
+async function pullInbox(){
+  const url = state.prefs.syncUrl; if(!url) return;
+  lastPull = Date.now();
+  let items;
+  try{ const r = await fetch(url + '?inbox=1'); items = await r.json(); }catch(e){ return; }
+  if(!Array.isArray(items) || !items.length) return;
+  const seen = state.prefs.imported || [];
+  const nuevos = items.filter(x => x && x.id && !seen.includes(x.id));
+  let nFallos = 0, nHechos = 0;
+  // primero las tareas nuevas, luego lo marcado como hecho
+  nuevos.sort((a, b) => (a.tipo === 'hecho') - (b.tipo === 'hecho'));
+  for(const x of nuevos){
+    if(x.tipo === 'hecho'){ if(applyMark(x)) nHechos++; continue; }
+    if(x.tipo === 'fallo'){
+      const fs = String(x.asig || '').slice(0, 60) || state.subjects[0];
+      if(!state.subjects.includes(fs)) state.subjects.push(fs);
+      addFail({subject:fs, ref:String(x.txt || '').slice(0, 120), source:'clase', from:'Apuntado desde el móvil'}); nFallos++; continue;
+    }
+    const type = TYPES[x.tipo] ? x.tipo : 'deberes';
+    const due = /^\d{4}-\d{2}-\d{2}$/.test(x.fecha) ? x.fecha : addDays(today(), 1);
+    const subj = String(x.asig || '').slice(0, 60) || state.subjects[0];
+    if(!state.subjects.includes(subj)) state.subjects.push(subj);
+    const t = {id:uid(), type, subject:subj, title:String(x.txt || '').slice(0, 120), due, minutes:DEF_MIN[type], notes:'',
+               done:false, studied:0, ai:{}, created:today(), fromPhone:true};
+    if(type === 'examen'){ t.parts = []; t.startStudy = addDays(today(), 1) < due ? addDays(today(), 1) : null; }
+    state.tasks.push(t);
+  }
+  state.prefs.imported = seen.concat(items.map(x => x.id)).slice(-300);
+  // avisa a Google de que ya están metidas
+  try{ fetch(url, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({tipo:'recibidas', ids:items.map(x => x.id)})}); }catch(e){}
+  save(); render();
+  const nT = nuevos.filter(x => x.tipo !== 'hecho').length - nFallos;
+  const partes = [nT ? (nT === 1 ? '1 tarea nueva' : nT + ' tareas nuevas') : '', nFallos ? (nFallos === 1 ? '1 fallo' : nFallos + ' fallos') + ' al cuaderno' : '',
+                  nHechos ? (nHechos === 1 ? '1 cosa marcada como hecha' : nHechos + ' cosas marcadas como hechas') : ''].filter(Boolean);
+  if(partes.length) toast('📱 Desde el móvil: ' + partes.join(', '));
+}
+// Lo que marca como hecho en el móvil (con el día en que lo marcó)
+function applyMark(x){
+  const dia = /^\d{4}-\d{2}-\d{2}$/.test(x.dia) ? x.dia : today();
+  if(x.kind === 'fallo'){
+    const f = failById(x.tid); if(!f || f.done || f.lastTry === dia) return false;
+    failApply(f, !!x.ok, dia); return true;
+  }
+  const k = byId(x.tid); if(!k) return false;
+  if(x.kind === 'do'){ if(k.done) return false; k.done = true; k.doneOn = dia; return true; }
+  if(x.kind === 'study'){
+    if(k.lastStudy === dia) return false;
+    const mins = Math.max(0, +x.mins || 0);
+    k.studied = (k.studied || 0) + mins; k.lastStudy = dia; k.lastAdd = mins;
+    for(const i of (x.parts || [])) if(k.parts && k.parts[i]) Object.assign(k.parts[i], {done:true, doneOn:dia});
+    return true;
+  }
+  if(x.kind === 'rev'){
+    for(const r of dueReviews(k)){ const p = k.parts[r.i]; p.rev = p.rev || {}; for(const n of r.keys) p.rev[n] = true; }
+    k.lastRev = dia; return true;
+  }
+  return false;
+}
+function loadQR(cb){
+  if(window.qrcode) return cb();
+  const sc = document.createElement('script');
+  sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+  sc.onload = cb; document.head.appendChild(sc);
+}
+function drawQR(){
+  const el = $('#qr'); if(!el || !state.prefs.syncUrl) return;
+  loadQR(() => { try{ const q = qrcode(0, 'M'); q.addData(state.prefs.syncUrl + '?modo=apuntar'); q.make(); el.innerHTML = q.createSvgTag({cellSize:4, margin:2}); }catch(e){} });
+}
+function syncAgo(){
+  if(!state.prefs.lastSync) return 'todavía no';
+  const m = Math.round((Date.now() - new Date(state.prefs.lastSync)) / 60000);
+  return m < 1 ? 'hace un momento' : m < 60 ? 'hace ' + m + ' min' : m < 1440 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' días';
+}
+function doneTodayCount(){
+  const t = today();
+  return state.tasks.filter(k => k.doneOn === t && !k.byAI && k.type !== 'examen').length
+       + state.tasks.filter(k => k.lastStudy === t).length + state.tasks.filter(k => k.lastRev === t).length
+       + (retoToday().tried ? 1 : 0);
+}
+function checkDayComplete(){
+  if(planToday().items.length || !doneTodayCount() || state.prefs.celebrated === today()) return false;
+  state.prefs.celebrated = today(); save(); confetti(); toast('🎉 ¡Has terminado todo lo de hoy! Buen trabajo'); return true;
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(()=>t.classList.remove('show'), 2200); }
+async function copy(text){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); }catch(_){} ta.remove();
+  }
+}
+
+/* ---------- Recursos ---------- */
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function resFor(subject, kinds){
+  const s = norm(subject);
+  return state.resources.filter(r => kinds.includes(r.kind) && r.subjects.some(kw => kw === '*' || s.includes(kw)));
+}
+// Saca del título algo buscable: "Tema 4 — La célula" -> "La célula"
+function topicOf(title){
+  let t = title;
+  const parts = t.split(/\s[—–:-]\s|:\s/);
+  if(parts.length > 1) t = parts.slice(1).join(' ');
+  return t.replace(/(^|\s)(temas?|ejercicios?|actividades?|problemas?|p[aá]g(ina)?s?\.?|del|al|hacer|pasar a limpio|resumir|estudiar|repasar)(?=\s|$|[.,])/gi, ' ')
+          .replace(/[\d.,()-]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+const resLink = r => `<a class="btn ghost small" href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.desc)}">${esc(r.name)} ↗</a>`;
+function resBlock(k){
+  const yt = resFor(k.subject, ['yt']), web = resFor(k.subject, ['web']);
+  const chk = k.type === 'deberes' ? resFor(k.subject, ['check']) : [];
+  if(!yt.length && !web.length && !chk.length) return '';
+  let h = '<div class="res-box">';
+  if(yt.length) h += `<div class="res-search">📺 Buscar vídeos de: <input data-q value="${esc(topicOf(k.title))}" placeholder="Escribe el tema, ej: derivadas"></div>
+    <div class="acts">${yt.map(r => `<button class="btn ghost small" data-act="yt" data-res="${r.id}" title="${esc(r.desc)}">▶️ ${esc(r.name)}</button>`).join('')}</div>`;
+  if(web.length) h += `<div class="res-sub">📚 Apuntes y libros</div><div class="acts">${web.map(resLink).join('')}</div>`;
+  if(chk.length) h += `<div class="res-sub">✅ Comprobar mi resultado <span class="muted" style="font-weight:400">— solo cuando ya lo hayas hecho tú</span></div><div class="acts">${chk.map(resLink).join('')}</div>`;
+  return h + '</div>';
+}
+function resCount(k){ return resFor(k.subject, ['yt','web']).length + (k.type === 'deberes' ? resFor(k.subject, ['check']).length : 0); }
+
+/* ---------- Horario de clases ---------- */
+const DAYS = ['', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+const dow = s => (parse(s).getDay() + 6) % 7 + 1;            // 1 = lunes
+const toMin = h => { const [a, b] = String(h).split(':').map(Number); return a * 60 + (b || 0); };
+const fromMin = m => pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60);
+function mondayOf(s){ const d = parse(s); d.setDate(d.getDate() - (dow(s) - 1)); return ymd(d); }
+// Semanas A/B: abRef guarda un lunes y qué semana era
+function weekLetter(s){
+  const T = state.timetable; if(!T.ab || !T.abRef) return null;
+  const diff = Math.round((parse(mondayOf(s)) - parse(T.abRef.date)) / (7 * 86400000));
+  return Math.abs(diff) % 2 === 0 ? T.abRef.week : (T.abRef.week === 'A' ? 'B' : 'A');
+}
+function lessonsOn(s){
+  const d = dow(s), wl = weekLetter(s);
+  return state.timetable.lessons.filter(l => l.day === d && (!l.week || l.week === 'all' || !wl || l.week === wl))
+    .sort((a, b) => a.start.localeCompare(b.start));
+}
+function nextLessonDate(subject, from){
+  if(!state.timetable.lessons.some(l => l.subject === subject)) return null;
+  for(let i = 1; i <= 21; i++){ const s = addDays(from, i); if(lessonsOn(s).some(l => l.subject === subject)) return s; }
+  return null;
+}
+// Hora para empezar a estudiar hoy: la habitual, o 30 min después de acabar las clases; nunca antes de ahora
+function studyWindow(){
+  const ls = lessonsOn(today()), end = ls.length ? Math.max(...ls.map(l => toMin(l.end))) : 0;
+  const now = new Date(), nowM = Math.ceil((now.getHours() * 60 + now.getMinutes()) / 5) * 5;
+  const start = Math.max(toMin(state.prefs.studyStart || '17:00'), end ? end + 30 : 0, nowM);
+  return {start, end, lessons:ls};
+}
+const classChips = ls => ls.map(l => `<span style="background:hsl(${hue(l.subject)} 70% 50% / .15)">${l.start} ${esc(l.subject)}</span>`).join('');
+
+/* ---------- Hitos del temario ---------- */
+const partsPct = k => k.parts && k.parts.length ? Math.round(k.parts.filter(p => p.done).length / k.parts.length * 100) : 0;
+function milestone(k){
+  if(!k.parts || !k.parts.length) return null;
+  const pct = partsPct(k); k.ms = k.ms || [];
+  const hit = [25, 50, 75, 100].filter(m => pct >= m && !k.ms.includes(m));
+  if(!hit.length) return null;
+  k.ms.push(...hit); const m = Math.max(...hit);
+  if(m === 100){ confetti(); return `🏆 ¡Temario de ${k.subject} completo! Ahora toca repasar`; }
+  return {25:`🏁 ¡Ya llevas un cuarto del temario de ${k.subject}!`, 50:`🏁 ¡Mitad del temario de ${k.subject}! Vas genial`, 75:`🏁 ¡75 % de ${k.subject}! Ya casi lo tienes`}[m];
+}
+
+/* ---------- Plan del día ---------- */
+// Repasos espaciados: cada apartado estudiado vuelve a salir 1, 3 y 7 días después (si es antes del examen)
+const REV = [1, 3, 7];
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
+function dueReviews(k){
+  if(k.done || k.byAI || k.type !== 'examen' || !k.parts || daysTo(k.due) < 0) return [];
+  const t = today(), out = [];
+  k.parts.forEach((p, i) => {
+    if(!p.done || !p.doneOn) return;
+    const keys = REV.filter(n => !(p.rev && p.rev[n]) && addDays(p.doneOn, n) <= t && addDays(p.doneOn, n) < k.due);
+    if(keys.length) out.push({i, t:p.t, keys});
+  });
+  return out;
+}
+const jobsOf = k => k.byAI ? ['custom'] : JOBS_BY_TYPE[k.type];
+const jobDone = (k, j) => !!((k.ai && k.ai[j]) || (j === 'plan' && k.parts && k.parts.length));
+// "1. **Día 2:** La célula" -> "La célula"
+function parseParts(txt){
+  return txt.split(/\r\n|[\n\r\u2028\u2029]/)
+    .map(l => l.replace(/\*\*/g, '').replace(/^[\s\-*•·>#\d.)]+/, '').replace(/^d[ií]a\s*\d+\s*[:.\-–—]\s*/i, '').trim())
+    .filter(l => l && l.length < 300);
+}
+// Días de estudio que quedan antes del examen (como mucho 10; el último se deja para repasar)
+const notStarted = (k, d) => k.startStudy ? daysTo(k.startStudy) > 0 : d > 10;
+function studyDays(k, from){
+  const d = daysTo(k.due);
+  // si eligió un día para empezar, se respeta; si no, como mucho 10 días antes del examen
+  const start = k.startStudy ? Math.max(from, daysTo(k.startStudy)) : Math.max(from, d - 10);
+  let n = d - start;
+  if(n >= 2) n -= 1;
+  return {start, n:Math.max(n, 1)};
+}
+// Reparte los apartados que quedan entre los días disponibles. Se recalcula cada día:
+// si un día no estudia, lo pendiente se reparte entre los días que quedan.
+function examSchedule(k){
+  const pend = (k.parts || []).map((p,i) => ({...p, i})).filter(p => !p.done);
+  const {start, n} = studyDays(k, k.lastStudy === today() ? 1 : 0);
+  // reparto equilibrado (6 apartados en 4 días -> 1,2,1,2); si hay menos apartados que días, uno al día
+  const days = Math.min(n, pend.length), plan = [];
+  for(let j = 0; j < days; j++){
+    const dt = parse(today()); dt.setDate(dt.getDate() + start + j);
+    plan.push({date:ymd(dt), parts:pend.slice(Math.round(j * pend.length / days), Math.round((j + 1) * pend.length / days))});
+  }
+  return plan;
+}
+function score(task, d){
+  const w = TYPES[task.type].w * 10;
+  return (d < 0 ? 100 : 0) + w / (Math.max(d,0) + 1);
+}
+function planToday(){
+  const t = today(), items = [], studied = [], askExam = [];
+  for(const k of state.tasks){
+    if(k.done || k.byAI) continue;
+    const d = daysTo(k.due);
+    if(k.type === 'examen' && k.parts && k.parts.length){
+      if(d < 0){ askExam.push(k); continue; }
+      if(k.lastStudy === t){ studied.push(k); continue; }
+      if(notStarted(k, d)) continue;
+      const pend = k.parts.filter(p => !p.done);
+      if(d === 0) items.push({task:k, kind:'study', mins:20, d, s:score(k,d)});
+      else if(!pend.length) items.push({task:k, kind:'study', review:true, mins:30, d, s:score(k,d)});
+      else {
+        const today1 = examSchedule(k)[0];
+        if(!today1 || today1.date !== t) continue;
+        const mins = Math.max(15, Math.round(k.minutes * today1.parts.length / k.parts.length / 5) * 5);
+        items.push({task:k, kind:'study', chunk:today1.parts, mins, d, s:score(k,d)});
+      }
+      continue;
+    }
+    if(k.type === 'examen'){
+      if(d < 0){ askExam.push(k); continue; }
+      if(k.lastStudy === t){ studied.push(k); continue; }
+      const left = Math.max(0, k.minutes - (k.studied || 0));
+      if(notStarted(k, d)) continue;
+      let mins;
+      if(d === 0) mins = 20;                                   // repaso rápido antes del examen
+      else if(left <= 0) mins = Math.min(30, Math.round(k.minutes/4/5)*5 || 15); // ya estudiado: repaso
+      else mins = Math.max(15, Math.ceil(left / d / 5) * 5);   // reparte lo que queda entre los días que faltan
+      items.push({task:k, kind:'study', mins, d, s:score(k,d)});
+    } else {
+      items.push({task:k, kind:'do', mins:k.minutes, d, s:score(k,d)});
+    }
+  }
+  for(const k of state.tasks){
+    const rv = dueReviews(k);
+    if(rv.length){ const d = daysTo(k.due); items.push({task:k, kind:'rev', revParts:rv, mins:Math.min(20, 5 * rv.length), d, s:score(k,d) + 8}); }
+  }
+  items.sort((a,b) => b.s - a.s || a.d - b.d);
+  // el reto de fallos va al final, después de los deberes
+  const rt = retoToday();
+  if(rt.list.length) items.push({task:RETO_TASK(), kind:'reto', fails:rt.list, mins:15, d:0, s:-1});
+  return {items, studied, askExam};
+}
+function aiQueue(){
+  const out = [];
+  for(const k of state.tasks){
+    if(k.done) continue;
+    const d = daysTo(k.due);
+    if(d < 0 && k.type === 'examen' && !k.byAI) continue;
+    for(const j of jobsOf(k)){
+      if(jobDone(k, j)) continue;
+      if(j === 'revisar') continue;     // se ofrece al marcar los deberes como hechos
+      // los resúmenes/esquemas de exámenes primero; la explicación de deberes es "por si la necesitas"
+      out.push({task:k, job:j, s:score(k,d) + (k.type === 'examen' ? 5 : 0) - (j === 'explicar' ? 50 : 0) + (j === 'plan' || j === 'custom' ? 10 : 0)});
+    }
+  }
+  out.sort((a,b) => b.s - a.s);
+  return out;
+}
+
+/* ---------- Peticiones para la IA ---------- */
+function prompt(job, k){
+  const tema = k.title + (k.notes ? '\nNotas: ' + k.notes : '');
+  const base = `Soy estudiante de 1º de Bachillerato en España.\nAsignatura: ${k.subject}\nTema: ${tema}\n\n`;
+  const fuentes = `Te paso mis apuntes (fotos, PDF o texto). Básate solo en ellos; si algo no se lee bien o no está claro, dímelo en vez de inventarlo.\n\n`;
+  switch(job){
+    case 'resumen': return base + fuentes +
+      'Hazme un resumen claro para estudiar:\n- Organizado con títulos y subtítulos siguiendo el orden del tema.\n- Las ideas y palabras clave en negrita.\n- Frases cortas y lenguaje sencillo, pero sin quitar nada que pueda caer en el examen (definiciones, fechas, fórmulas, autores...).\n- Al final, una lista con los 5 conceptos más importantes del tema.';
+    case 'esquema': return base + fuentes +
+      'Hazme un esquema del tema para verlo de un vistazo:\n- Formato de índice con niveles (1, 1.1, 1.1.1...).\n- Solo palabras clave y frases muy cortas.\n- Indica con ⭐ lo más importante para el examen.';
+    case 'test': return base + fuentes +
+      'Hazme 15 preguntas tipo examen para ponerme a prueba:\n- 5 de tipo test (4 opciones).\n- 5 de respuesta corta.\n- 5 de desarrollo o ejercicios (si es una asignatura de números, que sean ejercicios parecidos a los de los apuntes).\nPon primero TODAS las preguntas sin soluciones. Después escribe "---- SOLUCIONES ----" y debajo las soluciones explicadas, para que yo pueda intentarlo antes de mirarlas.';
+    case 'fichas': return base + fuentes +
+      'Hazme 20 fichas para memorizar en formato:\nPREGUNTA: ...\nRESPUESTA: ... (respuesta corta)\nIncluye definiciones, datos, fechas, fórmulas y todo lo que haya que saberse de memoria. Ordénalas de lo más importante a lo menos.';
+    case 'explicar': return base +
+      `Tengo que hacer estos deberes: ${k.title}.\nTe paso una foto o el texto del enunciado.\n\nNO me los resuelvas. Quiero aprender a hacerlos yo:\n1. Explícame de forma sencilla la teoría que necesito.\n2. Ponme un ejemplo PARECIDO pero distinto, resuelto paso a paso.\n3. Dime los errores típicos que se suelen cometer en este tipo de ejercicios.`;
+    case 'plan': {
+      const {n} = studyDays(k, 0), d = daysTo(k.due);
+      return base + fuentes +
+      `Tengo el examen dentro de ${d} días y quiero estudiarlo en ${n} ${n === 1 ? 'día' : 'días'} (el último día antes del examen lo dejo para repasar).\n\n` +
+      `Divide TODO el temario de mis apuntes en apartados de tamaño parecido (cada uno de unos 20-40 minutos de estudio), en un orden lógico para aprenderlo. Que haya al menos ${n} apartados.\n\n` +
+      'Respóndeme SOLO con una lista con guiones: cada apartado en su propia línea, empezando por un guion (-), sin numerar, sin títulos y sin explicaciones antes ni después. En cada línea pon el nombre del apartado y, entre paréntesis, lo que incluye. Ejemplo:\n- La membrana plasmática (estructura y transporte)\n- Los orgánulos (mitocondria, cloroplasto, ribosomas)';
+    }
+    case 'custom': return `Soy estudiante de 1º de Bachillerato en España.\nAsignatura: ${k.subject}\n\n` +
+      `Necesito que me hagas esto: ${k.title}` + (k.notes ? `\nMás detalles: ${k.notes}` : '') +
+      '\n\nTe paso el material que tengo (fotos, PDF o texto). Básate en él; si algo no se lee bien o no está claro, dímelo en vez de inventarlo. Explícalo con un lenguaje sencillo, adecuado para mi nivel.';
+    case 'revisar': return base +
+      `Ya he hecho estos deberes: ${k.title}.\nTe paso una foto de mi trabajo (y del enunciado).\n\nRevísalo como un profesor:\n- Dime qué está bien.\n- Si hay errores, dime DÓNDE están y dame una pista para corregirlos yo, pero no me des la solución directamente.\n- Al final, dime una cosa que debería repasar.`;
+  }
+}
+
+/* ---------- Cuaderno de fallos ---------- */
+// Cada ejercicio que no sale vuelve a los 2 días; si sale, otra vez a la semana; 2 aciertos seguidos = dominado.
+const WHY = {empezar:'🤷 No sabía ni empezar', error:'❌ Me equivoqué en algo', entender:'🤔 Lo hice pero no lo entiendo'};
+const WHY_TXT = {empezar:'no sé ni por dónde empezar', error:'me equivoco en algo', entender:'lo hago pero no entiendo por qué'};
+const RETO_N = 2, WEEK_GOAL = 5;
+const HOUSES = {gry:'🦁 Gryffindor', huf:'🦡 Hufflepuff', rav:'🦅 Ravenclaw', sly:'🐍 Slytherin'};
+const RETO_TASK = () => ({id:'reto', type:'reto', subject:'Cuaderno de fallos', title:'Reto de fallos', due:today(), links:[], notes:''});
+const failById = id => state.fails.find(f => f.id === id);
+function addPoints(n, why){ state.points.push({d:today(), n, why}); if(state.points.length > 3000) state.points = state.points.slice(-3000); }
+const pointsTotal = () => state.points.reduce((a, p) => a + p.n, 0);
+const pointsMonth = () => { const m = today().slice(0, 7); return state.points.filter(p => p.d.slice(0, 7) === m).reduce((a, p) => a + p.n, 0); };
+const houseLabel = () => state.prefs.house ? HOUSES[state.prefs.house] : '🏆';
+function failsDue(){
+  const t = today();
+  return state.fails.filter(f => !f.done && f.next <= t && f.lastTry !== t)
+    .sort((a, b) => a.next.localeCompare(b.next) || a.created.localeCompare(b.created));
+}
+function retoToday(){
+  const t = today(), triedL = state.fails.filter(f => f.lastTry === t);
+  const list = failsDue().slice(0, Math.max(0, RETO_N - triedL.length));
+  return {list, triedL, tried:triedL.length, done:triedL.length > 0 && !list.length};
+}
+function retoWeekDays(){
+  const mon = mondayOf(today()), set = new Set();
+  for(const f of state.fails) for(const h of (f.hist || [])) if(h.d >= mon) set.add(h.d);
+  return set;
+}
+function weekDots(){
+  const set = retoWeekDays(), mon = mondayOf(today());
+  return `<span class="dots" title="Días con reto esta semana">${[0,1,2,3,4,5,6].map(i => `<i class="${set.has(addDays(mon, i)) ? 'on' : ''}"></i>`).join('')}</span> <b>${set.size}</b>/${WEEK_GOAL}`;
+}
+function addFail(d){
+  const f = {id:uid(), subject:d.subject, ref:d.ref, why:d.why || '', source:d.source || 'otro', from:d.from || '',
+             created:today(), next:addDays(today(), 2), ok:0, done:false, hist:[]};
+  state.fails.push(f); addPoints(2, 'apuntar');
+  return f;
+}
+function failApply(f, yes, t){
+  f.hist = f.hist || []; f.hist.push({d:t, ok:yes}); f.lastTry = t;
+  if(yes){
+    f.ok = (f.ok || 0) + 1;
+    if(f.ok >= 2){ f.done = true; f.doneOn = t; addPoints(20, 'dominado'); return '🏆 ¡Dominado! Este ya no vuelve a salir. +20 puntos'; }
+    f.next = addDays(t, 7); addPoints(10, 'acierto'); return '✅ ¡Bien! Vuelve dentro de una semana para asegurarlo. +10 puntos';
+  }
+  f.ok = 0; f.next = addDays(t, 1); addPoints(3, 'intento');
+  return '💪 +3 por intentarlo. Mañana otra vez. Si quieres, pide ayuda a Gemini.';
+}
+function failAnswer(f, yes){
+  let msg = failApply(f, yes, today());
+  if(f.done) confetti();
+  save(); render();
+  const rt = retoToday();
+  if(view === 'hoy' && checkDayComplete()) msg = '🎉 ¡Reto hecho y día completado! Buen trabajo';
+  else if(rt.done) msg = '🎯 ¡Reto de hoy completado! ' + msg;
+  toast(msg);
+}
+function failPrompt(f){
+  const ask = {
+    empezar:'Dame solo una pista para el primer paso y espera a que lo intente antes de seguir.',
+    error:'Mira lo que he hecho y dime en qué paso me equivoco y por qué, sin darme la solución final.',
+    entender:'Explícame por qué se hace así cada paso, con palabras sencillas, como si no lo entendiera nada.'
+  }[f.why] || 'Dime en qué me estoy equivocando o qué me falta, con una pista, sin darme la solución.';
+  return `Soy estudiante de 1º de Bachillerato en España.\nAsignatura: ${f.subject}\nEjercicio: ${f.ref}${f.why ? ' (' + WHY_TXT[f.why] + ')' : ''}\n\n` +
+    `Te paso una foto o el texto del ejercicio${f.why === 'error' || f.why === 'entender' ? ' y lo que he hecho yo' : ''}.\n\n` +
+    `NO me lo resuelvas. Quiero aprender a hacerlo yo:\n1. ${ask}\n2. Dime qué tengo que saber para resolverlo (solo la teoría justa, con palabras sencillas).\n` +
+    `3. Ponme 3 ejercicios parecidos, de más fácil a más difícil. Pon las soluciones al final, después de una línea "---- SOLUCIONES ----", para que los intente antes de mirarlas.`;
+}
+function failRow(f, manage){
+  const t = today(), due = !f.done && f.next <= t && f.lastTry !== t, last = (f.hist || []).slice(-1)[0];
+  const status = f.done ? '🏆 Dominado ' + when(f.doneOn).txt
+    : f.lastTry === t ? (last.ok ? '✅ Hoy te ha salido · vuelve ' + when(f.next).txt : '❌ Hoy no ha salido · mañana otra vez')
+    : due ? ((f.hist || []).length ? '🔁 Toca repetirlo' : '📌 Toca hoy') + ' · lo apuntaste ' + when(f.created).txt
+    : 'Vuelve ' + when(f.next).txt;
+  return `<div class="item"><div class="body">
+    <div class="title">${esc(f.ref)} ${f.ok && !f.done ? '<span class="goal">✅ 1 de 2</span>' : ''}</div>
+    <div class="meta">${subjChip(f.subject)} ${f.why ? `<span>${WHY[f.why]}</span>` : ''} <span>· ${status}</span></div>
+    ${f.from ? `<div class="muted" style="font-size:12.5px;margin-top:2px">De: ${esc(f.from)}</div>` : ''}
+    <div class="fail-acts">
+      ${due ? `<button class="btn ok small" data-act="failyes" data-fid="${f.id}">✅ Me ha salido</button><button class="btn ghost small" data-act="failno" data-fid="${f.id}">❌ Todavía no</button>` : ''}
+      ${f.done ? '' : `<button class="btn ai small" data-act="failai" data-fid="${f.id}" data-open="${GEMINI}">🆘 Ayuda de Gemini</button>`}
+      ${manage ? `<button class="linkish" data-act="faildel" data-fid="${f.id}">borrar</button>` : ''}
+    </div></div></div>`;
+}
+let failCtx = null, failWhy = '';
+function openFail(o){
+  failCtx = o || {}; failWhy = '';
+  const subs = state.subjects.slice(); if(failCtx.subject && !subs.includes(failCtx.subject)) subs.push(failCtx.subject);
+  $('#f-title').textContent = failCtx.title || '🔁 Apuntar un fallo';
+  $('#f-sub').innerHTML = failCtx.sub || 'Apunta dónde está el ejercicio. Te lo volveré a poner hasta que te salga.';
+  $('#f-subject').innerHTML = subs.map(x => `<option ${x === failCtx.subject ? 'selected' : ''}>${esc(x)}</option>`).join('');
+  $('#f-ref').value = failCtx.ref || '';
+  $('#f-cancel').textContent = failCtx.cancel || 'Cancelar';
+  drawWhy();
+  $('#fmodal').classList.add('open');
+  setTimeout(() => { const r = $('#f-ref'); r.focus(); r.setSelectionRange(r.value.length, r.value.length); }, 50);
+}
+function drawWhy(){ $('#f-why').innerHTML = Object.entries(WHY).map(([k, v]) => `<button data-act="fwhy" data-w="${k}" class="${failWhy === k ? 'on' : ''}">${v}</button>`).join(''); }
+function closeFail(){ $('#fmodal').classList.remove('open'); }
+function saveFail(next){
+  const ref = $('#f-ref').value.trim();
+  if(!ref || ref === (failCtx.ref || '').trim()){ toast('Escribe dónde está el ejercicio (ej: pág. 45, ej. 7)'); $('#f-ref').focus(); return; }
+  addFail({subject:$('#f-subject').value, ref, why:failWhy, source:failCtx.source, from:failCtx.from});
+  save(); render();
+  if(next){ $('#f-ref').value = failCtx.ref || ''; failWhy = ''; drawWhy(); $('#f-ref').focus(); toast('Apuntado ✓ (+2 puntos) Apunta el siguiente'); }
+  else { closeFail(); toast('Apuntado ✓ Te saldrá en el reto dentro de 2 días (+2 puntos)'); }
+}
+function renderFallos(){
+  const pend = state.fails.filter(f => !f.done), dom = state.fails.filter(f => f.done).sort((a, b) => b.doneOn.localeCompare(a.doneOn));
+  const due = failsDue();
+  let h = `<div class="grid2"><div>
+    <div class="card"><h2>🔁 Cuaderno de fallos</h2>
+      <p class="sub">Aquí van los ejercicios que no te salen: de los deberes, de clase o de los exámenes. La app te los vuelve a poner a los 2 días y a la semana. Rehazlos <b>sin mirar la solución</b>: cuando te salgan 2 veces seguidas, quedan dominados.</p>
+      <div class="row" style="flex-wrap:wrap"><button class="btn" data-act="failadd">+ Apuntar un fallo</button>
+      ${due.length ? `<button class="btn ghost" data-go="hoy">🎯 Ir al reto de hoy</button>` : ''}</div></div>
+    <div class="card" style="margin-top:16px"><h2>Pendientes (${pend.length})</h2>`;
+  if(!pend.length) h += `<p class="muted">No tienes fallos pendientes. Cuando algo no te salga, apúntalo aquí: es la forma más rápida de mejorar nota.</p>`;
+  else {
+    const bySub = {};
+    for(const f of pend.sort((a, b) => a.next.localeCompare(b.next))) (bySub[f.subject] = bySub[f.subject] || []).push(f);
+    for(const [sub, arr] of Object.entries(bySub)) h += `<div class="group-title">${esc(sub)} (${arr.length})</div>` + arr.map(f => failRow(f, true)).join('');
+  }
+  h += `</div></div><div>
+    <div class="card"><h2>${houseLabel()} Tus puntos</h2>
+      <div class="summary" style="margin:6px 0 10px">
+        <div class="stat"><b>${pointsMonth()}</b><span>este mes</span></div>
+        <div class="stat"><b>${pointsTotal()}</b><span>en total</span></div>
+        <div class="stat"><b>${dom.length}</b><span>dominados</span></div></div>
+      <div style="margin:4px 0 10px">Reto esta semana: ${weekDots()} <span class="muted" style="font-size:13px">· objetivo: ${WEEK_GOAL} días</span></div>
+      <p class="muted" style="font-size:13px;margin:0 0 10px">+2 por apuntar un fallo · +3 por intentarlo · +10 si te sale · +20 cuando lo dominas.</p>
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px">¿Para qué casa juegas?</div>
+      <div class="houses">${Object.entries(HOUSES).map(([k, v]) => `<button data-act="house" data-h="${k}" class="${state.prefs.house === k ? 'on' : ''}">${v}</button>`).join('')}</div></div>
+    <div class="card" style="margin-top:16px"><details><summary><b>🏆 Dominados (${dom.length})</b></summary>
+      ${dom.length ? dom.map(f => failRow(f, true)).join('') : '<p class="muted">Aún ninguno. ¡El primero cuesta menos de lo que parece!</p>'}</details></div>
+  </div></div>`;
+  $('#view').innerHTML = h;
+}
+function retoDoneHtml(){
+  const rt = retoToday(); if(!rt.tried) return '';
+  return `<div class="item done-row"><div class="body"><div class="title">🎯 Reto de fallos${rt.done ? ' completado' : ''}</div>
+    <div class="meta">${rt.triedL.map(f => `${(f.hist || []).slice(-1)[0].ok ? '✅' : '❌'} ${esc(f.subject)}: ${esc(f.ref)}`).join(' · ')}</div>
+    ${rt.triedL.filter(f => !(f.hist || []).slice(-1)[0].ok).map(f => `<div class="fail-acts"><button class="btn ai small" data-act="failai" data-fid="${f.id}" data-open="${GEMINI}">🆘 Ayuda de Gemini con ${esc(f.ref)}</button></div>`).join('')}
+  </div></div>`;
+}
+
+/* ---------- Vistas ---------- */
+let view = 'resumen', filter = 'todas', calMonth = new Date();
+function render(){
+  const ds = new Date().toLocaleDateString('es-ES',{weekday:'long', day:'numeric', month:'long'}); $('#today-label').textContent = ds[0].toUpperCase() + ds.slice(1);
+  document.querySelectorAll('#nav button[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  $('#more-btn').classList.toggle('on', ['fallos','tarjetas','pizarra','notas','recursos','prompts','ajustes'].includes(view));
+  greet();
+  ({fallos:renderFallos, horario:renderHorario, tarjetas:renderTarjetas, pizarra:renderPizarra, resumen:renderResumen, hoy:renderHoy, tareas:renderTareas, calendario:renderCal, notas:renderNotas, recursos:renderRecursos, prompts:renderPrompts, ajustes:renderAjustes})[view]();
+}
+
+function itemLine(it){
+  if(it.kind === 'reto') return {what:'Reto: 15 minutos con tus fallos',
+    extra:'<span>Rehazlos sin mirar la solución</span>',
+    detail:`<div class="reto-box">${it.fails.map(f => failRow(f, false)).join('')}</div>`};
+  const k = it.task, w = when(k.due);
+  let what, extra = '';
+  if(it.kind === 'rev'){
+    what = `Mini repaso: ${esc(k.title)}`;
+    extra = `<span class="${w.cls}">Examen ${w.txt}</span>`;
+  } else if(it.kind === 'study'){
+    what = it.d === 0 ? `Repaso rápido: ${esc(k.title)}` : it.review ? `Repaso general: ${esc(k.title)}` : `Estudiar: ${esc(k.title)}`;
+    extra = it.d === 0 ? '<span class="late">¡El examen es hoy!</span>' : `<span class="${w.cls}">Examen ${w.txt}</span>`;
+  } else {
+    what = esc(k.title);
+    extra = `<span class="${w.cls}">${k.type === 'deberes' ? 'Entrega' : 'Para'} ${w.txt}</span>`;
+  }
+  let detail = '';
+  if(it.kind === 'rev') detail = `<div class="rev-box">🔁 <b>Repasa lo que estudiaste</b> (unos 5 min cada uno):<ul>${it.revParts.map(p => `<li>${esc(p.t)}</li>`).join('')}</ul>
+    Intenta recordarlo <b>sin mirar</b> (dilo en voz alta o escríbelo) y luego compruébalo con tus apuntes.
+    <div style="margin-top:6px"><button class="btn ai small" data-act="copyrev" data-id="${k.id}" data-open="${NOTEBOOK}">📋 Preguntas rápidas en NotebookLM</button></div></div>`;
+  else if(it.chunk) detail = `<div class="today-parts"><b>Hoy toca:</b><ul>${it.chunk.map(p => `<li>${esc(p.t)}</li>`).join('')}</ul></div>`;
+  else if(it.review) detail = `<div class="today-parts">Ya has visto todo el temario 👏 Hoy: repasa el resumen y haz las preguntas tipo examen.</div>`;
+  else if(it.kind === 'study' && it.d > 0) detail = `<div class="today-parts" style="background:var(--ai-soft)">💡 Pide a la IA que divida el temario por días y sabrás qué estudiar exactamente cada día.</div>`;
+  return {what, extra, detail};
+}
+function startBtn(it){
+  if(it.kind === 'reto') return `<button class="btn ghost small" data-act="timer" data-id="reto" data-kind="reto" data-min="15" data-parts="">▶ Empezar</button>`;
+  return `<button class="btn ghost small" data-act="timer" data-id="${it.task.id}" data-kind="${it.kind}" data-min="${it.mins}" data-parts="${(it.chunk || []).map(p => p.i).join(',')}">▶ Empezar</button>`;
+}
+function doneBtn(it){
+  if(it.kind === 'reto') return '';
+  if(it.kind === 'rev') return `<button class="btn ok small" data-act="reviewed" data-id="${it.task.id}">✓ Repasado</button>`;
+  return it.kind === 'study'
+    ? `<button class="btn ok small" data-act="studied" data-id="${it.task.id}" data-min="${it.mins}" data-parts="${(it.chunk || []).map(p => p.i).join(',')}">✓ Hecho hoy</button>`
+    : `<button class="btn ok small" data-act="done" data-id="${it.task.id}">✓ Hecho</button>`;
+}
+
+function aiJobCard(q){
+  const k = q.task, J = AI_JOBS[q.job];
+  const name = q.job === 'custom' ? k.title : J.name, desc = q.job === 'custom' ? (k.notes || 'Encargo para la IA') : k.title + ' — ' + J.desc;
+  const toolName = J.tool === 'notebook' ? 'NotebookLM' : 'Gemini';
+  const other = J.tool === 'notebook' ? ['Gemini', GEMINI] : ['NotebookLM', NOTEBOOK];
+  return `<div class="ai-job">
+    <div class="t">${esc(name)} · ${subjChip(k.subject)}</div>
+    <div class="muted" style="font-size:13.5px">${esc(desc)}</div>
+    <div class="acts">
+      <button class="btn ai small" data-act="copy" data-id="${k.id}" data-job="${q.job}" data-open="${J.tool === 'notebook' ? NOTEBOOK : GEMINI}">📋 Copiar y abrir ${toolName}</button>
+      ${q.job === 'plan' ? '' : `<button class="btn ghost small" data-act="aidone" data-id="${k.id}" data-job="${q.job}">✓ Ya está</button>`}
+      <button class="linkish" data-act="copy" data-id="${k.id}" data-job="${q.job}" data-open="${other[1]}">o en ${other[0]}</button>
+    </div>
+    ${q.job === 'fichas' ? `<div style="margin-top:6px"><button class="linkish" data-go="tarjetas" data-subj="${esc(k.subject)}" data-title="${esc(k.title)}">🃏 Cuando las tengas, pégalas en Tarjetas para repasarlas deslizando →</button></div>` : ''}
+    ${q.job === 'plan' ? `<textarea data-plan placeholder="Pega aquí la lista de apartados que te dé la IA…"></textarea>
+      <div class="acts" style="align-items:center"><label style="font-size:13px;font-weight:600">Empezar a estudiar el:
+        <input type="date" data-start value="${k.startStudy || addDays(today(), 1)}" style="padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card)"></label>
+        <button class="btn ok small" data-act="saveplan" data-id="${k.id}">Guardar y repartir por días</button></div>` : ''}
+  </div>`;
+}
+
+function renderHoy(){
+  const {items, studied, askExam} = planToday();
+  const ai = aiQueue();
+  const total = items.reduce((s,i) => s + i.mins, 0);
+  const exams = state.tasks.filter(k => !k.done && k.type === 'examen' && daysTo(k.due) >= 0).sort((a,b) => a.due.localeCompare(b.due));
+  let h = '';
+
+  if(!state.tasks.length){
+    $('#view').innerHTML = `<div class="card empty">
+      <div style="font-size:40px">👋</div>
+      <h2 style="color:var(--ink)">¡Empecemos!</h2>
+      <p>Apunta todo lo que tienes pendiente: deberes, exámenes y apuntes.<br>La app te dirá qué hacer primero y qué puede ir haciendo la IA mientras tanto.</p>
+      <button class="btn" data-act="add">+ Añadir mi primera tarea</button></div>`;
+    return;
+  }
+
+  h += `<div class="summary">
+    <div class="stat"><b>${items.length ? fmtMin(total) : '—'}</b><span>de trabajo hoy</span></div>
+    <div class="stat"><b>${items.length}</b><span>cosas para hoy</span></div>
+    <div class="stat"><b>${exams.length ? when(exams[0].due).txt : '—'}</b><span>${exams.length ? 'próximo examen: '+esc(exams[0].subject) : 'sin exámenes'}</span></div>
+  </div>`;
+
+  h += backupBanner();
+  // horas propuestas para cada cosa, empezando cuando tiene tiempo libre
+  const win = studyWindow();
+  let cur = win.start;
+  for(const it of items){ it.from = cur; it.to = cur + it.mins; cur = it.to + 5; }
+  const showSlots = items.length && cur < 24 * 60;
+  if(items.length && (win.lessons.length || state.timetable.lessons.length)) h += `<div class="card" style="margin-bottom:16px">
+    ${win.lessons.length ? `🏫 Hoy acabas las clases a las <b>${fromMin(win.end)}</b>. ` : ''}📚 Propuesta: estudiar de <b>${fromMin(win.start)}</b> a <b>${fromMin(Math.min(cur - 5, 24 * 60 - 1))}</b>, con 5 minutos de descanso entre tarea y tarea.
+    <button class="linkish" data-go="horario">cambiar mi hora</button></div>`;
+  const doneN = doneTodayCount(), totalN = doneN + items.length;
+  if(totalN) h += `<div class="card progress-day">
+    <b>${items.length ? `Llevas ${doneN} de ${totalN}` : '🎉 ¡Día completado!'}</b>
+    <div class="track"><i style="width:${Math.round(doneN / totalN * 100)}%"></i></div>
+    <span class="muted" style="white-space:nowrap">${items.length ? (doneN ? '¡Sigue así!' : '¡Vamos!') : 'Buen trabajo'}</span></div>`;
+
+  for(const k of askExam){
+    h += `<div class="card" style="margin-bottom:12px;background:var(--warn-soft)">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap">
+        <span>📝 ¿Qué tal el examen de <b>${esc(k.subject)}</b> (${esc(k.title)})? Si ya sabes la nota, ponla:</span>
+        <span class="row" style="flex-wrap:wrap" data-grade-box><input class="grade-in" type="text" inputmode="decimal" placeholder="Nota">
+        <button class="btn ok small" data-act="grade" data-id="${k.id}">Guardar nota</button>
+        <button class="btn ghost small" data-act="done" data-id="${k.id}">Aún no la sé</button>
+        <button class="btn ghost small" data-act="edit" data-id="${k.id}">Cambiar fecha</button></span>
+      </div></div>`;
+  }
+
+  h += '<div class="grid2"><div>';
+  if(items.length){
+    const f = items[0], l = itemLine(f), pair = ai.find(q => q.task !== f.task && q.job !== 'explicar');
+    h += `<div class="card first">
+      <div class="label">Empieza por aquí</div>
+      <div class="big">${(TYPES[f.task.type] || {icon:'🎯'}).icon} ${l.what}</div>
+      <div class="meta row" style="flex-wrap:wrap;font-size:14px">${showSlots ? `<span class="slot">🕒 ${fromMin(f.from)}–${fromMin(f.to)}</span>` : ''} ${subjChip(f.task.subject)} ${l.extra} <span class="muted">· unos ${fmtMin(f.mins)}</span></div>
+      ${f.task.links && f.task.links.length ? `<div class="links">${f.task.links.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">📎 ${esc(x.t)}</a>`).join('')}</div>` : ''}
+      ${f.task.notes ? `<div class="muted" style="margin-top:6px;font-size:13.5px">📌 ${esc(f.task.notes)}</div>` : ''}
+      ${l.detail}
+      <div style="margin-top:12px" class="row">${startBtn(f)}${doneBtn(f)}</div>
+      ${resCount(f.task) ? `<details class="stuck"><summary>🆘 ¿Te atascas? Vídeos y recursos de este tema</summary>${resBlock(f.task)}</details>` : ''}
+      ${pair ? `<div class="pair">💡 <b>Mientras haces esto</b>, deja a la IA preparando: ${pair.job === 'custom' ? `<b>${esc(pair.task.title)}</b> de ${esc(pair.task.subject)}` : `<b>${esc(AI_JOBS[pair.job].name)}</b> de ${esc(pair.task.subject)} (${esc(pair.task.title)})`}. Lo tienes en el panel de la IA.</div>` : ''}
+    </div>`;
+    if(items.length > 1){
+      h += `<div class="card" style="margin-top:16px"><h2>Después</h2><p class="sub">En este orden</p>`;
+      items.slice(1).forEach((it,i) => {
+        const l = itemLine(it);
+        h += `<div class="item"><div class="num">${i+2}</div><div class="body">
+          <div class="title">${(TYPES[it.task.type] || {icon:'🎯'}).icon} ${l.what}</div>
+          <div class="meta">${showSlots ? `<span class="slot">🕒 ${fromMin(it.from)}–${fromMin(it.to)}</span>` : ''} ${subjChip(it.task.subject)} ${l.extra} <span>· ${fmtMin(it.mins)}</span></div>${l.detail}</div>
+          <div class="acts">${startBtn(it)}${doneBtn(it)}</div></div>`;
+      });
+      h += '</div>';
+    }
+  } else {
+    h += `<div class="card empty"><div style="font-size:36px">🎉</div><h2 style="color:var(--ink)">¡Nada urgente para hoy!</h2><p>Buen momento para adelantar algo o descansar.</p></div>`;
+  }
+  if(studied.length || retoToday().tried){
+    h += `<div class="card" style="margin-top:16px"><h2>Ya hecho hoy 💪</h2>` + retoDoneHtml();
+    for(const k of studied){ const tp = (k.parts || []).filter(p => p.doneOn === today()).map(p => p.t);
+      h += `<div class="item done-row"><div class="body"><div class="title">📝 Estudiar: ${esc(k.title)}</div><div class="meta">${subjChip(k.subject)}${tp.length ? ' · ' + esc(tp.join(', ')) : ''}</div></div>
+      <div class="acts"><button class="btn ghost small" data-act="unstudy" data-id="${k.id}">Deshacer</button></div></div>`; }
+    h += '</div>';
+  }
+  h += '</div><div>';
+
+  h += `<div class="card"><h2 class="ai-head">🤖 Mientras tanto, la IA puede…</h2>
+    <p class="sub">Pulsa el botón morado: se copia la petición y se abre la IA. Pégala (Cmd+V o Ctrl+V), adjunta tus apuntes y, cuando lo tengas, pulsa "Ya está".</p>`;
+  if(ai.length){ h += ai.slice(0,4).map(aiJobCard).join(''); if(ai.length > 4) h += `<p class="muted" style="font-size:13px;margin:10px 0 0">Y ${ai.length-4} más en "Todas las tareas".</p>`; }
+  else h += `<p class="muted">No hay nada pendiente para la IA. 👌</p>`;
+  h += '</div></div></div>';
+  $('#view').innerHTML = h;
+}
+
+function taskRow(k){
+  const w = when(k.due), T = TYPES[k.type];
+  const jobs = jobsOf(k), doneJobs = jobs.filter(j => jobDone(k, j)).length;
+  let prog = '';
+  if(k.type === 'examen' && !k.byAI){
+    const p = Math.min(100, Math.round((k.studied||0) / k.minutes * 100));
+    prog = `<div class="bar"><i style="width:${p}%"></i></div><div class="muted" style="font-size:12px">Estudiado ${fmtMin(k.studied||0)} de ${fmtMin(k.minutes)}</div>`;
+    if(k.parts && k.parts.length){
+      const when1 = {};
+      if(!k.done) for(const c of examSchedule(k)) for(const p of c.parts) when1[p.i] = c.date;
+      const label = dt => { const x = daysTo(dt); return x === 0 ? 'hoy' : x === 1 ? 'mañana' : parse(dt).toLocaleDateString('es-ES',{weekday:'short', day:'numeric'}); };
+      const nd = k.parts.filter(p => p.done).length;
+      prog += `<details ${k.done ? '' : 'open'}><summary style="color:var(--ok)">🗓️ Plan de estudio (${nd}/${k.parts.length} apartados)${!k.done && k.startStudy && daysTo(k.startStudy) > 0 ? ' · empiezas ' + when(k.startStudy).txt : ''}</summary><ul class="plan-list">${k.parts.map((p,i) =>
+        `<li><input type="checkbox" data-act="part" data-id="${k.id}" data-i="${i}" ${p.done ? 'checked' : ''}><span class="${p.done ? 'ok' : ''}">${esc(p.t)}</span><span class="when">${p.done ? '✓' : when1[i] ? label(when1[i]) : ''}</span></li>`).join('')}</ul></details>`;
+    } else if(!k.done) prog += `<div class="muted" style="font-size:12.5px;margin-top:4px">🗓️ Sin temario dividido: usa "Dividir el temario por días" de la IA, o pulsa Editar y escríbelo tú.</div>`;
+  }
+  return `<div class="item ${k.done ? 'done-row' : ''}">
+    <div class="num" style="background:transparent;font-size:20px">${T.icon}</div>
+    <div class="body">
+      <div class="title">${esc(k.title)} ${k.grade != null ? gradeChip(k.grade) : ''} ${k.fromPhone && !k.done ? '<span class="muted" style="font-size:12px" title="Apuntada desde el móvil">📱</span>' : ''}</div>
+      <div class="meta">${subjChip(k.subject)} ${k.byAI ? '<span class="chip ai">🤖 La hace la IA</span>' : `<span>${T.label}</span>`} <span class="${k.done ? '' : w.cls}">· ${w.txt}</span> ${k.byAI ? '' : `<span>· ${fmtMin(k.minutes)}</span>`}</div>
+      ${k.notes ? `<div class="muted" style="font-size:13px;margin-top:3px">📌 ${esc(k.notes)}</div>` : ''}
+      ${k.goal != null ? `<div style="margin-top:4px"><span class="goal">🎯 Objetivo: ${String(k.goal).replace('.', ',')}${k.grade != null ? (k.grade >= k.goal ? ' · ¡cumplido!' : ' · no alcanzado') : ''}</span></div>` : ''}
+      ${prog}
+      ${k.byAI ? '' : `<details><summary style="color:var(--accent)">📎 Material (${(k.links || []).length})</summary>
+        ${(k.links || []).map((x, i) => `<div class="link-row"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)} ↗</a><button class="linkish" data-act="linkdel" data-id="${k.id}" data-i="${i}">quitar</button></div>`).join('')}
+        <div class="row" style="flex-wrap:wrap;margin-top:6px" data-link-box><input class="mini-in" data-lt placeholder="Nombre (ej: Cuaderno NotebookLM)" style="flex:1 1 140px"><input class="mini-in" data-lu placeholder="Enlace (https://…)" style="flex:2 1 180px"><button class="btn small" data-act="linkadd" data-id="${k.id}">Añadir</button></div>
+        <div class="muted" style="font-size:12px;margin-top:4px">Guarda aquí enlaces: el cuaderno de NotebookLM del tema, vídeos, PDFs del profe…</div></details>`}
+      ${!k.done && resCount(k) ? `<details><summary style="color:var(--accent)">📺 Vídeos y recursos</summary>${resBlock(k)}</details>` : ''}
+      ${k.done && k.type !== 'deberes' ? '' : `<details><summary>🤖 Tareas para la IA (${doneJobs}/${jobs.length} hechas)</summary>
+        ${jobs.map(j => jobDone(k, j) ? `<div class="ai-job done-row"><div class="t">✓ ${esc(j === 'custom' ? k.title : AI_JOBS[j].name)}</div><div class="acts"><button class="btn ghost small" data-act="copy" data-id="${k.id}" data-job="${j}">Copiar otra vez</button><button class="btn ghost small" data-act="aiundo" data-id="${k.id}" data-job="${j}">Deshacer</button></div></div>` : aiJobCard({task:k, job:j})).join('')}
+      </details>`}
+    </div>
+    <div class="acts">
+      ${k.done ? `<button class="btn ghost small" data-act="undone" data-id="${k.id}">Reabrir</button>` : `<button class="btn ok small" data-act="done" data-id="${k.id}">✓</button>`}
+      <button class="btn ghost small" data-act="edit" data-id="${k.id}">Editar</button>
+      <button class="btn danger small" data-act="del" data-id="${k.id}">Borrar</button>
+    </div></div>`;
+}
+
+function renderTareas(){
+  const f = filter;
+  const list = state.tasks.filter(k => f === 'todas' || k.type === f).sort((a,b) => a.due.localeCompare(b.due));
+  const pend = list.filter(k => !k.done), done = list.filter(k => k.done).reverse();
+  const groups = [
+    ['⚠️ Atrasadas', pend.filter(k => daysTo(k.due) < 0)],
+    ['Esta semana', pend.filter(k => { const d = daysTo(k.due); return d >= 0 && d <= 7; })],
+    ['Más adelante', pend.filter(k => daysTo(k.due) > 7)]
+  ];
+  let h = `<div class="filters">${['todas','deberes','examen','apuntes'].map(x => `<button data-filter="${x}" class="${f === x ? 'on' : ''}">${x === 'todas' ? 'Todas' : TYPES[x].icon+' '+TYPES[x].label}</button>`).join('')}</div><div class="card">`;
+  if(!pend.length && !done.length) h += `<div class="empty">No hay tareas aquí.<br><br><button class="btn" data-act="add">+ Añadir tarea</button></div>`;
+  for(const [name, arr] of groups) if(arr.length) h += `<div class="group-title">${name}</div>` + arr.map(taskRow).join('');
+  if(!pend.length && done.length) h += `<p class="muted">¡Todo hecho! 🎉</p>`;
+  if(done.length) h += `<details style="margin-top:14px"><summary style="color:var(--muted)">Hechas (${done.length})</summary>${done.map(taskRow).join('')}</details>`;
+  h += '</div>';
+  $('#view').innerHTML = h;
+}
+
+function renderCal(){
+  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+  const first = new Date(y, m, 1), start = new Date(first);
+  start.setDate(1 - ((first.getDay() + 6) % 7));
+  const t = today();
+  let h = `<div class="card"><div class="cal-head">
+    <button class="btn ghost small" data-act="prev">←</button>
+    <h2 style="text-transform:capitalize">${first.toLocaleDateString('es-ES',{month:'long', year:'numeric'})}</h2>
+    <button class="btn ghost small" data-act="next">→</button></div><div class="cal">`;
+  h += ['L','M','X','J','V','S','D'].map(d => `<div class="dow">${d}</div>`).join('');
+  for(let i = 0; i < 42; i++){
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const s = ymd(d);
+    const evs = state.tasks.filter(k => k.due === s);
+    const studyEv = state.tasks.filter(k => k.type === 'examen' && !k.done && !k.byAI && daysTo(k.due) >= 0 && k.parts && k.parts.length)
+      .flatMap(k => examSchedule(k).filter(c => c.date === s).map(c => ({k, c})));
+    h += `<div class="d ${d.getMonth() !== m ? 'out' : ''} ${s === t ? 'today' : ''}"><div class="n">${d.getDate()}</div>` +
+      evs.map(k => { const hh = hue(k.subject); return `<span class="ev" title="${esc(k.subject+': '+k.title)}" style="background:hsl(${hh} 70% 50% / ${k.type === 'examen' ? '.9' : '.2'});color:${k.type === 'examen' ? '#fff' : 'inherit'};${k.done ? 'opacity:.4;text-decoration:line-through' : ''}">${TYPES[k.type].icon} ${esc(k.subject)}</span>`; }).join('') +
+      studyEv.map(({k, c}) => `<span class="ev" title="${esc('Estudiar ' + k.subject + ': ' + c.parts.map(p => p.t).join(', '))}" style="border:1px dashed hsl(${hue(k.subject)} 60% 50%)">📖 ${esc(k.subject)}</span>`).join('') + '</div>';
+    if(i === 34 && d.getMonth() !== m) break;
+  }
+  h += `</div><p class="sub" style="margin-top:10px">Los exámenes salen en color fuerte; deberes y apuntes, en suave; 📖 = lo que toca estudiar ese día (pasa el ratón por encima para verlo).</p></div>`;
+
+  const exams = state.tasks.filter(k => k.type === 'examen' && !k.done && daysTo(k.due) >= 0).sort((a,b) => a.due.localeCompare(b.due));
+  h += `<div class="card" style="margin-top:16px"><h2>📝 Próximos exámenes</h2><p class="sub">Cuánto llevas estudiado de cada uno</p>`;
+  h += exams.length ? exams.map(taskRow).join('') : '<p class="muted">No hay exámenes apuntados.</p>';
+  h += '</div>';
+  $('#view').innerHTML = h;
+}
+
+function renderRecursos(){
+  const groups = {};
+  for(const r of state.resources) (groups[r.group] = groups[r.group] || []).push(r);
+  const order = Object.keys(groups).sort((a,b) => (a === 'Comprobar mi resultado') - (b === 'Comprobar mi resultado'));
+  let h = `<div class="grid2"><div><div class="card"><h2>📺 Vídeos y webs que te pueden ayudar</h2>
+    <p class="sub">También salen dentro de cada tarea, ya filtrados por asignatura y buscando el tema que estás estudiando.</p>`;
+  for(const g of order){
+    h += `<div class="group-title">${g === 'Comprobar mi resultado' ? '✅ ' : ''}${esc(g)}</div>`;
+    if(g === 'Comprobar mi resultado') h += `<p class="sub" style="margin:0 0 4px">Te dan la solución entera: úsalos para <b>comprobar</b> después de hacer el ejercicio tú, no antes.</p>`;
+    h += groups[g].map(r => `<div class="res-item"><div class="body">
+      <a href="${esc(r.url)}" target="_blank" rel="noopener">${r.kind === 'yt' ? '▶️ ' : ''}${esc(r.name)} ↗</a>
+      <div class="muted" style="font-size:13.5px">${esc(r.desc || '')}</div></div>
+      <button class="btn danger small" data-act="delres" data-res="${r.id}">Quitar</button></div>`).join('');
+  }
+  if(!state.resources.length) h += '<p class="muted">No hay recursos.</p>';
+  h += `</div></div><div><div class="card"><h2>Añadir un recurso</h2>
+    <p class="sub">¿Te han recomendado un canal o una web? Añádelo aquí. Si es un canal de YouTube, pega el enlace del canal (el que tiene @) y la app podrá buscar vídeos de cada tema dentro de él.</p>
+    <div class="res-form">
+      <input id="r-name" placeholder="Nombre (ej: Academia X)">
+      <select id="r-subj"><option value="*">Todas las asignaturas</option>${state.subjects.map(s => `<option>${esc(s)}</option>`).join('')}</select>
+      <input id="r-url" class="full" placeholder="Enlace (ej: https://www.youtube.com/@canal)">
+      <input id="r-desc" class="full" placeholder="¿Para qué sirve? (opcional)">
+      <div class="full"><button class="btn small" data-act="addres">Añadir</button></div>
+    </div></div>
+    <div class="card" style="margin-top:16px"><h2>¿Faltan asignaturas?</h2>
+      <p class="sub">Para Inglés, Historia, Economía y otras todavía no hay canales propios: de momento les salen Wuolah y Marea Verde. Pregunta a tus profes o compañeros cuáles usan y añádelos.</p>
+      <button class="btn ghost small" data-act="resetres">Recuperar la lista inicial</button>
+    </div></div></div>`;
+  $('#view').innerHTML = h;
+}
+
+const gradeCls = g => g < 5 ? 'g-bad' : g < 6.5 ? 'g-mid' : 'g-ok';
+const gradeChip = g => `<span class="grade ${gradeCls(g)}">${String(Math.round(g * 100) / 100).replace('.', ',')}</span>`;
+const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+function parseGrade(v){
+  const g = parseFloat(String(v).replace(',', '.'));
+  return isNaN(g) || g < 0 || g > 10 ? null : g;
+}
+function renderNotas(){
+  const exams = state.tasks.filter(k => k.type === 'examen' && !k.byAI);
+  const graded = exams.filter(k => k.grade != null).sort((a,b) => b.due.localeCompare(a.due));
+  const pending = exams.filter(k => k.grade == null && (k.done || daysTo(k.due) < 0));
+  let h = '<div class="grid2"><div>';
+  if(pending.length){
+    h += `<div class="card" style="margin-bottom:16px;background:var(--warn-soft)"><h2>Notas pendientes</h2><p class="sub">Exámenes ya hechos de los que aún no has puesto la nota.</p>` +
+      pending.map(k => `<div class="item"><div class="body"><div class="title">${esc(k.title)}</div><div class="meta">${subjChip(k.subject)} <span>${when(k.due).txt}</span></div></div>
+        <div class="acts" data-grade-box><input class="grade-in" type="text" inputmode="decimal" placeholder="Nota"><button class="btn ok small" data-act="grade" data-id="${k.id}">Guardar</button></div></div>`).join('') + '</div>';
+  }
+  h += `<div class="card"><h2>📊 Media por asignatura</h2>`;
+  if(!graded.length) h += `<p class="muted">Aún no hay notas. Cuando pase un examen, la app te preguntará la nota en "Hoy".</p>`;
+  else {
+    const all = graded.map(k => k.grade);
+    h += `<p class="sub">Media general: ${gradeChip(avg(all))} · ${all.length} ${all.length === 1 ? 'examen' : 'exámenes'}</p>`;
+    const bySub = {};
+    for(const k of graded) (bySub[k.subject] = bySub[k.subject] || []).push(k.grade);
+    h += Object.entries(bySub).map(([sub, g]) => [sub, avg(g), g.length]).sort((a,b) => a[1] - b[1]).map(([sub, a, n]) =>
+      `<div class="avg-row"><div class="name">${subjChip(sub)} <span class="muted" style="font-size:12px">(${n})</span></div>
+        <div class="track"><i style="width:${a * 10}%;background:var(--${gradeCls(a).slice(2)})"></i></div>${gradeChip(a)}</div>`).join('');
+    h += `<p class="sub" style="margin-top:10px">Ordenadas de peor a mejor: las de arriba son las que más atención necesitan.</p>`;
+    const withPlan = graded.filter(k => k.parts && k.parts.length).map(k => k.grade), noPlan = graded.filter(k => !(k.parts && k.parts.length)).map(k => k.grade);
+    const withGoal = graded.filter(k => k.goal != null);
+    if(withGoal.length) h += `<div class="today-parts" style="margin-top:10px;background:var(--ai-soft)">🎯 <b>Objetivos cumplidos:</b> ${withGoal.filter(k => k.grade >= k.goal).length} de ${withGoal.length}</div>`;
+    if(withPlan.length && noPlan.length) h += `<div class="today-parts" style="margin-top:10px">🗓️ <b>¿Funciona el plan por días?</b><br>
+      Con plan: ${gradeChip(avg(withPlan))} (${withPlan.length}) · Sin plan: ${gradeChip(avg(noPlan))} (${noPlan.length})</div>`;
+  }
+  h += '</div></div><div><div class="card"><h2>Todas las notas</h2>';
+  h += graded.length ? graded.map(k => `<div class="item"><div class="body">
+      <div class="title">${esc(k.title)}</div>
+      <div class="meta">${subjChip(k.subject)} <span>${parse(k.due).toLocaleDateString('es-ES',{day:'numeric', month:'short'})}</span>
+      ${k.studied ? `<span>· estudiado ${fmtMin(k.studied)}</span>` : ''} ${k.parts && k.parts.length ? '<span>· con plan 🗓️</span>' : ''}
+      ${k.goal != null ? `<span class="goal">🎯 ${String(k.goal).replace('.', ',')} ${k.grade >= k.goal ? '✓' : '✗'}</span>` : ''}</div></div>
+      <div class="acts" data-grade-box>${gradeChip(k.grade)}<input class="grade-in" type="text" inputmode="decimal" placeholder="Cambiar"><button class="btn ghost small" data-act="grade" data-id="${k.id}">OK</button><button class="linkish" data-act="autopsia" data-id="${k.id}">🔍 apuntar fallos</button></div></div>`).join('')
+    : '<p class="muted">Todavía nada.</p>';
+  h += '</div></div></div>';
+  $('#view').innerHTML = h;
+}
+
+function renderResumen(){
+  if(!state.tasks.length){ renderHoy(); return; }
+  const live = state.tasks.filter(k => !k.done && !k.byAI);
+  const late = live.filter(k => k.type !== 'examen' && daysTo(k.due) < 0);
+  const exams = live.filter(k => k.type === 'examen' && daysTo(k.due) >= 0).sort((a,b) => a.due.localeCompare(b.due));
+  const noPlan = exams.filter(k => daysTo(k.due) <= 10 && !(k.parts && k.parts.length));
+  const noGrade = state.tasks.filter(k => k.type === 'examen' && !k.byAI && k.grade == null && (k.done || daysTo(k.due) < 0));
+  const deberes = live.filter(k => k.type === 'deberes');
+  const revs = state.tasks.reduce((n, k) => n + dueReviews(k).length, 0);
+  const encargos = state.tasks.filter(k => k.byAI && !k.done).length;
+  const {items} = planToday(), total = items.reduce((n, i) => n + i.mins, 0);
+  const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+
+  let h = backupBanner();
+  const lsToday = lessonsOn(today()), lsTom = lessonsOn(addDays(today(), 1));
+  if(lsToday.length || lsTom.length) h += `<div class="card" style="margin-bottom:16px" data-go="horario">
+    ${lsToday.length ? `<div><b>🏫 Hoy tienes clase de:</b><div class="classes">${classChips(lsToday)}</div></div>` : ''}
+    ${lsTom.length ? `<div style="margin-top:${lsToday.length ? 10 : 0}px"><b>🎒 Mañana:</b> <span class="muted">${esc([...new Set(lsTom.map(l => l.subject))].join(', '))}</span></div>` : ''}</div>`;
+  h += '<div class="alerts">';
+  if(late.length) h += `<button class="alert bad" data-go="tareas"><b>⚠️</b><span>Tienes ${plural(late.length, 'tarea atrasada', 'tareas atrasadas')}: ${esc(late.map(k => k.subject).join(', '))}</span>→</button>`;
+  if(noPlan.length) h += `<button class="alert warn" data-go="hoy"><b>🗓️</b><span>${noPlan.length === 1 ? 'El examen' : 'Los exámenes'} de ${esc(noPlan.map(k => k.subject).join(', '))} aún no ${noPlan.length === 1 ? 'tiene' : 'tienen'} el temario dividido por días. Pídeselo a la IA.</span>→</button>`;
+  if(noGrade.length) h += `<button class="alert info" data-go="notas"><b>📊</b><span>${plural(noGrade.length, 'nota pendiente', 'notas pendientes')} de poner: ${esc(noGrade.map(k => k.subject).join(', '))}</span>→</button>`;
+  h += '</div>';
+
+  h += `<div class="counters">
+    <button class="counter" data-go="tareas" data-f="deberes"><b>${deberes.length}</b><span>✏️ deberes pendientes</span></button>
+    <button class="counter" data-go="calendario"><b>${exams.length}</b><span>📝 ${exams.length ? 'exámenes · el próximo ' + when(exams[0].due).txt : 'exámenes próximos'}</span></button>
+    <button class="counter" data-go="hoy"><b>${revs}</b><span>🔁 repasos para hoy</span></button>
+    <button class="counter" data-go="hoy"><b>${encargos}</b><span>🤖 encargos para la IA</span></button>
+  </div>`;
+  {
+    const rt = retoToday(), nPend = state.fails.filter(f => !f.done).length;
+    h += `<button class="card" data-go="fallos" style="display:block;width:100%;text-align:left;margin-bottom:16px;cursor:pointer;color:inherit">
+      <b>🎯 Reto de fallos</b> · ${rt.list.length ? `<b>${plural(rt.list.length, 'ejercicio', 'ejercicios')} para hoy</b>` : rt.tried ? '✅ hecho hoy' : nPend ? 'hoy no toca ninguno' : 'aún no has apuntado ninguno'}
+      <div class="row" style="flex-wrap:wrap;margin-top:6px;font-size:14px;gap:14px"><span>Esta semana: ${weekDots()}</span><span>${houseLabel()} <b>${pointsMonth()}</b> puntos este mes</span>${nPend ? `<span class="muted">${plural(nPend, 'fallo pendiente', 'fallos pendientes')}</span>` : ''}</div>
+      ${nPend ? '' : '<div class="muted" style="font-size:13px;margin-top:4px">Cuando un ejercicio no te salga, apúntalo aquí y te lo volveré a poner hasta que lo domines.</div>'}</button>`;
+  }
+
+  // próximos 7 días
+  h += '<div class="card"><h2>Los próximos 7 días</h2><p class="sub">Lo que se entrega, los exámenes y lo que toca estudiar cada día. En naranja, los días cargados.</p><div class="week">';
+  for(let i = 0; i < 7; i++){
+    const ds = addDays(today(), i), ev = [];
+    for(const k of live) if(k.due === ds) ev.push(k.type === 'examen' ? `<b>📝 ${esc(k.subject)}</b>` : `${TYPES[k.type].icon} ${esc(k.subject)}`);
+    for(const k of exams) if(k.parts && k.parts.length) for(const c of examSchedule(k)) if(c.date === ds) ev.push(`📖 ${esc(k.subject)}`);
+    for(const k of state.tasks) if(k.byAI && !k.done && k.due === ds) ev.push(`🤖 ${esc(k.subject)}`);
+    const nExam = live.filter(k => k.type === 'examen' && k.due === ds).length;
+    const label = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : parse(ds).toLocaleDateString('es-ES',{weekday:'short', day:'numeric'});
+    h += `<div class="wd ${i === 0 ? 'today' : ''} ${ev.length >= 4 || nExam >= 2 ? 'busy' : ''}"><div class="h">${label}</div>${ev.map(e => `<span class="e">${e}</span>`).join('') || '<span class="muted">Libre</span>'}</div>`;
+  }
+  h += '</div></div>';
+
+  // exámenes
+  h += `<div class="card" style="margin-top:16px"><h2>📝 Exámenes próximos</h2><p class="sub">Cuánto llevas preparado de cada uno</p>`;
+  h += exams.length ? exams.map(k => {
+    const hasPlan = k.parts && k.parts.length;
+    const pct = Math.min(100, Math.round(hasPlan ? k.parts.filter(p => p.done).length / k.parts.length * 100 : (k.studied || 0) / k.minutes * 100));
+    const w = when(k.due), d = daysTo(k.due);
+    const color = pct >= 100 ? 'var(--ok)' : d <= 3 && pct < 50 ? 'var(--bad)' : d <= 6 && pct < 30 ? 'var(--warn)' : 'var(--ok)';
+    return `<div class="item" data-go="tareas" data-f="examen"><div class="body">
+      <div class="title">${esc(k.title)}</div>
+      <div class="meta">${subjChip(k.subject)} <span class="${w.cls}">${w.txt}</span> <span>· ${hasPlan ? k.parts.filter(p => p.done).length + ' de ' + k.parts.length + ' apartados' : fmtMin(k.studied || 0) + ' de ' + fmtMin(k.minutes)}</span>${k.goal != null ? ` <span class="goal">🎯 ${String(k.goal).replace('.', ',')}</span>` : ''}</div>
+      <div class="bar" style="max-width:none"><i style="width:${pct}%;background:${color}"></i></div></div>
+      <div style="font-weight:700;min-width:44px;text-align:right">${pct}%</div></div>`;
+  }).join('') : '<p class="muted">No tienes exámenes apuntados. 😌</p>';
+  h += '</div>';
+
+  if(state.prefs.syncUrl) h += `<p class="muted" style="text-align:center;font-size:13px;margin:14px 0 0">👪 ${state.prefs.syncError ? 'No se ha podido sincronizar (¿sin internet?)' : 'Papá puede ver tu resumen · sincronizado ' + syncAgo()}</p>`;
+  h += `<button class="btn go-big" data-go="hoy">▶ Empezar mi día${items.length ? ' · ' + plural(items.length, 'cosa', 'cosas') + ', unos ' + fmtMin(total) : ''}</button>`;
+  $('#view').innerHTML = h;
+}
+
+/* ---------- Tarjetas (flashcards) ---------- */
+let fc = null, deckPrefill = null;
+// Acepta "PREGUNTA: … / RESPUESTA: …" (lo que da la petición de fichas) o "pregunta | respuesta" por línea
+function parseCards(txt){
+  const out = []; let q = null;
+  for(let raw of txt.split(/\r\n|[\n\r\u2028\u2029]/)){
+    const l = raw.replace(/\*\*/g, '').replace(/^[\s\-*•·>#]+/, '').replace(/^\d+[.)]\s*/, '').trim();
+    if(!l) continue;
+    let m;
+    if((m = l.match(/^(pregunta|p)\s*\d*\s*[:.\-–]\s*(.+)$/i))){ q = m[2].trim(); continue; }
+    if((m = l.match(/^(respuesta|r)\s*\d*\s*[:.\-–]\s*(.+)$/i))){ if(q){ out.push({q, a:m[2].trim(), known:false}); q = null; } continue; }
+    const sep = l.includes('|') ? '|' : l.includes('\t') ? '\t' : null;
+    if(sep){ const [a, ...b] = l.split(sep); if(a.trim() && b.join(sep).trim()) out.push({q:a.trim(), a:b.join(sep).trim(), known:false}); }
+  }
+  return out;
+}
+function renderTarjetas(){
+  if(fc){ renderFc(); return; }
+  const pre = deckPrefill || {}; deckPrefill = null;
+  let h = '<div class="grid2"><div><div class="card"><h2>🃏 Mis tarjetas</h2><p class="sub">Repasa deslizando: ¿te la sabes o no? Las que no te sabes vuelven a salir hasta que las domines.</p>';
+  if(!state.decks.length) h += '<p class="muted">Todavía no tienes tarjetas. Crea tu primer mazo con las fichas que te dé la IA.</p>';
+  for(const d of state.decks){
+    const kn = d.cards.filter(c => c.known).length, pct = Math.round(kn / d.cards.length * 100);
+    h += `<div class="item"><div class="body"><div class="title">${esc(d.title)}</div>
+      <div class="meta">${subjChip(d.subject)} <span>${kn} de ${d.cards.length} dominadas</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>
+      <div class="acts"><button class="btn small" data-act="fcstart" data-d="${d.id}">${kn === d.cards.length ? 'Repasar otra vez' : '▶ Repasar'}</button>
+      <button class="btn danger small" data-act="fcdel" data-d="${d.id}">Borrar</button></div></div>`;
+  }
+  h += `</div></div><div><div class="card"><h2>Nuevo mazo</h2>
+    <p class="sub">Pide a NotebookLM las <b>"Fichas para memorizar"</b> (en las tareas de la IA de cada examen), copia lo que te dé y pégalo aquí.</p>
+    <div class="field"><label for="d-subj">Asignatura</label><select id="d-subj">${state.subjects.map(x => `<option ${pre.subject === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="field"><label for="d-title">Título</label><input id="d-title" value="${esc(pre.title || '')}" placeholder="Ej: Tema 4 — La célula"></div>
+    <div class="field"><label for="d-text">Fichas</label><textarea id="d-text" style="min-height:150px" placeholder="PREGUNTA: ¿Qué es la mitocondria?&#10;RESPUESTA: El orgánulo que produce la energía de la célula"></textarea>
+      <div class="hint">Formatos que entiende: «PREGUNTA: … / RESPUESTA: …» o una por línea «pregunta | respuesta».</div></div>
+    <div style="margin-top:12px"><button class="btn" data-act="fcnew">Crear mazo</button></div></div></div></div>`;
+  $('#view').innerHTML = h;
+}
+function renderFc(){
+  const d = state.decks.find(x => x.id === fc.deck);
+  if(!d){ fc = null; renderTarjetas(); return; }
+  let h = `<div class="card" style="max-width:620px;margin:0 auto"><div class="row" style="justify-content:space-between">
+    <div><h2 style="margin:0">${esc(d.title)}</h2><div class="muted" style="font-size:13px">${subjChip(d.subject)} · ✓ ${d.cards.filter(c => c.known).length} de ${d.cards.length} dominadas</div></div>
+    <button class="btn ghost small" data-act="fcexit">Salir</button></div>`;
+  if(!fc.queue.length){
+    h += `<div class="empty"><div style="font-size:44px">🎉</div><h2 style="color:var(--ink)">¡Mazo dominado!</h2><p>Te sabes todas las tarjetas. Repásalo otro día para que no se te olvide.</p>
+      <button class="btn" data-act="fcreset">Repasar todas otra vez</button></div></div>`;
+    $('#view').innerHTML = h; return;
+  }
+  const c = d.cards[fc.queue[0]];
+  h += `<div class="muted" style="font-size:13px;margin:12px 0 8px">Quedan ${fc.queue.length} · toca la tarjeta para darle la vuelta</div>
+    <div class="fc-card ${fc.flip ? 'back' : ''}" id="fc-card" data-act="fcflip"><small>${fc.flip ? 'Respuesta' : 'Pregunta'}</small>${esc(fc.flip ? c.a : c.q)}</div>
+    <div class="fc-btns"><button class="btn danger" data-act="fcno">😕 No me la sé</button><button class="btn ok" data-act="fcyes">😎 Me la sé</button></div>
+    <p class="muted" style="font-size:12.5px;text-align:center;margin:10px 0 0">En el móvil también puedes deslizar la tarjeta: ← no me la sé · me la sé →</p></div>`;
+  $('#view').innerHTML = h;
+  // deslizar
+  const el = $('#fc-card'); let x0 = null;
+  el.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  el.addEventListener('pointermove', e => { if(x0 != null) el.style.transform = `translateX(${(e.clientX - x0) / 2}px) rotate(${(e.clientX - x0) / 30}deg)`; });
+  el.addEventListener('pointerup', e => {
+    const dx = x0 == null ? 0 : e.clientX - x0; x0 = null; el.style.transform = '';
+    if(Math.abs(dx) > 90){ fc.swipedAt = Date.now(); fcAnswer(dx > 0); }
+  });
+}
+function fcAnswer(yes){
+  const d = state.decks.find(x => x.id === fc.deck), i = fc.queue.shift();
+  if(yes) d.cards[i].known = true; else fc.queue.push(i);
+  fc.flip = false; save();
+  if(!fc.queue.length && d.cards.every(c => c.known)) confetti();
+  renderFc();
+}
+
+/* ---------- Pizarra ---------- */
+const BOARD_KEY = 'planEstudio.pizarra';
+let board = (() => { try{ return JSON.parse(localStorage.getItem(BOARD_KEY)) || null; }catch(e){ return null; } })() || {strokes:[], bg:'grid'};
+let pen = {color:'#1d1d1f', size:4, erase:false};
+const PEN_COLORS = ['#1d1d1f', '#2357d9', '#d0342c', '#1f8a4c', '#e07b00'];
+function saveBoard(){ try{ localStorage.setItem(BOARD_KEY, JSON.stringify(board)); }catch(e){ /* pizarra demasiado grande: se queda solo en pantalla */ } }
+function renderPizarra(){
+  $('#view').innerHTML = `<div class="card"><h2 style="margin:0">✏️ Pizarra</h2><p class="sub" style="margin:2px 0 10px">Haz esquemas, resuelve ejercicios o explícatelo a ti mismo dibujando. Se guarda sola.</p>
+    <div class="tools">
+      ${PEN_COLORS.map(c => `<button class="sw ${!pen.erase && pen.color === c ? 'on' : ''}" data-act="pcolor" data-c="${c}" style="background:${c}" title="Color"></button>`).join('')}
+      <span class="sep"></span>
+      ${[[2, 'Fino'], [4, 'Medio'], [9, 'Gordo']].map(([v, l]) => `<button class="tb ${pen.size === v && !pen.erase ? 'on' : ''}" data-act="psize" data-v="${v}">${l}</button>`).join('')}
+      <button class="tb ${pen.erase ? 'on' : ''}" data-act="perase">🧽 Goma</button>
+      <span class="sep"></span>
+      <button class="tb" data-act="pundo">↶ Deshacer</button>
+      <button class="tb" data-act="pclear">🗑 Borrar todo</button>
+      <span class="sep"></span>
+      ${[['blank', 'Liso'], ['grid', 'Cuadros'], ['lines', 'Rayas']].map(([v, l]) => `<button class="tb ${board.bg === v ? 'on' : ''}" data-act="pbg" data-v="${v}">${l}</button>`).join('')}
+      <span class="sep"></span>
+      <button class="tb" data-act="psave">⬇️ Guardar imagen</button>
+    </div>
+    <div class="board-wrap ${board.bg === 'blank' ? '' : board.bg}"><canvas id="board"></canvas></div></div>
+  <div class="card" style="margin-top:16px"><h2>🤖 ¿Quieres que te lo explique la IA como en una pizarra?</h2>
+    <p class="sub">Escribe qué quieres entender. Se copia una petición para que Gemini te lo explique paso a paso, con esquemas, como un profe en la pizarra.</p>
+    <div class="row" style="flex-wrap:wrap"><input id="pz-topic" class="mini-in" placeholder="Ej: cómo se ajusta una reacción química" style="flex:1 1 220px;padding:9px 10px">
+      <button class="btn ai small" data-act="pzai" data-open="${GEMINI}">📋 Copiar y abrir Gemini</button></div></div>`;
+  setupBoard();
+}
+function setupBoard(){
+  const cv = $('#board'); if(!cv) return;
+  const ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+  // los trazos se guardan en coordenadas relativas (0-1) para que se vean bien al cambiar de tamaño
+  function drawStroke(st){
+    if(!st.pts.length) return;
+    ctx.save(); ctx.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = st.color; ctx.lineWidth = st.size * dpr * (st.erase ? 4 : 1); ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(st.pts[0][0] * cv.width, st.pts[0][1] * cv.height);
+    for(const [x, y] of st.pts.slice(1)) ctx.lineTo(x * cv.width, y * cv.height);
+    if(st.pts.length === 1) ctx.lineTo(st.pts[0][0] * cv.width + .1, st.pts[0][1] * cv.height);
+    ctx.stroke(); ctx.restore();
+  }
+  function redraw(){ ctx.clearRect(0, 0, cv.width, cv.height); board.strokes.forEach(drawStroke); }
+  const fit = () => { const r = cv.getBoundingClientRect(); cv.width = r.width * dpr; cv.height = r.height * dpr; redraw(); };
+  let cur = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [+((e.clientX - r.left) / r.width).toFixed(4), +((e.clientY - r.top) / r.height).toFixed(4)]; };
+  cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); cur = {color:pen.color, size:pen.size, erase:pen.erase, pts:[pos(e)]}; board.strokes.push(cur); drawStroke(cur); };
+  cv.onpointermove = e => { if(!cur) return; cur.pts.push(pos(e)); redraw(); };
+  cv.onpointerup = cv.onpointercancel = () => { if(cur){ cur = null; saveBoard(); } };
+  fit();
+  window.onresize = () => { if($('#board')) fit(); };
+  setupBoard.redraw = redraw;
+}
+function exportBoard(){
+  const cv = $('#board'), out = document.createElement('canvas');
+  out.width = cv.width; out.height = cv.height;
+  const x = out.getContext('2d'), dpr = window.devicePixelRatio || 1;
+  x.fillStyle = '#fdfdfb'; x.fillRect(0, 0, out.width, out.height);
+  x.strokeStyle = '#e3e8f0'; x.lineWidth = dpr;
+  if(board.bg === 'grid') for(let i = 0; i < out.width; i += 28 * dpr){ x.beginPath(); x.moveTo(i, 0); x.lineTo(i, out.height); x.stroke(); }
+  if(board.bg !== 'blank') for(let j = 0; j < out.height; j += (board.bg === 'grid' ? 28 : 32) * dpr){ x.beginPath(); x.moveTo(0, j); x.lineTo(out.width, j); x.stroke(); }
+  x.drawImage(cv, 0, 0);
+  const l = document.createElement('a'); l.download = 'pizarra-' + today() + '.png'; l.href = out.toDataURL('image/png'); l.click();
+  toast('Imagen guardada en tu carpeta de Descargas ✓');
+}
+
+let lessonEditing = null;
+function renderHorario(){
+  const T = state.timetable;
+  const days = [1, 2, 3, 4, 5].concat(T.lessons.some(l => l.day > 5) ? [6, 7] : []);
+  const wl = weekLetter(today()), td = dow(today());
+  let h = `<div class="card" style="--ttn:${days.length}"><div class="row" style="justify-content:space-between;flex-wrap:wrap">
+    <div><h2>🏫 Mi horario</h2><p class="sub" style="margin:0">${T.lessons.length ? 'Pulsa una clase para cambiarla o borrarla.' : 'Añade tus clases: la app pondrá sola la fecha de los deberes (la próxima clase) y sabrá cuándo tienes tiempo libre para estudiar.'}${wl ? ' Esta semana es <b>semana ' + wl + '</b>.' : ''}</p></div>
+    <button class="btn small" data-act="lessonadd">+ Añadir clase</button></div>
+    <div class="tt">${days.map(d => `<div class="tt-col ${d === td ? 'today' : ''}"><div class="tt-h">${DAYS[d]}${d === td ? ' · hoy' : ''}</div>` +
+      (T.lessons.filter(l => l.day === d).sort((a, b) => a.start.localeCompare(b.start)).map(l => {
+        const hh = hue(l.subject);
+        return `<button class="tt-l" data-act="lessonedit" data-lid="${l.id}" style="border-left:4px solid hsl(${hh} 60% 50%);background:hsl(${hh} 70% 50% / .12)">
+          <b>${l.start}–${l.end}</b><span>${esc(l.subject)}</span>${l.room || l.teacher ? `<small>${esc([l.room, l.teacher].filter(Boolean).join(' · '))}</small>` : ''}${l.week && l.week !== 'all' ? `<small>Semana ${l.week}</small>` : ''}</button>`;
+      }).join('') || `<button class="tt-l" data-act="lessonadd" data-day="${d}" style="background:none;color:var(--muted)">+ añadir</button>`) + '</div>').join('')}</div></div>`;
+  h += `<div class="card" style="margin-top:16px"><h2>Ajustes del horario</h2>
+    <div class="field"><label for="p-studystart">Normalmente empiezo a estudiar a las</label>
+      <input type="time" id="p-studystart" value="${state.prefs.studyStart || '17:00'}" style="max-width:140px">
+      <div class="hint">Si un día acabas las clases más tarde, la app te propondrá empezar 30 minutos después de salir.</div></div>
+    <label class="row" style="margin-top:14px;font-weight:600;cursor:pointer"><input type="checkbox" id="p-ab" ${T.ab ? 'checked' : ''}> Mi instituto alterna semanas A y B</label>
+    ${T.ab ? `<div class="field"><label>Esta semana es</label><div class="seg3"><button data-act="abweek" data-w="A" class="${wl === 'A' ? 'on' : ''}">Semana A</button><button data-act="abweek" data-w="B" class="${wl === 'B' ? 'on' : ''}">Semana B</button></div></div>` : ''}
+  </div>`;
+  $('#view').innerHTML = h;
+}
+function openLesson(l, day){
+  lessonEditing = l || null;
+  const subs = state.subjects.slice(); if(l && !subs.includes(l.subject)) subs.push(l.subject);
+  const last = !l && day ? state.timetable.lessons.filter(x => x.day === day).sort((a, b) => b.end.localeCompare(a.end))[0] : null;
+  const st = l ? l.start : last ? last.end : '08:00', en = l ? l.end : fromMin(toMin(st) + 55);
+  $('#l-title').textContent = l ? 'Editar clase' : 'Nueva clase';
+  $('#l-subject').innerHTML = subs.map(s => `<option ${l && l.subject === s ? 'selected' : ''}>${esc(s)}</option>`).join('');
+  $('#l-day').value = String(l ? l.day : day || Math.min(dow(today()), 5));
+  $('#l-start').value = st; $('#l-end').value = en;
+  $('#l-room').value = l ? l.room || '' : ''; $('#l-teacher').value = l ? l.teacher || '' : '';
+  $('#l-week-field').style.display = state.timetable.ab ? '' : 'none';
+  $('#l-week').value = l ? l.week || 'all' : 'all';
+  $('#l-del').style.display = l ? '' : 'none';
+  $('#lmodal').classList.add('open');
+}
+function saveLesson(next){
+  const d = {subject:$('#l-subject').value, day:+$('#l-day').value, start:$('#l-start').value, end:$('#l-end').value,
+             room:$('#l-room').value.trim(), teacher:$('#l-teacher').value.trim(), week:$('#l-week').value};
+  if(!d.start || !d.end || d.end <= d.start){ toast('Revisa las horas: la de fin tiene que ser después de la de inicio'); return; }
+  if(lessonEditing) Object.assign(lessonEditing, d); else state.timetable.lessons.push({id:uid(), ...d});
+  save(); render();
+  if(next){ lessonEditing = null; $('#l-start').value = d.end; $('#l-end').value = fromMin(toMin(d.end) + 55); $('#l-del').style.display = 'none'; $('#l-title').textContent = 'Nueva clase'; toast('Clase guardada ✓ Añade la siguiente'); }
+  else { $('#lmodal').classList.remove('open'); toast('Clase guardada ✓'); }
+}
+
+function renderPrompts(){
+  $('#view').innerHTML = `<div class="card"><h2>💬 Prompts para estudiar</h2>
+    <p class="sub" style="margin:0">Peticiones listas para usar en <b>NotebookLM</b> (o Gemini) con los apuntes del tema ya subidos como fuentes. Pulsa el botón: se copia y se abre NotebookLM; solo tienes que pegarlo en el chat. Van en el orden en que te conviene usarlos al estudiar un tema.</p></div>
+    <div class="prompts">${STUDY_PROMPTS.map((p,i) => `<div class="card">
+      <div class="step">Paso ${i+1}</div>
+      <h2>${esc(p.name)}</h2>
+      <div class="muted" style="font-size:13.5px">${esc(p.when)}</div>
+      <pre>${esc(p.text)}</pre>
+      <div class="acts">
+        <button class="btn ai small" data-act="copyp" data-i="${i}" data-open="${NOTEBOOK}">📋 Copiar y abrir NotebookLM</button>
+        <button class="linkish" data-act="copyp" data-i="${i}" data-open="${GEMINI}">o en Gemini</button>
+      </div></div>`).join('')}</div>`;
+}
+
+function renderAjustes(){
+  setTimeout(drawQR, 0);
+  $('#view').innerHTML = `<div class="grid2"><div>
+    <div class="card"><h2>📖 Cómo funciona</h2>
+      <ol class="help">
+        <li><b>Apunta todo</b> en cuanto te lo manden con <b>+ Añadir tarea</b>: deberes, exámenes y apuntes que tengas que pasar o estudiar.</li>
+        <li>En <b>Hoy</b> verás qué hacer primero. Lo ordena por fecha y por importancia (un examen pesa más que unos deberes).</li>
+        <li>Los <b>exámenes</b> se reparten solos: si necesitas 4 horas y faltan 8 días, te pone un rato cada día en vez de todo la víspera.</li>
+        <li>En el panel de la <b>IA</b> tienes lo que puede ir haciendo mientras tú trabajas: copia la petición, pégala en NotebookLM o Gemini y adjunta tus apuntes.</li>
+        <li>Pon tu <b>horario de clases</b> (pestaña Horario): la fecha de los deberes se pondrá sola en la próxima clase y en "Hoy" verás a qué hora hacer cada cosa.</li>
+        <li>En <b>Más → Tarjetas</b> repasas las fichas de la IA deslizando, y en <b>Más → Pizarra</b> puedes dibujar esquemas y resolver ejercicios.</li>
+        <li>Pulsa <b>▶ Empezar</b> en una tarea para usar el temporizador: 25 minutos concentrado y 5 de descanso.</li>
+        <li>Lo que estudias vuelve a salir como <b>mini repaso</b> 1, 3 y 7 días después, para que no se te olvide antes del examen.</li>
+        <li>Cuando un ejercicio no te salga, apúntalo en el <b>cuaderno de fallos</b> (te lo pregunta al marcar los deberes como hechos). Te saldrá en el <b>reto de 15 minutos</b> de "Hoy" hasta que te salga 2 veces seguidas. Cada fallo trabajado da puntos para tu casa.</li>
+        <li>Después de cada examen, pon la <b>nota</b> y haz la <b>autopsia</b>: apunta las preguntas que fallaste. En la pestaña Notas verás qué asignaturas necesitan más atención.</li>
+        <li>Con los deberes, la IA te <b>explica la teoría</b> antes y te <b>corrige</b> después, pero no te los hace (que en el examen no está la IA 😉).</li>
+      </ol>
+      <p class="sub"><b>Truco NotebookLM:</b> crea un cuaderno por asignatura y ve subiendo ahí todos los apuntes. Así, para cada examen, ya tiene todo el material.</p>
+    </div>
+  </div><div>
+    <div class="card" style="margin-bottom:16px"><h2>🎨 Personalizar</h2>
+      <div class="field" style="margin-top:8px"><label for="p-name">Tu nombre</label>
+        <input id="p-name" value="${esc(state.prefs.name)}" placeholder="Para saludarte al entrar" maxlength="30"></div>
+      <div class="field"><label>Color</label>
+        <div class="swatches">${Object.entries(ACCENTS).map(([n, c]) => `<button data-act="accent" data-c="${n}" title="${n}" class="${state.prefs.accent === n ? 'on' : ''}" style="background:${isDark() ? c[1] : c[0]}"></button>`).join('')}</div></div>
+      <div class="field"><label>Modo</label>
+        <div class="seg3">${[['auto','Automático'],['light','☀️ Claro'],['dark','🌙 Oscuro']].map(([v, l]) => `<button data-act="theme" data-t="${v}" class="${state.prefs.theme === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+    </div>
+    <div class="card"><h2>Mis asignaturas</h2><p class="sub">Quita las que no tengas y añade las que falten.</p>
+      <div class="subj-list">${state.subjects.map((s,i) => `<span style="background:hsl(${hue(s)} 70% 50% / .15)">${esc(s)}<button data-act="delsubj" data-i="${i}" title="Quitar">×</button></span>`).join('')}</div>
+      <div class="row"><input id="new-subj" placeholder="Nueva asignatura" style="flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)"><button class="btn small" data-act="addsubj">Añadir</button></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>👪 Vista para padres</h2>
+      ${state.prefs.syncUrl ? `<p class="sub" style="margin-top:6px"><b style="color:${state.prefs.syncError ? 'var(--bad)' : 'var(--ok)'}">${state.prefs.syncError ? '⚠️ No se ha podido sincronizar' : 'Sincronizado ✓'}</b> · última vez ${syncAgo()}.<br>
+        Papá puede ver tu resumen: lo que tienes apuntado, lo que haces cada día, cómo vas con los exámenes y tus notas. No puede cambiar nada.</p>
+        <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="syncnow">Sincronizar ahora</button><button class="btn danger small" data-act="syncoff">Desconectar</button></div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><h2>📱 Apuntar desde el móvil</h2>
+          <p class="sub">Escanea este código con la cámara del móvil y guarda la página en la pantalla de inicio. Al salir de clase apuntas ahí los deberes y aparecen solos aquí. También puedes ver tu plan y tu calendario, y marcar lo que ya has hecho.</p>
+          <div class="row" style="align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;border-radius:10px;padding:4px;line-height:0;min-width:120px;min-height:120px"></div>
+          <div style="flex:1;min-width:180px"><button class="btn small" data-act="copyphone">📋 Copiar enlace del móvil</button>
+          <p class="muted" style="font-size:12.5px;margin:8px 0 0">En iPhone: abre el enlace en Safari → botón compartir → "Añadir a pantalla de inicio". En Android: menú ⋮ → "Añadir a pantalla de inicio".</p></div></div></div>`
+      : `<p class="sub" style="margin-top:6px">Si papá o mamá te dan un enlace de sincronización, pégalo aquí. Podrán ver tu resumen (sin cambiar nada).</p>
+        <div class="row"><input id="sync-url" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)"><button class="btn small" data-act="syncset">Conectar</button></div>`}
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Copia de seguridad</h2>
+      <p class="sub">Todo se guarda en <b>este navegador</b> de este aparato. Si borras el historial o cambias de aparato sin hacer copia, se pierde. La app te lo recordará cada 7 días.</p>
+      <p class="sub"><b>Última copia:</b> ${state.prefs.lastBackup ? (backupAge() === 0 ? 'hoy' : backupAge() === 1 ? 'ayer' : 'hace ' + backupAge() + ' días') : 'ninguna todavía'}. Se guarda en tu carpeta de <b>Descargas</b>; para recuperarla, usa "Recuperar copia".</p>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn small" data-act="export">⬇️ Descargar copia</button>
+        <label class="btn ghost small" style="cursor:pointer">⬆️ Recuperar copia<input type="file" id="import" accept=".json,application/json,text/plain,application/octet-stream" hidden></label>
+        <button class="btn danger small" data-act="wipe">Borrar todo</button>
+      </div>
+    </div>
+  </div></div>`;
+}
+
+/* ---------- Formulario ---------- */
+let editing = null, mType = 'deberes';
+function setType(t, keepMin){
+  mType = t;
+  document.querySelectorAll('#m-type button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  const L = {
+    deberes:['¿Qué deberes son?','Ej: Ejercicios pág. 45, del 1 al 10','Fecha de entrega','¿Cuánto tiempo crees que te llevará?'],
+    examen:['¿De qué es el examen?','Ej: Tema 4 y 5 — La célula','Fecha del examen','¿Cuánto tiempo de estudio necesitas en total?'],
+    apuntes:['¿Qué apuntes?','Ej: Pasar a limpio el tema 3 / Resumir el tema 2','¿Para cuándo?','¿Cuánto tiempo crees que te llevará?']
+  }[t];
+  $('#m-what-label').textContent = L[0]; $('#m-what').placeholder = L[1];
+  $('#m-due-label').textContent = L[2]; $('#m-min-label').textContent = L[3];
+  $('#m-what-hint').textContent = t === 'examen' ? 'La app repartirá ese tiempo entre los días que faltan.' : '';
+  const cur = keepMin || DEF_MIN[t];
+  const opts = MIN_OPTS[t].includes(cur) ? MIN_OPTS[t] : [...MIN_OPTS[t], cur].sort((a,b) => a-b);
+  $('#m-min').innerHTML = opts.map(m => `<option value="${m}" ${m === cur ? 'selected' : ''}>${fmtMin(m)}</option>`).join('');
+  syncForm();
+}
+// Deberes/apuntes: la fecha se pone sola en la próxima clase de esa asignatura
+let dueTouched = false;
+function autoDue(){
+  const hint = $('#m-due-hint');
+  if(!hint) return;
+  hint.textContent = '';
+  if(editing || mType === 'examen' || $('#m-byai').checked) return;
+  const subj = $('#m-subject').value, nd = nextLessonDate(subj, today());
+  if(!nd) return;
+  if(!dueTouched) $('#m-due').value = nd;
+  hint.textContent = '📅 Próxima clase de ' + subj + ': ' + parse(nd).toLocaleDateString('es-ES', {weekday:'long', day:'numeric'}) + (dueTouched ? '' : ' (puesta automáticamente)');
+}
+function syncForm(){
+  const ai = $('#m-byai').checked;
+  $('#m-min-field').style.display = ai ? 'none' : '';
+  $('#m-parts-field').style.display = (!ai && mType === 'examen') ? '' : 'none';
+  $('#m-start-field').style.display = (!ai && mType === 'examen') ? '' : 'none';
+  $('#m-goal-field').style.display = (!ai && mType === 'examen') ? '' : 'none';
+  autoDue();
+  $('#m-byai-hint').style.display = ai ? '' : 'none';
+  if(ai){ $('#m-what-label').textContent = '¿Qué tiene que hacer la IA?'; $('#m-what').placeholder = 'Ej: Resumen del tema 3 / Explicarme el texto de Inglés'; $('#m-due-label').textContent = '¿Para cuándo lo necesitas?'; $('#m-what-hint').textContent = ''; }
+}
+function openForm(task){
+  editing = task || null;
+  $('#m-title').textContent = task ? 'Editar tarea' : 'Nueva tarea';
+  const subs = state.subjects.slice();
+  if(task && !subs.includes(task.subject)) subs.push(task.subject);
+  $('#m-subject').innerHTML = subs.map(s => `<option ${task && task.subject === s ? 'selected' : ''}>${esc(s)}</option>`).join('');
+  $('#m-byai').checked = !!(task && task.byAI);
+  $('#m-start').value = task ? (task.startStudy || '') : addDays(today(), 1);
+  $('#m-parts').value = task && task.parts ? task.parts.map(p => p.t).join('\n') : '';
+  setType(task ? task.type : 'deberes', task && task.minutes);
+  $('#m-what').value = task ? task.title : '';
+  const tm = new Date(); tm.setDate(tm.getDate() + 1);
+  $('#m-due').value = task ? task.due : ymd(tm);
+  $('#m-notes').value = task ? (task.notes || '') : '';
+  $('#m-goal').value = task && task.goal != null ? String(task.goal).replace('.', ',') : '';
+  dueTouched = false; autoDue();
+  $('#modal').classList.add('open');
+  setTimeout(() => $('#m-what').focus(), 50);
+}
+function closeForm(){ $('#modal').classList.remove('open'); }
+function saveForm(){
+  const title = $('#m-what').value.trim(), due = $('#m-due').value;
+  if(!title){ toast('Escribe qué hay que hacer'); $('#m-what').focus(); return; }
+  if(!due){ toast('Pon una fecha'); return; }
+  const byAI = $('#m-byai').checked;
+  const data = {type:mType, subject:$('#m-subject').value, title, due, minutes:+$('#m-min').value, notes:$('#m-notes').value.trim(), byAI};
+  if(mType === 'examen' && !byAI){
+    const st = $('#m-start').value;
+    if(st && st >= due){ toast('El día de empezar tiene que ser antes del examen'); return; }
+    data.startStudy = st || null;
+    const gv = $('#m-goal').value.trim();
+    if(gv && parseGrade(gv) == null){ toast('La nota objetivo tiene que ser del 0 al 10'); return; }
+    data.goal = gv ? parseGrade(gv) : null;
+    const old = editing && editing.parts || [];
+    data.parts = parseParts($('#m-parts').value).map(t => old.find(p => p.t === t) || {t, done:false});
+  }
+  if(editing) Object.assign(editing, data);
+  else state.tasks.push({id:uid(), ...data, done:false, studied:0, ai:{}, created:today()});
+  save(); closeForm(); render();
+  toast(editing ? 'Cambios guardados' : 'Tarea añadida ✓');
+}
+
+/* ---------- Acciones ---------- */
+function markDone(k){
+  k.done = true; k.doneOn = today(); save(); render();
+  if(k.type === 'deberes' && !k.byAI){
+    checkDayComplete();
+    openFail({subject:k.subject, source:'deberes', from:k.title, title:'¿Algún ejercicio no te ha salido?', cancel:'Todos bien 👍',
+      sub:`✏️ <b>${esc(k.subject)}</b> · ${esc(k.title)}<br><span style="font-size:13px">Si alguno no te ha salido, apunta dónde está. Te lo volveré a poner hasta que lo domines.</span>`});
+    return;
+  }
+  if(checkDayComplete()) return;
+  toast(k.type === 'deberes' ? '¡Bien! 💪 Si quieres, pide a Gemini que te los revise (en "Todas las tareas")'
+      : k.type === 'examen' ? '¡Hecho! Pon la nota en "Notas" cuando la sepas' : '¡Hecho! 💪');
+}
+function autopsia(k){
+  return {subject:k.subject, source:'examen', from:'Examen: ' + k.title, ref:'Examen ' + k.title + ': pregunta ', title:'🔍 Autopsia del examen', cancel:'Ahora no',
+    sub:'¿Qué preguntas fallaste o no sabías? Apúntalas (una a una o varias juntas) y te las volveré a poner hasta que las domines. Es la mejor forma de que no te vuelva a pasar en el global.'};
+}
+function markStudied(k, mins, parts){
+  k.studied = (k.studied||0) + mins; k.lastStudy = today(); k.lastAdd = mins;
+  for(const i of (parts || '').split(',').filter(Boolean)) Object.assign(k.parts[+i], {done:true, doneOn:today()});
+  const ms = milestone(k);
+  save(); render();
+  if(!checkDayComplete()) toast(ms || '¡Bien! Un día más cerca del examen 💪');
+}
+function markReviewed(k){
+  for(const r of dueReviews(k)){ const p = k.parts[r.i]; p.rev = p.rev || {}; for(const n of r.keys) p.rev[n] = true; }
+  k.lastRev = today();
+  save(); render(); if(!checkDayComplete()) toast('¡Repasado! Así no se te olvida 🧠');
+}
+
+/* ---------- Temporizador (25 min concentración + 5 descanso) ---------- */
+const WORK_OPTS = [20, 25, 30, 45], BREAK_OPTS = [5, 15, 30];
+const workSec = () => (state.prefs.work || 25) * 60, breakSec = () => (state.prefs.brk || 5) * 60;
+let tm = null;
+function beep(){
+  try{
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .35, .7].forEach(t => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(ac.destination);
+      g.gain.setValueAtTime(.25, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + t + .3);
+      o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .3);
+    });
+  }catch(e){}
+}
+function startTimer(b){
+  const k = b.dataset.kind === 'reto' ? {id:'reto', subject:'🎯 Reto', title:'tus fallos (sin mirar la solución)'} : byId(b.dataset.id);
+  tm = {id:k.id, kind:b.dataset.kind, mins:+b.dataset.min, parts:b.dataset.parts, label:k.subject + ' · ' + k.title,
+        phase:'work', end:Date.now() + workSec() * 1000, left:workSec(), dur:workSec(), paused:false, count:0};
+  clearInterval(startTimer.iv); startTimer.iv = setInterval(tick, 1000); tick();
+}
+function stopTimer(){ tm = null; clearInterval(startTimer.iv); document.title = 'Mi Plan de Estudio'; document.body.classList.remove('timer-on'); $('#timer').classList.remove('on'); }
+function tick(){
+  if(!tm) return;
+  if(!tm.paused){
+    tm.left = Math.round((tm.end - Date.now()) / 1000);
+    if(tm.left <= 0){
+      beep();
+      if(tm.phase === 'work'){ tm.count++; tm.phase = 'break'; tm.left = breakSec(); toast('¡Bloque terminado! Descansa ' + (state.prefs.brk || 5) + ' minutos 🎉'); }
+      else { tm.phase = 'work'; tm.left = workSec(); toast('¡Vuelta al trabajo! 💪'); }
+      tm.dur = tm.left;
+      tm.end = Date.now() + tm.left * 1000;
+    }
+  }
+  const mm = pad(Math.floor(tm.left / 60)) + ':' + pad(tm.left % 60), work = tm.phase === 'work';
+  document.title = mm + (work ? ' · Concentración' : ' · Descanso');
+  document.body.classList.add('timer-on');
+  $('#timer').classList.add('on');
+  $('#timer').innerHTML = `<div class="top">
+      <div class="clock">${mm}</div>
+      <div style="flex:1;min-width:0"><div class="phase" style="color:${work ? 'var(--warn)' : 'var(--ok)'}">${work ? '🎯 Concentración' : '☕ Descanso'}${tm.paused ? ' · en pausa' : ''}</div>
+      <div class="what">${esc(tm.label)}</div><div class="what">${'🍅'.repeat(tm.count)}</div>
+      <div class="chips">🎯 ${WORK_OPTS.map(v => `<button data-act="twork" data-v="${v}" class="${(state.prefs.work || 25) === v ? 'on' : ''}">${v}′</button>`).join('')}
+        <span style="margin-left:6px">☕</span> ${BREAK_OPTS.map(v => `<button data-act="tbrk" data-v="${v}" class="${(state.prefs.brk || 5) === v ? 'on' : ''}">${v}′</button>`).join('')}</div></div></div>
+    <div class="acts">
+      <button class="btn ghost small" data-act="tpause">${tm.paused ? '▶ Seguir' : '⏸ Pausa'}</button>
+      <button class="btn ghost small" data-act="tskip">${work ? '⏭ Ir al descanso' : '⏭ Saltar descanso'}</button>
+      <button class="btn ok small" data-act="tfinish">✓ He terminado la tarea</button>
+      <button class="btn ghost small" data-act="tclose">✕ Cerrar</button>
+    </div>`;
+}
+
+/* ---------- Eventos ---------- */
+const byId = id => state.tasks.find(k => k.id === id);
+document.addEventListener('click', async e => {
+  if(e.target.closest('[data-more]')){ $('#more-menu').classList.toggle('open'); return; }
+  if(!e.target.closest('#more-menu')) $('#more-menu').classList.remove('open');
+  const nb = e.target.closest('#nav button[data-view]');
+  if(nb){ view = nb.dataset.view; fc = null; $('#more-menu').classList.remove('open'); render(); scrollTo(0, 0); return; }
+  const go = e.target.closest('[data-go]');
+  if(go){ view = go.dataset.go; if(go.dataset.f) filter = go.dataset.f; if(go.dataset.subj) deckPrefill = {subject:go.dataset.subj, title:go.dataset.title}; fc = null; render(); scrollTo(0, 0); return; }
+  const fb = e.target.closest('[data-filter]');
+  if(fb){ filter = fb.dataset.filter; render(); return; }
+  const tb = e.target.closest('#m-type button');
+  if(tb){ setType(tb.dataset.t); return; }
+  const b = e.target.closest('[data-act]');
+  if(!b) return;
+  const k = byId(b.dataset.id), a = b.dataset.act;
+  if(b.dataset.open && ['copy','copyp','copyrev','pzai','failai'].includes(a)) setTimeout(() => window.open(b.dataset.open, '_blank', 'noopener'), 150);
+  switch(a){
+    case 'accent': state.prefs.accent = b.dataset.c; save(); applyPrefs(); render(); break;
+    case 'theme': state.prefs.theme = b.dataset.t; save(); applyPrefs(); render(); break;
+    case 'add': openForm(); break;
+    case 'edit': openForm(k); break;
+    case 'done': markDone(k); break;
+    case 'reviewed': markReviewed(k); break;
+    case 'copyrev': {
+      const list = dueReviews(k).map(r => '- ' + r.t).join('\n');
+      await copy(`Soy estudiante de 1º de Bachillerato. Estoy repasando el tema "${k.title}" de ${k.subject}. Usando solo mis fuentes, hazme 5 preguntas rápidas de repaso sobre estos apartados:\n${list}\n\nHazme las preguntas de una en una y espera mi respuesta. Después de cada una, corrígeme en una o dos frases y pasa a la siguiente. Al final dime qué tengo que volver a mirar.`);
+      toast('Copiado. Pégalo en NotebookLM'); break;
+    }
+    case 'grade': {
+      const g = parseGrade(b.closest('[data-grade-box]').querySelector('.grade-in').value);
+      if(g == null){ toast('Escribe una nota del 0 al 10'); break; }
+      const firstGrade = k.grade == null;
+      k.grade = g; k.done = true; save(); render();
+      if(firstGrade && g < 10) setTimeout(() => openFail(autopsia(k)), 1600);
+      const goalOk = k.goal != null && g >= k.goal;
+      if(g >= 7 || goalOk) confetti();
+      if(k.goal != null) toast(goalOk ? '🎯 ¡Objetivo cumplido! Querías un ' + String(k.goal).replace('.', ',') + ' y has sacado un ' + String(g).replace('.', ',') : 'Nota guardada. Te faltaron ' + String(Math.round((k.goal - g) * 100) / 100).replace('.', ',') + ' puntos para tu objetivo. ¡A por el siguiente! 💪');
+      else toast(g >= 7 ? '¡Nota guardada! ¡Enhorabuena! 🎉' : g >= 5 ? '¡Nota guardada! Aprobado 👍' : 'Nota guardada. A por el siguiente 💪');
+      break;
+    }
+    case 'timer': startTimer(b); break;
+    case 'tpause':
+      if(tm.paused){ tm.paused = false; tm.end = Date.now() + tm.left * 1000; } else tm.paused = true;
+      tick(); break;
+    case 'tskip': tm.end = Date.now(); tm.paused = false; tick(); break;
+    case 'tclose': stopTimer(); break;
+    case 'twork': case 'tbrk': {
+      const v = +b.dataset.v, isWork = a === 'twork';
+      if(isWork) state.prefs.work = v; else state.prefs.brk = v;
+      save();
+      // si cambia la fase en curso, se ajusta lo que queda
+      if((tm.phase === 'work') === isWork){
+        const elapsed = tm.dur - tm.left; tm.dur = v * 60; tm.left = Math.max(0, tm.dur - elapsed);
+        if(!tm.paused) tm.end = Date.now() + tm.left * 1000;
+      }
+      tick(); break;
+    }
+    case 'tfinish': {
+      const t = byId(tm.id), o = tm; stopTimer();
+      if(!t) break;
+      if(o.kind === 'rev') markReviewed(t); else if(o.kind === 'study') markStudied(t, o.mins, o.parts); else markDone(t);
+      break;
+    }
+    case 'undone': k.done = false; delete k.doneOn; save(); render(); break;
+    case 'studied': markStudied(k, +b.dataset.min, b.dataset.parts); break;
+    case 'unstudy':
+      k.studied = Math.max(0, (k.studied||0) - (k.lastAdd||0)); k.lastStudy = null;
+      for(const p of k.parts || []) if(p.doneOn === today()){ p.done = false; delete p.doneOn; delete p.rev; }
+      save(); render(); break;
+    case 'part': {
+      const p = k.parts[+b.dataset.i]; p.done = b.checked;
+      if(p.done) p.doneOn = today(); else delete p.doneOn;
+      const ms = p.done ? milestone(k) : null;
+      save(); render(); if(ms) toast(ms); break;
+    }
+    case 'saveplan': {
+      const parts = parseParts(b.closest('.ai-job').querySelector('[data-plan]').value);
+      if(!parts.length){ toast('Pega primero la lista que te ha dado la IA'); break; }
+      const st = b.closest('.ai-job').querySelector('[data-start]').value;
+      if(st && st >= k.due){ toast('El día de empezar tiene que ser antes del examen'); break; }
+      k.startStudy = st || null;
+      k.parts = parts.map(t => ({t, done:false})); k.ai = k.ai || {}; k.ai.plan = true;
+      save(); render(); toast(`Plan guardado: ${parts.length} apartados repartidos hasta el examen ✓`); break;
+    }
+    case 'del': if(confirm('¿Borrar "' + k.title + '"?')){ state.tasks = state.tasks.filter(x => x !== k); save(); render(); } break;
+    case 'copy': await copy(prompt(b.dataset.job, k)); toast('Petición copiada. Ahora pégala en la IA y adjunta tus apuntes'); break;
+    case 'aidone': k.ai = k.ai || {}; k.ai[b.dataset.job] = true; if(b.dataset.job === 'custom') k.done = true; save(); render(); toast('¡Perfecto! Material listo para estudiar'); break;
+    case 'aiundo': k.ai[b.dataset.job] = false; if(b.dataset.job === 'custom') k.done = false; if(b.dataset.job === 'plan'){ if(!confirm('¿Borrar el plan de estudio de este examen?')){ k.ai.plan = true; break; } k.parts = []; } save(); render(); break;
+    case 'yt': {
+      const r = state.resources.find(x => x.id === b.dataset.res);
+      const q = (b.closest('.res-box')?.querySelector('[data-q]')?.value || '').trim();
+      const base = r.url.replace(/\/+$/, '');
+      window.open(q ? base + '/search?query=' + encodeURIComponent(q) : base + '/videos', '_blank', 'noopener');
+      break;
+    }
+    case 'delres': state.resources = state.resources.filter(x => x.id !== b.dataset.res); save(); render(); break;
+    case 'resetres':
+      if(confirm('¿Volver a la lista inicial de recursos? Se quitarán los que hayas añadido tú.')){ state.resources = cloneRes(); save(); render(); }
+      break;
+    case 'addres': {
+      const name = $('#r-name').value.trim(); let url = $('#r-url').value.trim();
+      if(!name || !url){ toast('Pon al menos el nombre y el enlace'); break; }
+      if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      const subj = $('#r-subj').value, isYt = /youtube\.com\/@[^/?#]+/i.test(url);
+      if(isYt) url = url.match(/^.*youtube\.com\/@[^/?#]+/i)[0];
+      state.resources.push({id:uid(), kind:isYt ? 'yt' : 'web', group:subj === '*' ? 'Para todas las asignaturas' : subj,
+        name, url, subjects:[subj === '*' ? '*' : norm(subj)], desc:$('#r-desc').value.trim()});
+      save(); render(); toast('Recurso añadido ✓');
+      break;
+    }
+    case 'copyp': await copy(STUDY_PROMPTS[+b.dataset.i].text); toast('Copiado. Ahora pégalo en NotebookLM'); break;
+    case 'prev': calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth()-1, 1); render(); break;
+    case 'next': calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth()+1, 1); render(); break;
+    case 'delsubj': state.subjects.splice(+b.dataset.i, 1); save(); render(); break;
+    case 'addsubj': {
+      const v = $('#new-subj').value.trim();
+      if(v && !state.subjects.includes(v)){ state.subjects.push(v); save(); render(); }
+      break;
+    }
+    case 'export': doExport(); break;
+    case 'fcnew': {
+      const cards = parseCards($('#d-text').value);
+      if(!cards.length){ toast('No encuentro tarjetas. Pega el texto con «PREGUNTA: … / RESPUESTA: …»'); break; }
+      state.decks.unshift({id:uid(), subject:$('#d-subj').value, title:$('#d-title').value.trim() || 'Tarjetas de ' + $('#d-subj').value, cards, created:today()});
+      save(); render(); toast(`Mazo creado con ${cards.length} tarjetas ✓`); break;
+    }
+    case 'fcstart': {
+      const d = state.decks.find(x => x.id === b.dataset.d);
+      if(d.cards.every(c => c.known)) d.cards.forEach(c => c.known = false);
+      const q = d.cards.map((c, i) => i).filter(i => !d.cards[i].known).sort(() => Math.random() - .5);
+      fc = {deck:d.id, queue:q, flip:false}; save(); render(); scrollTo(0, 0); break;
+    }
+    case 'fcflip': if(Date.now() - (fc.swipedAt || 0) < 400) break; fc.flip = !fc.flip; renderFc(); break;
+    case 'fcyes': fcAnswer(true); break;
+    case 'fcno': fcAnswer(false); break;
+    case 'fcexit': fc = null; render(); break;
+    case 'fcreset': { const d = state.decks.find(x => x.id === fc.deck); d.cards.forEach(c => c.known = false); fc.queue = d.cards.map((c, i) => i).sort(() => Math.random() - .5); fc.flip = false; save(); renderFc(); break; }
+    case 'fcdel': if(confirm('¿Borrar este mazo de tarjetas?')){ state.decks = state.decks.filter(x => x.id !== b.dataset.d); save(); render(); } break;
+    case 'pcolor': pen.color = b.dataset.c; pen.erase = false; render(); break;
+    case 'psize': pen.size = +b.dataset.v; pen.erase = false; render(); break;
+    case 'perase': pen.erase = !pen.erase; render(); break;
+    case 'pundo': board.strokes.pop(); saveBoard(); if(setupBoard.redraw) setupBoard.redraw(); break;
+    case 'pclear': if(board.strokes.length && confirm('¿Borrar toda la pizarra?')){ board.strokes = []; saveBoard(); render(); } break;
+    case 'pbg': board.bg = b.dataset.v; saveBoard(); render(); break;
+    case 'psave': exportBoard(); break;
+    case 'pzai': {
+      const t = $('#pz-topic').value.trim() || '[el tema]';
+      await copy(STUDY_PROMPTS.find(x => x.name === 'Explícamelo como en una pizarra').text.replace('[el tema]', t));
+      toast('Copiado. Pégalo en Gemini'); break;
+    }
+    case 'lessonadd': openLesson(null, b.dataset.day ? +b.dataset.day : null); break;
+    case 'lessonedit': openLesson(state.timetable.lessons.find(l => l.id === b.dataset.lid)); break;
+    case 'lsave': saveLesson(false); break;
+    case 'lsavenext': saveLesson(true); break;
+    case 'lcancel': $('#lmodal').classList.remove('open'); break;
+    case 'ldel':
+      if(lessonEditing && confirm('¿Borrar esta clase del horario?')){ state.timetable.lessons = state.timetable.lessons.filter(l => l !== lessonEditing); $('#lmodal').classList.remove('open'); save(); render(); }
+      break;
+    case 'abweek': state.timetable.abRef = {date:mondayOf(today()), week:b.dataset.w}; save(); render(); break;
+    case 'linkadd': {
+      const box = b.closest('[data-link-box]'), t = box.querySelector('[data-lt]').value.trim();
+      let u = box.querySelector('[data-lu]').value.trim();
+      if(!u){ toast('Pega el enlace'); break; }
+      if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      k.links = k.links || []; k.links.push({t:t || u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 40), url:u});
+      save(); render(); toast('Material añadido ✓'); break;
+    }
+    case 'linkdel': k.links.splice(+b.dataset.i, 1); save(); render(); break;
+    case 'syncset': {
+      const u = $('#sync-url').value.trim();
+      if(!SYNC_RE.test(u)){ toast('Ese enlace no parece correcto. Debe empezar por https://script.google.com/macros/s/ y acabar en /exec'); break; }
+      state.prefs.syncUrl = u; save(); render();
+      toast((await doSync()) ? 'Conectado ✓ Papá ya puede ver tu resumen' : 'No se ha podido conectar. ¿Hay internet?'); pullInbox(); break;
+    }
+    case 'syncnow': toast((await doSync()) ? 'Sincronizado ✓' : 'No se ha podido sincronizar. ¿Hay internet?'); pullInbox(); break;
+    case 'copyphone': await copy(state.prefs.syncUrl + '?modo=apuntar'); toast('Enlace copiado. Mándatelo al móvil (por WhatsApp, por ejemplo)'); break;
+    case 'syncoff':
+      if(confirm('¿Desconectar la vista para padres? Dejarán de ver tus actualizaciones.')){ state.prefs.syncUrl = ''; state.prefs.lastSync = null; save(); render(); }
+      break;
+    case 'failadd': openFail({}); break;
+    case 'fwhy': failWhy = failWhy === b.dataset.w ? '' : b.dataset.w; drawWhy(); break;
+    case 'fsave': saveFail(false); break;
+    case 'fsavenext': saveFail(true); break;
+    case 'fcancel': closeFail(); if(failCtx && failCtx.source === 'deberes') toast('¡Genial! 💪 Todos bien'); break;
+    case 'failyes': case 'failno': { const f = failById(b.dataset.fid); if(f) failAnswer(f, a === 'failyes'); break; }
+    case 'failai': { const f = failById(b.dataset.fid); if(f){ await copy(failPrompt(f)); toast('Copiado. Pégalo en Gemini y adjunta una foto del ejercicio'); } break; }
+    case 'faildel': { const f = failById(b.dataset.fid); if(f && confirm('¿Borrar "' + f.ref + '" del cuaderno de fallos?')){ state.fails = state.fails.filter(x => x !== f); save(); render(); } break; }
+    case 'autopsia': openFail(autopsia(k)); break;
+    case 'house': state.prefs.house = b.dataset.h; save(); render(); toast(HOUSES[b.dataset.h] + ' · ¡a por la copa!'); break;
+    case 'snooze': state.prefs.backupSnooze = today(); save(); render(); break;
+    case 'wipe':
+      if(confirm('¿Seguro que quieres borrar TODAS las tareas? No se puede deshacer.')){ state = {tasks:[], subjects:state.subjects, resources:state.resources, prefs:state.prefs, timetable:state.timetable, decks:state.decks, fails:state.fails, points:state.points}; save(); render(); }
+      break;
+  }
+});
+document.addEventListener('change', e => {
+  if(e.target.id !== 'import') return;
+  const f = e.target.files[0]; if(!f) return;
+  f.text().then(txt => {
+    const s = JSON.parse(txt);
+    if(!s || !Array.isArray(s.tasks)) throw 0;
+    if(confirm('Esto sustituirá lo que tienes ahora por la copia. ¿Seguir?')){ state = {tasks:s.tasks, subjects:s.subjects || DEFAULT_SUBJECTS.slice(), resources:s.resources || cloneRes(), prefs:s.prefs || state.prefs, timetable:s.timetable || state.timetable, decks:s.decks || state.decks, fails:s.fails || [], points:s.points || []}; applyPrefs(); save(); render(); toast('Copia recuperada ✓'); }
+  }).catch(() => toast('Ese archivo no es una copia válida'));
+});
+$('#add-btn').onclick = () => openForm();
+$('#m-subject').addEventListener('change', autoDue);
+$('#m-due').addEventListener('input', () => { dueTouched = true; autoDue(); });
+$('#theme-btn').onclick = () => { state.prefs.theme = isDark() ? 'light' : 'dark'; save(); applyPrefs(); render(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyPrefs(); render(); });
+document.addEventListener('input', e => { if(e.target.id === 'p-name'){ state.prefs.name = e.target.value.trim(); save(); greet(); } });
+document.addEventListener('change', e => {
+  if(e.target.id === 'p-studystart' && e.target.value){ state.prefs.studyStart = e.target.value; save(); toast('Guardado ✓'); }
+  if(e.target.id === 'p-ab'){ state.timetable.ab = e.target.checked; if(e.target.checked && !state.timetable.abRef) state.timetable.abRef = {date:mondayOf(today()), week:'A'}; save(); render(); }
+});
+$('#lmodal').addEventListener('click', e => { if(e.target.id === 'lmodal') $('#lmodal').classList.remove('open'); });
+$('#fmodal').addEventListener('click', e => { if(e.target.id === 'fmodal') closeFail(); });
+document.addEventListener('keydown', e => {
+  if(!$('#fmodal').classList.contains('open')) return;
+  if(e.key === 'Escape') closeFail();
+  if(e.key === 'Enter' && e.target.id === 'f-ref'){ e.preventDefault(); saveFail(false); }
+});
+$('#m-byai').addEventListener('change', () => setType(mType, +$('#m-min').value));
+$('#m-cancel').onclick = closeForm;
+$('#m-save').onclick = saveForm;
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeForm(); });
+document.addEventListener('keydown', e => {
+  if(!$('#modal').classList.contains('open')) return;
+  if(e.key === 'Escape') closeForm();
+  if(e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') saveForm();
+});
+document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'new-subj') document.querySelector('[data-act="addsubj"]').click(); });
+// Si la pestaña se queda abierta de un día para otro, refresca el plan
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) return;
+  render();
+  if(state.prefs.syncUrl && (!state.prefs.lastSync || Date.now() - new Date(state.prefs.lastSync) > 10 * 60000)) doSync();
+  if(state.prefs.syncUrl && Date.now() - lastPull > 60000) pullInbox();
+});
+applyPrefs();
+if(state.prefs.syncUrl){ doSync(); pullInbox(); }
+render();
+</script>
+</body>
+</html>
