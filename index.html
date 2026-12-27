@@ -679,6 +679,7 @@ function buildReport(){
       .map(k => ({id:k.id, asig:k.subject, txt:k.title, fecha:k.due, inicio:k.startStudy || null, objetivo:k.goal == null ? null : k.goal, total:(k.parts || []).length,
         hechos:(k.parts || []).filter(p => p.done).length, estudiado:k.studied || 0, minutos:k.minutes,
         plan:k.parts && k.parts.length ? examSchedule(k).map(c => ({fecha:c.date, partes:c.parts.map(p => p.t), idx:c.parts.map(p => p.i)})) : []})),
+    quitar:state.prefs.quitadas || [],
     fallos:{pendientes:state.fails.filter(f => !f.done).sort((a,b) => a.next.localeCompare(b.next)).slice(0, 40)
         .map(f => ({id:f.id, asig:f.subject, ref:f.ref, why:f.why ? WHY[f.why] : '', vuelve:f.next, intentos:(f.hist || []).length, aciertos:f.ok || 0})),
       nPendientes:state.fails.filter(f => !f.done).length, dominados:state.fails.filter(f => f.done).length,
@@ -2057,7 +2058,7 @@ document.addEventListener('click', async e => {
       k.parts = parts.map(t => ({t, done:false})); k.ai = k.ai || {}; k.ai.plan = true;
       save(); render(); toast(`Plan guardado: ${parts.length} apartados repartidos hasta el examen ✓`); break;
     }
-    case 'del': if(confirm('¿Borrar "' + k.title + '"?')){ state.tasks = state.tasks.filter(x => x !== k); save(); render(); } break;
+    case 'del': if(confirm('¿Borrar "' + k.title + '"?')){ state.tasks = state.tasks.filter(x => x !== k); state.prefs.quitadas = (state.prefs.quitadas || []).concat(k.id).slice(-100); save(); render(); } break;
     case 'copy': await copy(prompt(b.dataset.job, k)); toast('Petición copiada. Ahora pégala en la IA y adjunta tus apuntes'); break;
     case 'aidone': k.ai = k.ai || {}; k.ai[b.dataset.job] = true; if(b.dataset.job === 'custom') k.done = true; save(); render(); toast('¡Perfecto! Material listo para estudiar'); break;
     case 'aiundo': k.ai[b.dataset.job] = false; if(b.dataset.job === 'custom') k.done = false; if(b.dataset.job === 'plan'){ if(!confirm('¿Borrar el plan de estudio de este examen?')){ k.ai.plan = true; break; } k.parts = []; } save(); render(); break;
